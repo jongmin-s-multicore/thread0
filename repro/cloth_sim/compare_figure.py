@@ -21,7 +21,7 @@ import numpy as np  # noqa: E402
 
 plt.rcParams.update({"font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True})
 SIZES = [("mid", "ind_train", "", "ind"), ("small", "ood_test", "smaller_", "small"), ("large", "ood_test", "larger_", "large")]
-OURS_SPLIT = {"mid": "ind_test", "small": "small_test", "large": "large_test"}
+OURS_SPLIT = {"mid": "ind_{}", "small": "small_{}", "large": "large_{}"}  # filled with --kind (train or test)
 
 
 def read_video(path):
@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--acwm", required=True)
     ap.add_argument("--geom", default="", help="prefix of geom_<ind|small|large>.npy (cloth plane x0 per ACWM episode), replay mode")
     ap.add_argument("--ours", default="", help="generated dataset root, videos mode")
+    ap.add_argument("--kind", default="test", help="videos mode: which of our splits (<size>_train or <size>_test)")
     ap.add_argument("--episodes", default="0")
     ap.add_argument("--frames", default="0,2,4,8,16,32,48,64")
     ap.add_argument("--sizes", default="mid,small,large")
@@ -92,7 +93,7 @@ def main():
                 x0 = float(np.load(f"{args.geom}geom_{gname}.npy")[ep, 5])
                 fr = [env.reset(seed=ep, size=size, x0=x0)] + [env.step(actions[t]) for t in range(64)]
             else:
-                fr = read_video(os.path.join(args.ours, OURS_SPLIT[size], f"episode_{ep:05d}.mp4"))
+                fr = read_video(os.path.join(args.ours, OURS_SPLIT[size].format(args.kind), f"episode_{ep:05d}.mp4"))
             rows.append((f"ours {size}", fr))
     draw(rows, frames, args.out)
     print("saved", args.out, f"{len(rows)} rows x {len(frames)} columns")

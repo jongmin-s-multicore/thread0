@@ -40,8 +40,8 @@ SPHERE_COLOR = np.array([0.9, 0.9, 0.9], dtype=np.float32)
 BALL_R = 0.04
 BALL_DY = 0.03  # ball centre above the held cloth corner
 BALL_DZ = 0.007  # ball centre outside the held corner, along z
-RED_COLOR = np.array([0.86, 0.18, 0.18], dtype=np.float32)
-BLUE_COLOR = np.array([0.20, 0.36, 0.83], dtype=np.float32)
+RED_COLOR = np.array([0.90, 0.205, 0.205], dtype=np.float32)  # lit side (252, 126, 127) as in the ACWM videos
+BLUE_COLOR = np.array([0.20, 0.39, 0.89], dtype=np.float32)  # lit side (128, 171, 248)
 PARTICLE_R = 0.00625
 
 # width (z) of the cloth, height (y) of the ball centres, z of the cloth centre and x range of its plane, in world units (measured from the
@@ -53,7 +53,7 @@ SIZES = {
     "small": dict(width=0.316, ball_y=0.386, z_center=-0.111, x0=(0.26, 0.37), compress=(0.988, 0.988)),  # ACWM: 0.21-0.37; below 0.25 the cloth starts inside the sphere here
     "large": dict(width=0.923, ball_y=0.774, z_center=0.0, x0=(0.29, 0.44), compress=(1.0865, 1.0865)),
 }
-STRETCH_MAX = 25.0  # an episode is rejected when a cloth edge gets longer than this times its rest length (the edges next to a held corner reach 3-9 in normal episodes)
+STRETCH_MAX = 60.0  # an episode is rejected when a cloth edge gets longer than this times its rest length (a small cloth pulled apart by the balls reaches 20 in a normal episode; an explosion gives hundreds)
 SPHERE_MARGIN = 0.07  # ... or a particle gets this far inside the sphere (the small cloth with x0 < 0.25 starts about 0.03 inside it; FleX pushes it out in a few steps)
 ACTION_SCALE = 15.0  # world units per unit of action (fitted from the ball motion in the ACWM videos)
 SUBSTEPS = 5  # pyflex.step() calls (1/60 s each) per environment step
