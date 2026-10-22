@@ -20,8 +20,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from measure import cloth_pixels  # noqa: E402
 
 KEYS = ("video_path", "actions", "length", "seed", "cloth_dimx", "cloth_dimy")
-ALL = ["ind_train", "ind_test", "small_train", "small_test", "large_train", "large_test"]
-EXPECTED = {"ind_train": 2000, "ind_test": 100, "small_train": 2000, "small_test": 100, "large_train": 2000, "large_test": 100}
+SIZES = ["a026", "a040", "a060", "a080", "ind", "a125", "a160", "a200", "a248"]
+ALL = [f"{size}_{kind}" for size in SIZES for kind in ("train", "test")] + ["small_train", "small_test", "large_train", "large_test"]
+EXPECTED = {f"{size}_{kind}": n for size in SIZES for kind, n in (("train", 2000), ("test", 100))}
 
 
 def check_video(path):

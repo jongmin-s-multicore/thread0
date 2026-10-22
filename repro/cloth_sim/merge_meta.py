@@ -8,7 +8,7 @@ import sys
 
 import torch
 
-EXPECTED = {"ind_train": 2000, "ind_test": 100, "small_train": 2000, "small_test": 100, "large_train": 2000, "large_test": 100}
+EXPECTED = {f"{size}_{kind}": n for size in ["a026", "a040", "a060", "a080", "ind", "a125", "a160", "a200", "a248"] for kind, n in (("train", 2000), ("test", 100))}
 
 
 def merge(split_dir, expected=None):

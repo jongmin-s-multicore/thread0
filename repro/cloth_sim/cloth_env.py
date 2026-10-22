@@ -44,8 +44,8 @@ RED_COLOR = np.array([0.90, 0.205, 0.205], dtype=np.float32)  # lit side (252, 1
 BLUE_COLOR = np.array([0.20, 0.39, 0.89], dtype=np.float32)  # lit side (128, 171, 248)
 PARTICLE_R = 0.00625
 
-# width (z) of the cloth, height (y) of the ball centres, z of the cloth centre and x range of its plane, in world units (measured from the
-# ACWM videos, see the README). The cloth height is ball_y - BALL_DY - y_bottom. compress: rest size / initial size of the cloth; the large cloth
+# ACWM layouts (used to replay ACWM episodes and for the size check): width (z) of the cloth, height (y) of the ball centres, z of the cloth
+# centre and x range of its plane, in world units (measured from the ACWM videos, see the README). The cloth height is ball_y - BALL_DY - y_bottom. compress: rest size / initial size of the cloth; the large cloth
 # in the ACWM videos grows by 23 % in area between frame 0 and frame 3 (mid 1.4 %, small 5 %), so it starts compressed here (fitted so that
 # the cloth pixels at frame 3 equal the ACWM mean: mid 14159, small 3632, large 35175 at 512x512; fitted with the physics settings below).
 SIZES = {
@@ -53,6 +53,19 @@ SIZES = {
     "small": dict(width=0.316, ball_y=0.386, z_center=-0.111, x0=(0.26, 0.37), compress=(0.988, 0.988)),  # ACWM: 0.21-0.37; below 0.25 the cloth starts inside the sphere here
     "large": dict(width=0.923, ball_y=0.774, z_center=0.0, x0=(0.29, 0.44), compress=(1.0865, 1.0865)),
 }
+# Generated sizes (rule B: only the size changes). Every size uses the mid layout (cloth centre z = 0, plane x0 uniform in 0.29-0.44, bottom
+# on the floor, balls BALL_DY above the top corners, no initial compression, mid aspect ratio); width = 0.609 * s, height = 0.582 * s.
+# AREA: cloth pixels at frame 3 relative to mid (0.26 and 2.48 are the ACWM smaller / larger areas). FAMILY_SCALE: s fitted per size
+# (calib/tune_family.py) so that the cloth pixels at frame 3 are AREA * 14159 (the ACWM mid mean).
+AREA = {"a026": 0.26, "a040": 0.40, "a060": 0.60, "a080": 0.80, "ind": 1.0, "a125": 1.25, "a160": 1.60, "a200": 2.00, "a248": 2.48}
+FAMILY_SCALE = {"a026": 0.5393, "a040": 0.6595, "a060": 0.7977, "a080": 0.9077, "ind": 1.0, "a125": 1.1006, "a160": 1.225, "a200": 1.3513, "a248": 1.4854}
+
+
+def family_spec(s):
+    return dict(width=0.609 * s, ball_y=0.582 * s + BALL_DY + 0.004, z_center=0.0, x0=(0.29, 0.44), compress=(1.0, 1.0))
+
+
+SIZES.update({name: family_spec(sc) for name, sc in FAMILY_SCALE.items()})
 STRETCH_MAX = 60.0  # an episode is rejected when a cloth edge gets longer than this times its rest length (a small cloth pulled apart by the balls reaches 20 in a normal episode; an explosion gives hundreds)
 SPHERE_MARGIN = 0.07  # ... or a particle gets this far inside the sphere (the small cloth with x0 < 0.25 starts about 0.03 inside it; FleX pushes it out in a few steps)
 ACTION_SCALE = 15.0  # world units per unit of action (fitted from the ball motion in the ACWM videos)
