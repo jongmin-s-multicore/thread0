@@ -1,0 +1,97 @@
+--- a/bindings/pyflex.cpp	2026-10-01 02:14:17.574053790 +0000
++++ b/bindings/pyflex.cpp	2026-10-22 07:49:12.781413796 +0000
+@@ -623,6 +623,8 @@
+     g_emitters[0].mWidth = 8;
+ 
+     g_buffers->shapeGeometry.resize(0);
++    g_shapeColors.clear();  // [cloth-sim] colors are indexed by shape; the shapes were just cleared
++    memset(g_hideShapes, 0, sizeof(g_hideShapes));
+     g_buffers->shapePositions.resize(0);
+     g_buffers->shapeRotations.resize(0);
+     g_buffers->shapePrevPositions.resize(0);
+@@ -1571,7 +1573,7 @@
+         //bool dynamic = int(flags&eNvFlexShapeFlagDynamic) > 0;
+ 
+         // Vec3 color = Vec3(0.9f);
+-        Vec3 color = g_shapeColors[i];
++        Vec3 color = (i < (int)g_shapeColors.size()) ? g_shapeColors[i] : Vec3(0.9f);  // [cloth-sim] colors are pushed only by add_box/add_mesh (and add_sphere with a color)
+ 
+         if (flags & eNvFlexShapeFlagTrigger) {
+             color = Vec3(0.6f, 1.0, 0.6f);
+@@ -2855,7 +2857,7 @@
+ }
+ 
+ // Copied from softgym
+-void pyflex_add_sphere(float radius, py::array_t<float> position_, py::array_t<float> quat_) {
++void pyflex_add_sphere(float radius, py::array_t<float> position_, py::array_t<float> quat_, py::array_t<float> color_, bool collide) {
+     pyflex_MapShapeBuffers(g_buffers);
+ 
+     auto ptr_center = (float *) position_.request().ptr;
+@@ -2866,7 +2868,21 @@
+ 
+     AddSphere(radius, center, quat);
+ 
++    // [cloth-sim] collide = false: the sphere is only drawn. A shape without collision channels shares no channel with any particle phase.
++    if (!collide) {
++        g_buffers->shapeFlags[g_buffers->shapeFlags.size() - 1] = NvFlexMakeShapeFlagsWithChannels(eNvFlexShapeSphere, false, 0);
++    }
++
+     pyflex_UnmapShapeBuffers(g_buffers);
++
++    // [cloth-sim] shape colors are indexed by shape: push one for every sphere (default light grey like DrawShapes' old Vec3(0.9f))
++    Vec3 color = Vec3(0.9f);
++    if (color_.size() >= 3) {
++        auto ptr_color = (float *) color_.request().ptr;
++        color = Vec3(ptr_color[0], ptr_color[1], ptr_color[2]);
++    }
++    g_hideShapes[g_buffers->shapeFlags.size() - 1] = 0;
++    g_shapeColors.push_back(color);
+ }
+ 
+ int pyflex_get_n_particles() {
+@@ -3743,7 +3759,8 @@
+     m.def("add_box", &pyflex_add_box, "Add box to the scene");
+     m.def("add_mesh", &pyflex_add_mesh, "Add mesh to the scene");
+     m.def("add_capsule", &pyflex_add_capsule, "Add capsule to the scene");
+-    m.def("add_sphere", &pyflex_add_sphere, "Add sphere to the scene");
++    m.def("add_sphere", &pyflex_add_sphere, "Add sphere to the scene",
++          py::arg("radius"), py::arg("position"), py::arg("quat"), py::arg("color") = py::array_t<float>(), py::arg("collide") = true);
+ 
+     m.def("get_n_particles", &pyflex_get_n_particles, "Get the number of particles");
+     m.def("get_n_shapes", &pyflex_get_n_shapes, "Get the number of shapes");
+--- a/bindings/opengl/shadersGL.cpp	2026-10-01 02:14:17.574053790 +0000
++++ b/bindings/opengl/shadersGL.cpp	2026-10-22 07:36:32.817788513 +0000
+@@ -1202,17 +1202,8 @@
+ 
+ 		GLint uExpand = glGetUniformLocation(s_diffuseProgram, "expand");
+ 		glUniform1f(uExpand, expand);
+-	
+-        char texture_path[100];
+-        make_path(texture_path, "/data/cloth-texture-5.jpg");
+-		static RenderTexture* tex = CreateRenderTexture(texture_path);
+ 
+-		RenderMaterial mat;
+-		mat.frontColor = Vec3(1.0f);
+-		mat.backColor = Vec3(1.0f);
+-		mat.colorTex = tex;
+-
+-		SetMaterial(Matrix44::kIdentity, mat);
++		// [cloth-sim] no cloth texture: the cloth is drawn with the FleX cloth colours g_colors[colorIndex + 1] (front) and g_colors[colorIndex] (back)
+     }
+ #endif
+ 
+--- a/bindings/scenes/by_softgym_cloth.h	2026-10-01 02:14:17.575053831 +0000
++++ b/bindings/scenes/by_softgym_cloth.h	2026-10-22 07:51:01.627124297 +0000
+@@ -145,8 +145,12 @@
+         g_numSubsteps = 4; 
+         g_params.numIterations = 50; 
+         g_params.radius = radius * 1.8f;
++        // [cloth-sim] optional extra scene parameters: [15] solver substeps per step, [16] solver iterations, [17] damping
++        if (scene_params.size() > 15) g_numSubsteps = int(ptr[15]);
++        if (scene_params.size() > 16) g_params.numIterations = int(ptr[16]);
+ 
+         g_params.damping = 1.0f;
++        if (scene_params.size() > 17) g_params.damping = ptr[17];  // [cloth-sim]
+         g_params.sleepThreshold = 0.02f;
+         g_params.relaxationFactor = 1.0f;
+ 
