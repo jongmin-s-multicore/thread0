@@ -38,7 +38,7 @@ from eval_pour_water import pix, boot, boot_ratio, acwm_metrics, rollout, to_u8,
 
 WINDOW = 37  # ACWM-Phys eval.py seq_len
 N_CUTS = 10  # eval.py default test_cuts (the configs say 5; the paper does not say which)
-OBS_HW = {"acwm_cloth_move": (240, 240), "acwm_push_sand": (240, 400), "acwm_stack_cube": (240, 240)}  # ACWM data_config obs_shape
+OBS_HW = {"cloth_sim": (240, 240), "acwm_cloth_move": (240, 240), "acwm_push_sand": (240, 400), "acwm_stack_cube": (240, 240)}  # ACWM data_config obs_shape
 PIX = ("lpips", "ssim", "mse")
 
 

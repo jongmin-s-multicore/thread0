@@ -32,7 +32,7 @@ from datasets.acwm_pour_water_dset import ACWMPourWaterDataset
 from datasets.traj_dset import split_traj_datasets
 from models.visual_world_model import VWorldModel
 
-SUBDIR = {"acwm_cloth_move": "deformable/clothmove", "acwm_push_sand": "particle/push_sand", "acwm_stack_cube": "rigid_dynamics/stack_cube",
+SUBDIR = {"cloth_sim": ".", "acwm_cloth_move": "deformable/clothmove", "acwm_push_sand": "particle/push_sand", "acwm_stack_cube": "rigid_dynamics/stack_cube",
           "acwm_pour_water": "particle/pour_water"}
 
 

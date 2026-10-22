@@ -54,7 +54,7 @@ def largest_dark(hsv, min_px=30):
 def measure(env, rgb):
     """rgb (h, w, 3) uint8 -> {object: (px, x, y)}, {mask name: bool array}"""
     hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
-    if env == "acwm_cloth_move":
+    if env in ("acwm_cloth_move", "cloth_sim"):  # cloth_sim: the PyFleX re-implementation (repro/cloth_sim), same colours
         cloth = hue(hsv, 8, 16, 120) | hue(hsv, 158, 170, 60)
         return {"cloth": blob(cloth), "blue": blob(hue(hsv, 105, 113, 100)), "red": blob(hue(hsv, 175, 4, 90))}, {"cloth": cloth}
     if env == "acwm_push_sand":
@@ -64,7 +64,7 @@ def measure(env, rgb):
     return {"yellow": blob(yellow), "green": blob(green)}, {"yellow": yellow, "green": green}
 
 
-AREAS = {"acwm_cloth_move": ["cloth"], "acwm_push_sand": ["sand"], "acwm_stack_cube": ["yellow", "green"]}  # objects with a mask (IoU, pixel count)
+AREAS = {"cloth_sim": ["cloth"], "acwm_cloth_move": ["cloth"], "acwm_push_sand": ["sand"], "acwm_stack_cube": ["yellow", "green"]}  # objects with a mask (IoU, pixel count)
 
 
 def boot(vals, n=2000, seed_=0):
