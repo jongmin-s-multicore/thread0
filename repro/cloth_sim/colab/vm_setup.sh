@@ -7,7 +7,7 @@
 set -e
 command -v uv >/dev/null || pip install -q uv
 uv python install 3.9
-uv venv /content/py39 --python 3.9
+[ -x /content/py39/bin/python ] || uv venv /content/py39 --python 3.9
 uv pip install --python /content/py39/bin/python "numpy<2"
 mkdir -p /usr/share/glvnd/egl_vendor.d
 echo '{"file_format_version":"1.0.0","ICD":{"library_path":"/usr/lib64-nvidia/libEGL_nvidia.so.0"}}' > /usr/share/glvnd/egl_vendor.d/10_nvidia.json

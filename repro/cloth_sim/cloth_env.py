@@ -47,16 +47,16 @@ PARTICLE_R = 0.00625
 # width (z) of the cloth, height (y) of the ball centres, z of the cloth centre and x range of its plane, in world units (measured from the
 # ACWM videos, see the README). The cloth height is ball_y - BALL_DY - y_bottom. compress: rest size / initial size of the cloth; the large cloth
 # in the ACWM videos grows by 23 % in area between frame 0 and frame 3 (mid 1.4 %, small 5 %), so it starts compressed here (fitted so that
-# the cloth pixels at frame 3 equal the ACWM mean: mid 14159, small 3632, large 35175 at 512x512).
+# the cloth pixels at frame 3 equal the ACWM mean: mid 14159, small 3632, large 35175 at 512x512; fitted with the physics settings below).
 SIZES = {
     "mid": dict(width=0.609, ball_y=0.616, z_center=0.0, x0=(0.29, 0.44), compress=(1.0, 1.0)),
-    "small": dict(width=0.316, ball_y=0.386, z_center=-0.111, x0=(0.26, 0.37), compress=(1.0, 1.0)),  # ACWM: 0.21-0.37; below 0.25 the cloth starts inside the sphere here
-    "large": dict(width=0.923, ball_y=0.774, z_center=0.0, x0=(0.29, 0.44), compress=(1.0825, 1.0825)),
+    "small": dict(width=0.316, ball_y=0.386, z_center=-0.111, x0=(0.26, 0.37), compress=(0.988, 0.988)),  # ACWM: 0.21-0.37; below 0.25 the cloth starts inside the sphere here
+    "large": dict(width=0.923, ball_y=0.774, z_center=0.0, x0=(0.29, 0.44), compress=(1.0865, 1.0865)),
 }
 STRETCH_MAX = 25.0  # an episode is rejected when a cloth edge gets longer than this times its rest length (the edges next to a held corner reach 3-9 in normal episodes)
 SPHERE_MARGIN = 0.07  # ... or a particle gets this far inside the sphere (the small cloth with x0 < 0.25 starts about 0.03 inside it; FleX pushes it out in a few steps)
 ACTION_SCALE = 15.0  # world units per unit of action (fitted from the ball motion in the ACWM videos)
-SUBSTEPS = 10  # pyflex.step() calls (1/60 s each) per environment step
+SUBSTEPS = 5  # pyflex.step() calls (1/60 s each) per environment step
 
 FLAT_HEIGHT = 1.2  # height of the flat cloth while its normals are computed (well above the sphere)
 
@@ -91,7 +91,7 @@ def _topology(ny, nz):
 
 class ClothMoveEnv:
     def __init__(self, img=IMG, substeps=SUBSTEPS, action_scale=ACTION_SCALE, stiffness=(1.0, 1.0, 1.0), mass=0.5,
-                 friction=(0.75, 1.0, 1.0), y_bottom=0.004, ball_dy=BALL_DY, scale=1.0, solver_substeps=8, solver_iters=50, damping=1.0):
+                 friction=(0.75, 1.0, 1.0), y_bottom=0.004, ball_dy=BALL_DY, scale=1.0, solver_substeps=6, solver_iters=40, damping=1.0):
         global _INITIALIZED
         self.img = img
         self.substeps = substeps
