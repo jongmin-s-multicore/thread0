@@ -11,6 +11,7 @@ so an episode has 13 model frames (frames 0, 5, ..., 60). Saved per episode, per
   mse/<model>, mmse/<model>  pixel MSE and motion-masked MSE of the rollout at the ACWM metric size 240x240, values in [0, 1];
                   the motion mask is 0.01 + max over the episode of |frame - frame 0| (as results/acwm_phys/ood_small/curves.py)
   z1/<model>      latent MSE (mean over patches and dims) of the one-step prediction against the encoder tokens of the real frame
+  z1/copy         the same for copying the tokens of the previous real frame (no model; the scale of the frame-to-frame change)
   zr/<model>      latent MSE of the rollout against the encoder tokens of the real frames
   kf, names
 Step 0 of the rollout is the encoder -> decoder of frame 0 for every model. Arrays are (episodes, 13), NaN where undefined.
@@ -120,7 +121,8 @@ def main():
             rec = first.decode_obs(z_real)[0]["visual"][0]
             px_real, m_real = cloth(to_u8(fo))
             px_rec, m_rec = cloth(to_u8(rec))
-            r = {"kf": kf, "px/real": px_real, "px/recon": px_rec, "iou/recon": iou(m_rec, m_real)}
+            r = {"kf": kf, "px/real": px_real, "px/recon": px_rec, "iou/recon": iou(m_rec, m_real),
+                 "z1/copy": np.concatenate([np.full(1, np.nan), ((z_real["visual"][0, 1:] - z_real["visual"][0, :-1]) ** 2).mean((1, 2)).float().cpu().numpy()])}
             for lab, model in models.items():
                 if model is not first:
                     zr2 = model.encode_obs({"visual": fo[None].to(dev), "proprio": zero(1, kf)})
