@@ -10,10 +10,17 @@ Weights and logs per seed have the names of a single run with --tag <tag>_s<seed
 Each seed trains in its own thread on its own GPU (one Python thread driving two GPUs launches the kernels of one step at a time:
 14 steps/s per seed instead of 28 on an RTX 3090). The seeds meet at the end of every epoch for validation and logging.
 
+--base_train RULE (all by default, as before) chooses which training episodes of the base split (ind_train for cloth_sim) join the training, with the rules of
+--extra_train (see predictor_long.py); --base_train none trains on the extra splits only, the validation set and the action statistics are still the base split's.
+--token_devices a,b,... puts the training tokens on these devices (whole episodes, about the same number of frames on each) instead of on --devices; "cpu" is allowed:
+one 24 GB GPU holds the part of the tokens that fits and the machine's RAM the rest (--devices cuda:0 --token_devices cuda:0,cpu with one seed; the tokens of 3,800
+cloth_sim episodes are 34.6 GB). --list_only writes <model>_<tag>_split.json and stops before the tokens are encoded.
+
 usage (cwd = repo root):
   python repro/colab/predictor_multi.py <slim.pt> <data root> <out dir> --seeds 1,2 --devices cuda:0,cuda:1 --tag a026
          --extra_split a026_train --extra_train all:all --epochs 5,10,15 --ref_epoch_steps 4125 --tf32 --amp
          [--held_out_max 0] [--val_splits a026_test,... --val_max 20] [--val_every 5] [--workers 8] [--max_episodes 0] [--bench 0]
+         [--base_train all] [--token_devices cuda:0,cpu] [--list_only]
 """
 import os, sys, json, time, argparse, itertools, threading
 import torch
@@ -23,7 +30,7 @@ from torchvision import transforms
 
 sys.path.insert(0, os.getcwd())
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from predictor_long import CachedTokens, Frames, slices, pick, remap, n_obs_of, save_atomic, encode_all
+from predictor_long import CachedTokens, Frames, slices, pick, remap, n_obs_of, save_atomic, encode_all, check_rule, pick_base, split_summary
 from datasets.acwm_phys_dset import ACWMPhysDataset
 from models.visual_world_model import VWorldModel
 
@@ -73,7 +80,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("slim"); ap.add_argument("data_root"); ap.add_argument("out")
     ap.add_argument("--seeds", required=True)
-    ap.add_argument("--devices", required=True, help="one GPU per seed, e.g. cuda:0,cuda:1; the training tokens are split over the same GPUs")
+    ap.add_argument("--devices", required=True, help="one GPU per seed, e.g. cuda:0,cuda:1; the training tokens are split over the same GPUs (--token_devices: other devices)")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--epochs", default="5,10,15")
     ap.add_argument("--ref_epoch_steps", type=int, default=0)
@@ -88,10 +95,15 @@ def main():
     ap.add_argument("--tf32", action="store_true")
     ap.add_argument("--amp", action="store_true")
     ap.add_argument("--bench", type=int, default=0, help="time this many steps of all seeds before training (on throwaway models)")
+    ap.add_argument("--base_train", default="all", help="rule (all|none|even|odd|mod<M>=<r>.<r>, by episode number) for the training episodes of the base split that join the training; "
+                    "its validation episodes and the action statistics stay (default all: as before)")
+    ap.add_argument("--token_devices", default="", help="devices of the training tokens, e.g. cuda:0,cpu (default: --devices)")
+    ap.add_argument("--list_only", action="store_true", help="write <model>_<tag>_split.json and stop before the tokens are encoded")
     args = ap.parse_args()
     seeds = [int(s) for s in args.seeds.split(",")]
     devs = args.devices.split(",")
     assert len(seeds) == len(devs), "one device per seed"
+    tok_devs = [d for d in args.token_devices.split(",") if d] or devs
     S = torch.load(args.slim, map_location="cpu")
     cfg = OmegaConf.create(S["cfg"])
     H, P, f, B = cfg.num_hist, cfg.num_pred, cfg.frameskip, cfg.training.batch_size
@@ -115,8 +127,17 @@ def main():
     assert torch.allclose(dset.action_mean, S["action_mean"]) and torch.allclose(dset.action_std, S["action_std"]), "action statistics differ"
     by_name = {n: i for i, n in enumerate(dset.video_names)}
     tr_idx, va_idx = [by_name[n] for n in S["train_names"]], [by_name[n] for n in S["val_names"]]
+    n_base = len(tr_idx)
+    if args.base_train != "all":  # which of the base split's training episodes join the training; its validation set and the action statistics stay
+        tr_idx = [tr_idx[k] for k in pick_base([dset.video_names[i] for i in tr_idx], check_rule(args.base_train))]
     if args.max_episodes:
         tr_idx, va_idx = tr_idx[: args.max_episodes], va_idx[: max(args.max_episodes // 4, 2)]
+    base_rec = None
+    if args.base_train != "all":
+        base_rec = {"split": getattr(getattr(dset, "split_path", None), "name", "base"), "rule": args.base_train, "n_train_before": n_base,
+                    "train": [dset.video_names[i] for i in tr_idx]}
+        print(f"base split {base_rec['split']}: {len(tr_idx)} of {n_base} training episodes into training (--base_train {args.base_train}); "
+              f"{len(va_idx)} validation episodes and the action statistics kept", flush=True)
     sets = {"train": [(dset, i) for i in tr_idx], "valid": [(dset, i) for i in va_idx]}
     record = {}
     for xs in [s for s in args.extra_split.split(",") if s]:
@@ -131,6 +152,14 @@ def main():
             sets[f"ood_{g}" if g != "all" else f"ood_{xs}"] = [(extra, i) for i in v]
         record[xs] = {"train": [extra.video_names[i] for i in ex_train], "held_out": {g: [extra.video_names[i] for i in v] for g, v in ex_held.items()}}
         print(f"extra split {xs}: {len(ex_train)} episodes into training", flush=True)
+    assert sets["train"], "no training episodes: --base_train leaves none of the base split and no --extra_split adds any"
+    body = {"extra_split": args.extra_split, "splits": record}
+    if base_rec:  # only with --base_train: the base split's list, the counts per split and the remainders (the training list that the Engineer checks)
+        body.update({"base_train": base_rec, "summary": split_summary(base_rec, record, dict(r.split(":") for r in args.extra_train.split(",") if r))})
+    if args.list_only:
+        json.dump(body, open(os.path.join(args.out, f"{S['model_name']}_{args.tag}_split.json"), "w"), indent=1)
+        print(f"list only: {len(sets['train'])} training episodes, listed in {os.path.join(args.out, S['model_name'] + '_' + args.tag + '_split.json')}", flush=True)
+        return
     for vs in [s for s in args.val_splits.split(",") if s]:
         v = make(vs, action_stats=(dset.action_mean, dset.action_std))
         sets[vs] = [(v, i) for i in range(min(args.val_max, len(v.video_names)) if not args.max_episodes else 2)]
@@ -141,7 +170,7 @@ def main():
     data, t0 = {}, time.time()
     for split, eps in sets.items():
         if split == "train":
-            tok, offs = encode_split(eps, encoder, resize, devs[0], args.workers, devs)
+            tok, offs = encode_split(eps, encoder, resize, devs[0], args.workers, tok_devs)
         else:
             tok, offs = encode_all(eps, encoder, resize, devs[0], args.workers, "cpu")
             tok = [(0, tok)]
@@ -153,7 +182,7 @@ def main():
     emb_dim, patch_size = encoder.emb_dim, encoder.patch_size
     del encoder
     torch.cuda.empty_cache()
-    json.dump({"extra_split": args.extra_split, "splits": record}, open(os.path.join(args.out, f"{S['model_name']}_{args.tag}_split.json"), "w"), indent=1)
+    json.dump(body, open(os.path.join(args.out, f"{S['model_name']}_{args.tag}_split.json"), "w"), indent=1)
     print(f"encoding took {time.time() - t0:.0f}s", flush=True)
 
     A = dset.action_dim * f

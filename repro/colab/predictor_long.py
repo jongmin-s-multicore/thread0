@@ -22,6 +22,11 @@ cloth_sim 의 크기 split 처럼 extra split 을 여러 개 줄 수 있다: --e
 split 마다 적용한다 (파일 이름에 접두사가 없어서 group 은 all). --held_out_max N 은 학습에 넣지 않은 extra episode 중 검증 세트로 잴
 episode 수를 group 마다 N 개로 줄인다 (0 이면 재지 않는다). --val_splits a026_test,a040_test --val_max 20 은 다른 split 의 앞 20 episode 를
 검증 세트로 잰다 (log 의 val_<split>_z_visual_loss, 학습에 쓰지 않는다).
+--base_train 규칙 은 base split (slim 의 train_names, cloth_sim 에서는 ind_train 의 학습 1,800 episode) 가운데 학습에 넣을 episode 를 고른다. 규칙은
+--extra_train 과 같다 (all, none, even, odd, mod<M>=<r>.<r>... 는 번호 기준). 기본값 all 은 지금 동작이다. none 이면 base split 의 episode 가 학습에 들어가지 않고
+(예: --extra_split a060_train,a080_train,a125_train,a160_train 만으로 학습), 검증 세트 valid (slim 의 val_names)와 action 통계는 base split 의 것을 그대로 쓴다.
+규칙을 쓰면 <name>_split.json 에 base split 의 학습 목록과 split 마다 학습 episode 수, mod 규칙의 번호 나머지 집합 (summary) 이 남는다.
+--list_only 는 이 목록을 쓰고 token 을 만들기 전에 끝낸다 (학습 목록 확인용).
 --ref_epoch_steps S 는 epoch 하나를 optimizer step S 개로 센다 (예: 4125 = ind_train 1,800 episode 의 한 epoch). 학습 세트가 커도
 --epochs 15 가 같은 step 수 (15 x S) 가 되어 학습량을 맞출 수 있다. batch 는 데이터 permutation 을 끊김 없이 이어서 뽑는다.
 --bench N 은 학습 전에 속도를 잰다: (1) 실제 학습 step/s, (2) GPU 에 있는 batch 하나로 반복 학습한 step/s, (3) token cache 에서
@@ -38,9 +43,9 @@ usage (cwd = repo root):
          [--device cuda] [--max_episodes 0] [--batch_size 0] [--seed 0] [--tf32] [--amp] [--compile]
          [--extra_split ood_test --extra_train smaller:even,larger:even] [--from_scratch] [--eval_only] [--tag NAME] [--tokens_cpu]
          [--init weights.pt] [--state_every 5] [--resume] [--val_every 5]
-         [--held_out_max -1] [--val_splits a026_test,... --val_max 20] [--ref_epoch_steps 0] [--bench 0]
+         [--held_out_max -1] [--val_splits a026_test,... --val_max 20] [--ref_epoch_steps 0] [--bench 0] [--base_train all] [--list_only]
 """
-import os, sys, json, time, argparse, itertools
+import os, re, sys, json, time, argparse, itertools
 import torch
 import torch.nn as nn
 import hydra
@@ -130,6 +135,45 @@ def pick(names, rules):
     return train, held
 
 
+class Same(dict):
+    """a rules dict for pick() that gives one rule to every group (pick reads rules.get(group, "none"))"""
+
+    def __init__(self, rule):
+        super().__init__()
+        self.rule = rule
+
+    def get(self, key, default=None):
+        return self.rule
+
+
+def check_rule(rule):
+    """the rule of --base_train: all, none, even, odd or mod<M>=<r>.<r>... (pick would read an unknown rule as none: a typo must not drop the episodes silently)"""
+    if not (rule in ("all", "none", "even", "odd") or re.fullmatch(r"mod[1-9]\d*=\d+(\.\d+)*", rule)):
+        raise SystemExit(f"--base_train: unknown rule {rule!r} (all, none, even, odd or mod<M>=<r>.<r>...)")
+    return rule
+
+
+def pick_base(names, rule):
+    """names of the base split's training episodes -> indices into names of those that join the training under `rule` (the rules of pick, for every name)"""
+    return pick(names, Same(rule))[0]
+
+
+def episode_number(name):
+    return int(re.search(r"(\d+)", name.split("episode")[-1]).group(1))  # as pick()
+
+
+def split_summary(base_rec, record, rules):
+    """summary of <name>_split.json when --base_train is used: training episodes per split and, for the rule mod<M>=... of --extra_train (group all), the set of
+    remainders of their numbers modulo M. base_rec: the base split's record, record: {extra split: {"train": names, ...}}, rules: {group: rule}"""
+    per = {base_rec["split"]: len(base_rec["train"])}
+    per.update({xs: len(r["train"]) for xs, r in record.items()})
+    rule, rem = rules.get("all", ""), {}
+    if rule.startswith("mod"):
+        m = int(rule[3:].split("=")[0])
+        rem = {xs: {"modulus": m, "remainders": sorted({episode_number(n) % m for n in r["train"]})} for xs, r in record.items()}
+    return {"train_episodes": sum(per.values()), "per_split": per, "remainders": rem}
+
+
 def remap(path, data_root):
     """<anything>/acwm_phys/<env folder> -> <data_root>/<env folder>; a path without acwm_phys/ (cloth_sim) -> <data_root>/<last folder>"""
     path = str(path).rstrip("/")
@@ -173,6 +217,9 @@ def main():
     ap.add_argument("--val_max", type=int, default=20)
     ap.add_argument("--ref_epoch_steps", type=int, default=0, help="optimizer steps per epoch (0: one pass over the training slices)")
     ap.add_argument("--bench", type=int, default=0, help="measure the speeds with this many steps before training")
+    ap.add_argument("--base_train", default="all", help="rule (all|none|even|odd|mod<M>=<r>.<r>, by episode number) for the training episodes of the base split that join the training; "
+                    "its validation episodes and the action statistics stay (default all: as before)")
+    ap.add_argument("--list_only", action="store_true", help="write <name>_split.json and stop before the tokens are encoded")
     args = ap.parse_args()
     dev = args.device
     S = torch.load(args.slim, map_location="cpu")
@@ -207,8 +254,17 @@ def main():
     by_name = {n: i for i, n in enumerate(dset.video_names)}
     tr_idx, va_idx = [by_name[n] for n in S["train_names"]], [by_name[n] for n in S["val_names"]]
     print("split identical to torch's own on this machine:", list(trajs["train"].indices) == tr_idx, flush=True)
+    n_base = len(tr_idx)
+    if args.base_train != "all":  # which of the base split's training episodes join the training; its validation set and the action statistics stay
+        tr_idx = [tr_idx[k] for k in pick_base([dset.video_names[i] for i in tr_idx], check_rule(args.base_train))]
     if args.max_episodes:
         tr_idx, va_idx = tr_idx[: args.max_episodes], va_idx[: max(args.max_episodes // 4, 2)]
+    base_rec = None
+    if args.base_train != "all":
+        base_rec = {"split": getattr(getattr(dset, "split_path", None), "name", "base"), "rule": args.base_train, "n_train_before": n_base,
+                    "train": [dset.video_names[i] for i in tr_idx]}
+        print(f"base split {base_rec['split']}: {len(tr_idx)} of {n_base} training episodes into training (--base_train {args.base_train}); "
+              f"{len(va_idx)} validation episodes and the action statistics kept", flush=True)
     sets = {"train": [(dset, i) for i in tr_idx], "valid": [(dset, i) for i in va_idx]}
     record = {}
     for xs in [s for s in args.extra_split.split(",") if s]:  # same action normalization as the training data
@@ -223,9 +279,16 @@ def main():
             sets[f"ood_{g}" if g != "all" else f"ood_{xs}"] = [(extra, i) for i in v]
         record[xs] = {"train": [extra.video_names[i] for i in ex_train], "held_out": {g: [extra.video_names[i] for i in v] for g, v in ex_held.items()}}
         print(f"extra split {xs}: {len(ex_train)} episodes into training, held out " + ", ".join(f"{g} {len(v)}" for g, v in ex_held.items()), flush=True)
-    if record:
+    assert sets["train"], "no training episodes: --base_train leaves none of the base split and no --extra_split adds any"
+    if record or base_rec:
         one = record[next(iter(record))] if len(record) == 1 else None  # one extra split: the old file layout
-        json.dump({"extra_split": args.extra_split, **(one if one else {"splits": record})}, open(os.path.join(args.out, f"{name}_split.json"), "w"), indent=1)
+        body = {"extra_split": args.extra_split, **(one if one else {"splits": record})}
+        if base_rec:  # only with --base_train: the base split's list, the counts per split and the remainders (the training list that the Engineer checks)
+            body.update({"base_train": base_rec, "summary": split_summary(base_rec, record, dict(r.split(":") for r in args.extra_train.split(",") if r))})
+        json.dump(body, open(os.path.join(args.out, f"{name}_split.json"), "w"), indent=1)
+    if args.list_only:
+        print(f"list only: {len(sets['train'])} training episodes, listed in {os.path.join(args.out, name + '_split.json')}", flush=True)
+        return
     for vs in [s for s in args.val_splits.split(",") if s]:
         v = make(vs, action_stats=(dset.action_mean, dset.action_std))
         sets[vs] = [(v, i) for i in range(min(args.val_max, len(v.video_names)) if not args.max_episodes else 2)]
