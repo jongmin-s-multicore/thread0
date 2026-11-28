@@ -1,6 +1,6 @@
 # LeHami predictors on PhyWorld parabola: do they keep an out-of-range velocity?
 
-Checkpoints, evaluation outputs, reports and videos: [huggingface.co/hanbin5/lehami-phyworld](https://huggingface.co/hanbin5/lehami-phyworld)
+Checkpoints, evaluation outputs, the evaluation videos (converted from PhyWorld), reports and videos: [huggingface.co/hanbin5/lehami-phyworld](https://huggingface.co/hanbin5/lehami-phyworld)
 
 A world model trained only on in-range data tends to predict out-of-range motion as if it were in range. On PhyWorld parabola (a red ball thrown horizontally; training velocities about 1.0 to 4.0 units/s), DINO-WM and LeWM predict a fast ball (true 5.25) at 3.0 to 4.0. This experiment asks whether the LeHami predictors (latent dynamics with a Hamiltonian structure, [rominay/LeHami](https://github.com/rominay/LeHami)) keep that velocity, and which encoder they need for it.
 
@@ -58,7 +58,9 @@ The code is the one that produced the results; only the machine paths were repla
 1. `export DINO_WORK=<a working folder>` and copy `work/*` into it.
 2. LeWM: clone [jongmin-s-multicore/le-wm](https://github.com/jongmin-s-multicore/le-wm) into `$DINO_WORK/le-wm-phyworld`. `jepa.py`, `module.py`, `utils.py` and `train.py` are those of commit `8edfeb3`. LeWM was trained with `acwm/train_timed.py` of branch `hanbin5/acwm-phys` (commit `fdf8471`, the same four files). Make a Python environment for it as its README says (`$DINO_WORK/le-wm/.venv` in the scripts).
 3. LeHami: clone [rominay/LeHami](https://github.com/rominay/LeHami) at commit `f90a3b1` into `$DINO_WORK/lehami` (Apache-2.0; not copied here).
-4. Data: PhyWorld (Kang et al., ICML 2025), Hugging Face [magicr/phyworld](https://huggingface.co/datasets/magicr/phyworld) (CC-BY-4.0), `id_ood_data/parabola_30K.hdf5` (training) and `parabola_eval.hdf5` (1,056 evaluation videos). We do not re-upload it. Convert both to the LeWM HDF5 layout with `work/le-wm-phyworld/phyworld/convert_phyworld.py` (deterministic: the videos in sorted group order, 224 px frames, gzip level 1) into `$DINO_WORK/data_ssd/lewm_phyworld/parabola_{train,eval}.h5`.
+4. Data: PhyWorld (Kang et al., ICML 2025), Hugging Face [magicr/phyworld](https://huggingface.co/datasets/magicr/phyworld) (CC BY 4.0), `id_ood_data/parabola_30K.hdf5` (training) and `parabola_eval.hdf5` (1,056 evaluation videos). The code reads both in the LeWM HDF5 layout at `$DINO_WORK/data_ssd/lewm_phyworld/parabola_{train,eval}.h5`. `work/le-wm-phyworld/phyworld/convert_phyworld.py` makes them (deterministic: the videos in sorted group order, 224 px frames, gzip level 1).
+   - Evaluation: the converted file is on Hugging Face under `data/` (`parabola_eval.h5`, `parabola_eval.npz`). It is a changed copy of the source file under the same license; `data/README.md` there gives the changes and the hashes. Converting the source file again gives both files back byte for byte.
+   - Training: not uploaded. Convert `parabola_30K.hdf5` with the same script.
 5. To run K2 or K5 without training LeWM, put `checkpoints/lewm/run1/` from Hugging Face at `$DINO_WORK/train_runs/lewm_phyworld/home/checkpoints/lewm_phyworld_parabola/` (the chains' default encoder file).
 6. The DINO-WM PhyWorld evaluation (`eval_step60000.npz`, the DINO-WM rows and the real-frame mask the reports use) is on Hugging Face under `eval/dinowm/`; put it at `$DINO_WORK/results/phyworld/main/eval_step60000.npz`.
 
@@ -80,7 +82,7 @@ Each chain runs a start check, a speed bench, the training, the evaluation of bo
 
 - `work/results/lehami_phyworld/lh_common.py` holds a modified copy of the loss of [rominay/LeHami](https://github.com/rominay/LeHami) (commit `f90a3b1`, Apache License 2.0, Copyright 2026 Romina Yalovetzky, Randall Balestriero, and Yann LeCun). Its license and NOTICE are in `LICENSES/`, and a notice comment at the top of the file says what was changed.
 - LeWM: [le-wm](https://github.com/jongmin-s-multicore/le-wm), MIT License (`LICENSES/le-wm-LICENSE-MIT.txt`). The scripts in `work/le-wm-phyworld/phyworld/` were written for this experiment.
-- PhyWorld data: [magicr/phyworld](https://huggingface.co/datasets/magicr/phyworld), CC-BY-4.0, not included.
+- PhyWorld data: [magicr/phyworld](https://huggingface.co/datasets/magicr/phyworld), CC BY 4.0. The converted evaluation videos on Hugging Face (`data/`) are a changed copy under the same license. The training videos are not included.
 - No license has been chosen for the other code, the checkpoints and the evaluation files.
 
 ## Hugging Face contents
@@ -94,5 +96,6 @@ Each chain runs a start check, a speed bench, the training, the evaluation of bo
 | `eval/lewm_reeval/`, `eval/dinowm/` | LeWM re-evaluated with the context frames 1-3 (report rows), the DINO-WM evaluation |
 | `reports/`, `videos/` | the reports and the rollout videos (also at half speed) |
 | Part 2 (uploaded later) | the step-30,000 evaluations and the K0 readout arrays (3.81 GB) |
+| `data/` (Part 3) | the 1,056 evaluation videos converted from PhyWorld (`parabola_eval.h5`, `.npz`, 118 MB), with `data/README.md` (source, CC BY 4.0, changes, hashes) |
 
 Paths inside the json files read `$DINO_WORK/...`.
