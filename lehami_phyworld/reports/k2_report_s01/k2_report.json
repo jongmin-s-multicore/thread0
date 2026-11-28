@@ -1,0 +1,3822 @@
+{
+ "thresholds": {
+  "G1_fast_mean": 4.7,
+  "G1_fast_slope": 0.7,
+  "S_id_slope": 0.8,
+  "x_r2_below": 0.9,
+  "x_r2_from": 0.95
+ },
+ "rule3_limits": {
+  "value_tol": 0.01,
+  "float16_steps": 1,
+  "allow_gpu_mismatch": false
+ },
+ "rule3": {
+  "K2_A0_30000": {
+   "name": "K2_A0_30000",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armA_s0/eval_step30000/eval_step30000.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.263106430871318,
+     "stored": 5.263106430871318,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9899436965345697,
+     "stored": 0.9899436965345697,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.4955539495655983,
+     "stored": 2.4955539495655983,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 0.9976553479547097,
+     "stored": 0.9976553479547097,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9965384727205543,
+     "stored": 0.9965384727205543,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9995361068802278,
+     "stored": 0.9995361068802278,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9995502282531379,
+     "stored": 0.9995502282531379,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.6942610906230079,
+     "stored": 0.6942610906230079,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9360768285881238,
+     "stored": 0.9360768285881238,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.919295049578941,
+     "stored": 0.919295049578941,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0790823698043823,
+     "stored": 1.0790823698043823,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "4efca584607d6369",
+    "stored": "4efca584607d6369",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090 Ti",
+    "stored": "NVIDIA GeForce RTX 3090 Ti",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_A0_61170": {
+   "name": "K2_A0_61170",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armA_s0/eval_step61170/eval_step61170.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.252813117747957,
+     "stored": 5.252813117747957,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 1.056041270140304,
+     "stored": 1.056041270140304,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.485349014250919,
+     "stored": 2.485349014250919,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 0.994516079332314,
+     "stored": 0.994516079332314,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.99695831725558,
+     "stored": 0.99695831725558,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9997280882249281,
+     "stored": 0.9997280882249281,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9997970633224246,
+     "stored": 0.9997970633224246,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.5954728258980646,
+     "stored": 0.5954728258980646,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9211318014031589,
+     "stored": 0.9211318014031589,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.8932368617989551,
+     "stored": 0.8932368617989551,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.076805591583252,
+     "stored": 1.076805591583252,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "f092f025cdb6f4c9",
+    "stored": "f092f025cdb6f4c9",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090 Ti",
+    "stored": "NVIDIA GeForce RTX 3090 Ti",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_A1_30000": {
+   "name": "K2_A1_30000",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armA_s1/eval_step30000/eval_step30000.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.285123618075041,
+     "stored": 5.285123618075041,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9819076460826558,
+     "stored": 0.9819076460826558,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.500442994965447,
+     "stored": 2.500442994965447,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 0.9986382945973604,
+     "stored": 0.9986382945973604,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9940068623259639,
+     "stored": 0.9940068623259639,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9995487978864717,
+     "stored": 0.9995487978864717,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9996738249466677,
+     "stored": 0.9996738249466677,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.6798328426149156,
+     "stored": 0.6798328426149156,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9271790066396141,
+     "stored": 0.9271790066396141,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.9011557009502597,
+     "stored": 0.9011557009502597,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0719658136367798,
+     "stored": 1.0719658136367798,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "f0baf1be3c8f3310",
+    "stored": "f0baf1be3c8f3310",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_A1_61170": {
+   "name": "K2_A1_61170",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armA_s1/eval_step61170/eval_step61170.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.200170417400924,
+     "stored": 5.200170417400924,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9402438289908093,
+     "stored": 0.9402438289908093,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.4824685851732893,
+     "stored": 2.4824685851732893,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 0.998237050861669,
+     "stored": 0.998237050861669,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9957179357363515,
+     "stored": 0.9957179357363515,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9997492382618386,
+     "stored": 0.9997492382618386,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998056942164592,
+     "stored": 0.9998056942164592,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.631142646074295,
+     "stored": 0.631142646074295,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.8837155104445311,
+     "stored": 0.8837155104445311,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.8140295939397828,
+     "stored": 0.8140295939397828,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0753250122070312,
+     "stored": 1.0753250122070312,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "0c3ec76855570cde",
+    "stored": "0c3ec76855570cde",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_B0_30000": {
+   "name": "K2_B0_30000",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armB_s0/eval_step30000/eval_step30000.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.2413426254960624,
+     "stored": 5.2413426254960624,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9867858282438148,
+     "stored": 0.9867858282438148,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.495360792887331,
+     "stored": 2.495360792887331,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 1.0039203696780732,
+     "stored": 1.0039203696780732,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9979334523382645,
+     "stored": 0.9979334523382645,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9998955635430172,
+     "stored": 0.9998955635430172,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998393872454782,
+     "stored": 0.9998393872454782,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.5263492796156142,
+     "stored": 0.5263492796156142,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9746133121361524,
+     "stored": 0.9746133121361524,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.9596297686591972,
+     "stored": 0.9596297686591972,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0818791389465332,
+     "stored": 1.0818791389465332,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "16d9e9548c666302",
+    "stored": "16d9e9548c666302",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_B0_61170": {
+   "name": "K2_B0_61170",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armB_s0/eval_step61170/eval_step61170.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.305987468196286,
+     "stored": 5.305987468196286,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 1.0099189497853627,
+     "stored": 1.0099189497853627,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.500358515917653,
+     "stored": 2.500358515917653,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 1.0024266124692476,
+     "stored": 1.0024266124692476,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9968019794447801,
+     "stored": 0.9968019794447801,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9999205488178646,
+     "stored": 0.9999205488178646,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998838355796947,
+     "stored": 0.9998838355796947,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.5841336747010549,
+     "stored": 0.5841336747010549,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9043844793540654,
+     "stored": 0.9043844793540654,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.85463301806691,
+     "stored": 0.85463301806691,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0867899656295776,
+     "stored": 1.0867899656295776,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "13e9cac34c134e9d",
+    "stored": "13e9cac34c134e9d",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_B1_30000": {
+   "name": "K2_B1_30000",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armB_s1/eval_step30000/eval_step30000.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.254675318120103,
+     "stored": 5.254675318120103,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9468021056550072,
+     "stored": 0.9468021056550072,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.5162582987486717,
+     "stored": 2.5162582987486717,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 1.0052112918911558,
+     "stored": 1.0052112918911558,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9980708684990028,
+     "stored": 0.9980708684990028,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9999008582598116,
+     "stored": 0.9999008582598116,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998232984052464,
+     "stored": 0.9998232984052464,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.6080236898528204,
+     "stored": 0.6080236898528204,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9583152376618995,
+     "stored": 0.9583152376618995,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.9333200722383805,
+     "stored": 0.9333200722383805,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0863643884658813,
+     "stored": 1.0863643884658813,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "1ebadec5894b6ba9",
+    "stored": "1ebadec5894b6ba9",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_B1_61170": {
+   "name": "K2_B1_61170",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armB_s1/eval_step61170/eval_step61170.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.266894583938399,
+     "stored": 5.266894583938399,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9770141241366992,
+     "stored": 0.9770141241366992,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.5074153792376475,
+     "stored": 2.5074153792376475,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 1.0019599054444777,
+     "stored": 1.0019599054444777,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9968573737361972,
+     "stored": 0.9968573737361972,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9999122503317973,
+     "stored": 0.9999122503317973,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998971136997158,
+     "stored": 0.9998971136997158,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.6112548112869263,
+     "stored": 0.6112548112869263,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.855103178208614,
+     "stored": 0.855103178208614,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.7616207228172827,
+     "stored": 0.7616207228172827,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0895975828170776,
+     "stored": 1.0895975828170776,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "0ec74f492ad329b8",
+    "stored": "0ec74f492ad329b8",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_C0_30000": {
+   "name": "K2_C0_30000",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armC_s0/eval_step30000/eval_step30000.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.281644491384728,
+     "stored": 5.281644491384728,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 1.0206010170055155,
+     "stored": 1.0206010170055155,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.512841680736253,
+     "stored": 2.512841680736253,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 1.0024408674707599,
+     "stored": 1.0024408674707599,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9948651305124925,
+     "stored": 0.9948651305124925,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.999889581755581,
+     "stored": 0.999889581755581,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998151519651869,
+     "stored": 0.9998151519651869,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.5572907262378268,
+     "stored": 0.5572907262378268,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9826392154997229,
+     "stored": 0.9826392154997229,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.9749535515676191,
+     "stored": 0.9749535515676191,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.086851954460144,
+     "stored": 1.086851954460144,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "111a7409fa30c1c0",
+    "stored": "111a7409fa30c1c0",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  },
+  "K2_C0_61170": {
+   "name": "K2_C0_61170",
+   "stored": "$DINO_WORK/runs/lehami_phyworld/k2_armC_s0/eval_step61170/eval_step61170.npz",
+   "rows": [
+    {
+     "kind": "rule",
+     "item": "velocity fast mean",
+     "k0": 5.210502652282065,
+     "stored": 5.210502652282065,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity fast slope",
+     "k0": 0.9763944442967751,
+     "stored": 0.9763944442967751,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID mean",
+     "k0": 2.4911233225856164,
+     "stored": 2.4911233225856164,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "velocity ID slope",
+     "k0": 0.9839455607173984,
+     "stored": 0.9839455607173984,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "r_ridge held-out R2",
+     "k0": 0.9952533312987064,
+     "stored": 0.9952533312987064,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 x",
+     "k0": 0.9998981285576999,
+     "stored": 0.9998981285576999,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "rule",
+     "item": "xy_mlp held-out R2 y",
+     "k0": 0.9998752764349249,
+     "stored": 0.9998752764349249,
+     "diff": 0.0,
+     "status": "within"
+    },
+    {
+     "kind": "info",
+     "item": "velocity slow mean",
+     "k0": 0.5040174822012583,
+     "stored": 0.5040174822012583,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 x",
+     "k0": 0.9808131260077814,
+     "stored": 0.9808131260077814,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "xy_ridge held-out R2 y",
+     "k0": 0.9711001504263957,
+     "stored": 0.9711001504263957,
+     "diff": 0.0,
+     "status": "info"
+    },
+    {
+     "kind": "info",
+     "item": "r_cfridge, largest of the five groups (ID)",
+     "k0": 1.0871440172195435,
+     "stored": 1.0871440172195435,
+     "diff": 0.0,
+     "status": "info"
+    }
+   ],
+   "array": {
+    "max_steps": 0,
+    "entries_beyond": 0,
+    "equal_fraction": 1.0,
+    "entries": 3244032
+   },
+   "q_array": {
+    "max_abs_diff": 0.0
+   },
+   "cf_array": {
+    "xy_cf_real_max_abs_diff": 0.0,
+    "nan_pattern_equal": true
+   },
+   "fit_array": {
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "equal_fraction": 1.0
+   },
+   "weights": {
+    "k0": "a4f94415f8d34f9f",
+    "stored": "a4f94415f8d34f9f",
+    "same": true
+   },
+   "gpu": {
+    "k0": "NVIDIA GeForce RTX 3090",
+    "stored": "NVIDIA GeForce RTX 3090",
+    "same": true
+   },
+   "stored_pass": {
+    "G1": true,
+    "S": true
+   },
+   "reread_pass": {
+    "G1": true,
+    "S": true
+   },
+   "verdict": "pass",
+   "why": null
+  }
+ },
+ "erase": {
+  "A0": {
+   "reading": "지우지 않음",
+   "failed": [],
+   "items": {
+    "G1": true,
+    "S": true
+   },
+   "rule3": "pass"
+  },
+  "B0": {
+   "reading": "지우지 않음",
+   "failed": [],
+   "items": {
+    "G1": true,
+    "S": true
+   },
+   "rule3": "pass"
+  },
+  "C0": {
+   "reading": "지우지 않음",
+   "failed": [],
+   "items": {
+    "G1": true,
+    "S": true
+   },
+   "rule3": "pass"
+  },
+  "A1": {
+   "reading": "지우지 않음",
+   "failed": [],
+   "items": {
+    "G1": true,
+    "S": true
+   },
+   "rule3": "pass"
+  },
+  "B1": {
+   "reading": "지우지 않음",
+   "failed": [],
+   "items": {
+    "G1": true,
+    "S": true
+   },
+   "rule3": "pass"
+  }
+ },
+ "trend_30000": {
+  "A0": {
+   "G1": true,
+   "S": true,
+   "x_r2": 0.9998316519361398
+  },
+  "B0": {
+   "G1": true,
+   "S": true,
+   "x_r2": 0.9999385324531004
+  },
+  "C0": {
+   "G1": true,
+   "S": true,
+   "x_r2": 0.9999250274121764
+  },
+  "A1": {
+   "G1": true,
+   "S": true,
+   "x_r2": 0.999860702404848
+  },
+  "B1": {
+   "G1": true,
+   "S": true,
+   "x_r2": 0.9999447409888721
+  }
+ },
+ "hypotheses": {
+  "seed": 0,
+  "passed_rule3": [
+   "A",
+   "B",
+   "C"
+  ],
+  "all_three_passed_rule3": true,
+  "hypotheses": {
+   "H-K2a": {
+    "prediction": {
+     "text": "세 arm 모두 CLS 의 S 가 넘지 못함",
+     "arms_meeting": [],
+     "met": false
+    },
+    "refutation": {
+     "text": "둘 이상의 arm 에서 CLS 의 S 가 넘음",
+     "arms_meeting": [
+      "A",
+      "B",
+      "C"
+     ],
+     "met": true
+    },
+    "verdict": "반박"
+   },
+   "H-K2b": {
+    "prediction": {
+     "text": "둘 이상의 arm 이 CLS 의 x R2 ≥ 0.95 이고 S 를 넘음",
+     "arms_meeting": [
+      "A",
+      "B",
+      "C"
+     ],
+     "met": true
+    },
+    "refutation": {
+     "text": "세 arm 모두 CLS 의 x R2 가 0.9 아래",
+     "arms_meeting": [],
+     "met": false
+    },
+    "verdict": "맞음"
+   }
+  }
+ },
+ "arms": {
+  "A": {
+   "result": {
+    "gate_passed": true,
+    "class": "follows"
+   },
+   "text": "gate 통과, follows"
+  },
+  "B": {
+   "result": {
+    "gate_passed": true,
+    "class": "follows"
+   },
+   "text": "gate 통과, follows"
+  },
+  "C": {
+   "result": null,
+   "text": "seed 0 만 읽음: 값만"
+  }
+ },
+ "k0": {
+  "K2_A0_30000": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9962588252679787,
+      0.9980071888761849
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9998316519361398,
+      0.999774662105777
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999418619529192
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.01,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 41,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -0.4478331914988176,
+       "r2_y": -1.6327059593920321
+      },
+      "xy_mlp": {
+       "r2_x": 0.6124334539732008,
+       "r2_y": 0.759292965667757
+      },
+      "r_ridge": {
+       "r2": 0.5805077026367762
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4928695565522316,
+       "real_slope": 0.9875696568140583
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5695712930626339,
+       "real_slope": 1.072494602378677
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.317431809098431,
+       "real_slope": 1.0710713447061098
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7842711103813989
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4502191657407416
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.14646999537944794,
+       "xy_rmse_cf": 0.06514724344015121,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.072038173675537,
+       "r_cf": 1.0803488492965698,
+       "r_cfridge": 1.0803757905960083
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.0856493711471558,
+       "xy_rmse_cf": 1.038512945175171,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1062120199203491,
+       "r_cf": 1.1265860795974731,
+       "r_cfridge": 1.1269546747207642
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.4284554719924927,
+       "xy_rmse_cf": 0.16366656124591827,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0670868158340454,
+       "r_cf": 1.0755784511566162,
+       "r_cfridge": 1.0753093957901
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.6060866117477417,
+       "xy_rmse_cf": 0.38753363490104675,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.8680623173713684,
+       "r_cf": 0.44912806153297424,
+       "r_cfridge": 0.44737502932548523
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.7491531372070312,
+       "xy_rmse_cf": 0.11429856717586517,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.317627191543579,
+       "r_cf": 1.7801676988601685,
+       "r_cfridge": 1.7839200496673584
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9360768285881238,
+      0.919295049578941
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9995361068802278,
+      0.9995502282531379
+     ],
+     "r_ridge_held_out_r2": [
+      0.9965384727205543
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 51,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -3.9276321846657893,
+       "r2_y": -10.111345362396593
+      },
+      "xy_mlp": {
+       "r2_x": 0.5931040042419031,
+       "r2_y": 0.6799354932760462
+      },
+      "r_ridge": {
+       "r2": 0.3947757843685439
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4955539495655983,
+       "real_slope": 0.9976553479547097
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6942610906230079,
+       "real_slope": 0.8948885766314523
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.263106430871318,
+       "real_slope": 0.9899436965345697
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7859077412221167
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.45071035582158303
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.3628411591053009,
+       "xy_rmse_cf": 0.11874869465827942,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0681699514389038,
+       "r_cf": 1.0806008577346802,
+       "r_cfridge": 1.0790823698043823
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.2579452991485596,
+       "xy_rmse_cf": 1.0283384323120117,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0804433822631836,
+       "r_cf": 1.12614905834198,
+       "r_cfridge": 1.1294358968734741
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.5920906066894531,
+       "xy_rmse_cf": 0.2203129082918167,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.066445231437683,
+       "r_cf": 1.0758891105651855,
+       "r_cfridge": 1.080446720123291
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.2906298637390137,
+       "xy_rmse_cf": 0.5238235592842102,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.9799049496650696,
+       "r_cf": 0.4487801194190979,
+       "r_cfridge": 0.4715327024459839
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.3593192100524902,
+       "xy_rmse_cf": 0.19675977528095245,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.2316452264785767,
+       "r_cf": 1.782019853591919,
+       "r_cfridge": 1.7867164611816406
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090 Ti",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_A0_61170": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9973151364451629,
+      0.9986345682316458
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9998894949085275,
+      0.9999050646526482
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999379057971828
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.01,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 48,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -0.4807460181544423,
+       "r2_y": -6.475955034791205
+      },
+      "xy_mlp": {
+       "r2_x": 0.7079974977502295,
+       "r2_y": 0.6965213094832365
+      },
+      "r_ridge": {
+       "r2": 0.6722174371960999
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.5028662248091265,
+       "real_slope": 0.9908208111107383
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6299936241573757,
+       "real_slope": 1.1697602593431284
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.264594399492548,
+       "real_slope": 0.9916014604567064
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7849597116074865
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.45205354255934554
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.10089552402496338,
+       "xy_rmse_cf": 0.062464240938425064,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0728559494018555,
+       "r_cf": 1.080782413482666,
+       "r_cfridge": 1.0800771713256836
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.0362714529037476,
+       "xy_rmse_cf": 0.918804407119751,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1093307733535767,
+       "r_cf": 1.1275088787078857,
+       "r_cfridge": 1.1274001598358154
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.4149866998195648,
+       "xy_rmse_cf": 0.14869064092636108,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0685046911239624,
+       "r_cf": 1.076088786125183,
+       "r_cfridge": 1.0753834247589111
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.114570379257202,
+       "xy_rmse_cf": 0.3922118842601776,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.806591808795929,
+       "r_cf": 0.4505403935909271,
+       "r_cfridge": 0.44818371534347534
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.0312366485595703,
+       "xy_rmse_cf": 0.06948539614677429,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.3645151853561401,
+       "r_cf": 1.7802636623382568,
+       "r_cfridge": 1.7817919254302979
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9211318014031589,
+      0.8932368617989551
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9997280882249281,
+      0.9997970633224246
+     ],
+     "r_ridge_held_out_r2": [
+      0.99695831725558
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 53,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -0.6539541447963584,
+       "r2_y": -0.8385969536352635
+      },
+      "xy_mlp": {
+       "r2_x": 0.5817765000126441,
+       "r2_y": 0.660946352686541
+      },
+      "r_ridge": {
+       "r2": 0.4704364278753237
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.485349014250919,
+       "real_slope": 0.994516079332314
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5954728258980646,
+       "real_slope": 1.2423267434625063
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.252813117747957,
+       "real_slope": 1.056041270140304
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7844130383834005
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4464617828942007
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.27018997073173523,
+       "xy_rmse_cf": 0.08823587000370026,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0679908990859985,
+       "r_cf": 1.0804026126861572,
+       "r_cfridge": 1.076805591583252
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.2154297828674316,
+       "xy_rmse_cf": 0.8258203268051147,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0945779085159302,
+       "r_cf": 1.1266965866088867,
+       "r_cfridge": 1.1262866258621216
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.6017190217971802,
+       "xy_rmse_cf": 0.20621569454669952,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0662281513214111,
+       "r_cf": 1.075514316558838,
+       "r_cfridge": 1.078073501586914
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.424997329711914,
+       "xy_rmse_cf": 0.40449631214141846,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.953795313835144,
+       "r_cf": 0.44413426518440247,
+       "r_cfridge": 0.44855326414108276
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.4076186418533325,
+       "xy_rmse_cf": 0.110829658806324,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.2948261499404907,
+       "r_cf": 1.7797551155090332,
+       "r_cfridge": 1.7922477722167969
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090 Ti",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_A1_30000": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9977289210502319,
+      0.998555844870013
+     ],
+     "xy_mlp_held_out_r2": [
+      0.999860702404848,
+      0.9998650942361106
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999297993845931
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.01,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 45,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.18258862665394404,
+       "r2_y": -0.1634259326123062
+      },
+      "xy_mlp": {
+       "r2_x": 0.7477623135637133,
+       "r2_y": 0.7032124886258172
+      },
+      "r_ridge": {
+       "r2": 0.8344699273198734
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4779194608481245,
+       "real_slope": 0.9904237940633005
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.576194081041548,
+       "real_slope": 1.184941214673659
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.296646902394115,
+       "real_slope": 1.0599454411759803
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7840180606359526
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.45168350636959076
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.09362005442380905,
+       "xy_rmse_cf": 0.06924505531787872,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0773142576217651,
+       "r_cf": 1.0805283784866333,
+       "r_cfridge": 1.0806821584701538
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.052316665649414,
+       "xy_rmse_cf": 1.0047413110733032,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1189374923706055,
+       "r_cf": 1.1273876428604126,
+       "r_cfridge": 1.127654790878296
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.35858869552612305,
+       "xy_rmse_cf": 0.14305326342582703,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0728576183319092,
+       "r_cf": 1.0757783651351929,
+       "r_cfridge": 1.076284646987915
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.7021408081054688,
+       "xy_rmse_cf": 0.3820013999938965,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.7053449153900146,
+       "r_cf": 0.45001137256622314,
+       "r_cfridge": 0.4468423128128052
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.1243904829025269,
+       "xy_rmse_cf": 0.08294030278921127,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.5185846090316772,
+       "r_cf": 1.7803188562393188,
+       "r_cfridge": 1.7831242084503174
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9271790066396141,
+      0.9011557009502597
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9995487978864717,
+      0.9996738249466677
+     ],
+     "r_ridge_held_out_r2": [
+      0.9940068623259639
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 57,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.4492977144913075,
+       "r2_y": -1.1567908404111171
+      },
+      "xy_mlp": {
+       "r2_x": 0.7213055023914989,
+       "r2_y": 0.7977181663480444
+      },
+      "r_ridge": {
+       "r2": 0.48468672357095266
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.500442994965447,
+       "real_slope": 0.9986382945973604
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6798328426149156,
+       "real_slope": 0.9285851027451307
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.285123618075041,
+       "real_slope": 0.9819076460826558
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.792848841538505
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4510734412405226
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.2220062017440796,
+       "xy_rmse_cf": 0.09454900771379471,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.065130352973938,
+       "r_cf": 1.081855297088623,
+       "r_cfridge": 1.0719658136367798
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.078383207321167,
+       "xy_rmse_cf": 0.8954934477806091,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0976769924163818,
+       "r_cf": 1.1287578344345093,
+       "r_cfridge": 1.1250423192977905
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.4656464755535126,
+       "xy_rmse_cf": 0.19731076061725616,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0510263442993164,
+       "r_cf": 1.077303409576416,
+       "r_cfridge": 1.0658035278320312
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.9824376106262207,
+       "xy_rmse_cf": 0.5348067283630371,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.9473023414611816,
+       "r_cf": 0.4497482478618622,
+       "r_cfridge": 0.47725269198417664
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.8903836011886597,
+       "xy_rmse_cf": 0.09760594367980957,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.3297381401062012,
+       "r_cf": 1.7888784408569336,
+       "r_cfridge": 1.7874269485473633
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_A1_61170": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9984835290374445,
+      0.9989981189449555
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9998913386346607,
+      0.9999126912609109
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999154563919315
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.01,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 38,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.35202889364808354,
+       "r2_y": 0.14091308529706836
+      },
+      "xy_mlp": {
+       "r2_x": 0.6271881078083641,
+       "r2_y": 0.5044168937016542
+      },
+      "r_ridge": {
+       "r2": 0.6918982479346811
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.5027567464293856,
+       "real_slope": 1.0008749174561729
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.615820931063758,
+       "real_slope": 1.3057864179798195
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.328079692906503,
+       "real_slope": 1.0894793914370924
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.783672725397443
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.45059492252767086
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.14759574830532074,
+       "xy_rmse_cf": 0.06164894625544548,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.069828748703003,
+       "r_cf": 1.0803436040878296,
+       "r_cfridge": 1.0796968936920166
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.082370400428772,
+       "xy_rmse_cf": 1.0432101488113403,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1039923429489136,
+       "r_cf": 1.125946044921875,
+       "r_cfridge": 1.1273503303527832
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.3737608790397644,
+       "xy_rmse_cf": 0.1344459503889084,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0666968822479248,
+       "r_cf": 1.0756698846817017,
+       "r_cfridge": 1.0765239000320435
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.033064842224121,
+       "xy_rmse_cf": 0.34749823808670044,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.6956910490989685,
+       "r_cf": 0.4500351846218109,
+       "r_cfridge": 0.4473026990890503
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.7222238779067993,
+       "xy_rmse_cf": 0.10841073840856552,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.3245184421539307,
+       "r_cf": 1.7793492078781128,
+       "r_cfridge": 1.7841949462890625
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.8837155104445311,
+      0.8140295939397828
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9997492382618386,
+      0.9998056942164592
+     ],
+     "r_ridge_held_out_r2": [
+      0.9957179357363515
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 56,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -4.2003448925155995,
+       "r2_y": -5.1167276186443535
+      },
+      "xy_mlp": {
+       "r2_x": 0.7252964910845449,
+       "r2_y": 0.7352324171625306
+      },
+      "r_ridge": {
+       "r2": 0.4656173346914805
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4824685851732893,
+       "real_slope": 0.998237050861669
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.631142646074295,
+       "real_slope": 1.0582472398584963
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.200170417400924,
+       "real_slope": 0.9402438289908093
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.783566794579937
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4507828876376152
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.37121260166168213,
+       "xy_rmse_cf": 0.09182316064834595,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0664517879486084,
+       "r_cf": 1.0808110237121582,
+       "r_cfridge": 1.0753250122070312
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.151804804801941,
+       "xy_rmse_cf": 0.7997735142707825,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0954344272613525,
+       "r_cf": 1.126979112625122,
+       "r_cfridge": 1.1173938512802124
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.5185403227806091,
+       "xy_rmse_cf": 0.17470896244049072,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.060468316078186,
+       "r_cf": 1.0760254859924316,
+       "r_cfridge": 1.0695511102676392
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.6886202096939087,
+       "xy_rmse_cf": 0.4605902433395386,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.9601225852966309,
+       "r_cf": 0.4511363208293915,
+       "r_cfridge": 0.48695817589759827
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.3768142461776733,
+       "xy_rmse_cf": 0.12823960185050964,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.2930958271026611,
+       "r_cf": 1.7794418334960938,
+       "r_cfridge": 1.7698744535446167
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_B0_30000": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9993855656109011,
+      0.9991834696431734
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999385324531004,
+      0.9999034225863956
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999075396471122
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 54,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.5529343052280857,
+       "r2_y": 0.6758650430853117
+      },
+      "xy_mlp": {
+       "r2_x": 0.8041608595828671,
+       "r2_y": 0.6833021240837501
+      },
+      "r_ridge": {
+       "r2": 0.8880554529914231
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.49161333447755,
+       "real_slope": 0.9967081138086119
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6295341551303864,
+       "real_slope": 1.1957712077042633
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.278829327511667,
+       "real_slope": 1.0309561024587632
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7861495143364345
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4511820338666439
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.0499415397644043,
+       "xy_rmse_cf": 0.045501112937927246,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0769367218017578,
+       "r_cf": 1.0800584554672241,
+       "r_cfridge": 1.0806266069412231
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.862339973449707,
+       "xy_rmse_cf": 1.0430629253387451,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.119127869606018,
+       "r_cf": 1.1265214681625366,
+       "r_cfridge": 1.1274102926254272
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.18736372888088226,
+       "xy_rmse_cf": 0.08276229351758957,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0729484558105469,
+       "r_cf": 1.075520396232605,
+       "r_cfridge": 1.076395034790039
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.7980536222457886,
+       "xy_rmse_cf": 0.2932426929473877,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.6549668908119202,
+       "r_cf": 0.44973987340927124,
+       "r_cfridge": 0.4496815800666809
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.6344849467277527,
+       "xy_rmse_cf": 0.04139875993132591,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.5463056564331055,
+       "r_cf": 1.781500220298767,
+       "r_cfridge": 1.780709981918335
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9746133121361524,
+      0.9596297686591972
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9998955635430172,
+      0.9998393872454782
+     ],
+     "r_ridge_held_out_r2": [
+      0.9979334523382645
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 58,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.07540977888183586,
+       "r2_y": -0.5747083328260973
+      },
+      "xy_mlp": {
+       "r2_x": 0.7603574778838851,
+       "r2_y": 0.7596801614568961
+      },
+      "r_ridge": {
+       "r2": 0.6900717774080403
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.495360792887331,
+       "real_slope": 1.0039203696780732
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5263492796156142,
+       "real_slope": 1.1593203538773105
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.2413426254960624,
+       "real_slope": 0.9867858282438148
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7835826523720273
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4488790045595831
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.09902962297201157,
+       "xy_rmse_cf": 0.05552159994840622,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.069229006767273,
+       "r_cf": 1.0801321268081665,
+       "r_cfridge": 1.0818791389465332
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.884497880935669,
+       "xy_rmse_cf": 0.8909061551094055,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0985503196716309,
+       "r_cf": 1.1261506080627441,
+       "r_cfridge": 1.121219515800476
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.22772987186908722,
+       "xy_rmse_cf": 0.10151150077581406,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.063757300376892,
+       "r_cf": 1.0750823020935059,
+       "r_cfridge": 1.074821949005127
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.8009660243988037,
+       "xy_rmse_cf": 0.44735100865364075,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.737411618232727,
+       "r_cf": 0.44736263155937195,
+       "r_cfridge": 0.4635373055934906
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.6511818170547485,
+       "xy_rmse_cf": 0.05044405162334442,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.3331589698791504,
+       "r_cf": 1.7802098989486694,
+       "r_cfridge": 1.77754807472229
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_B0_61170": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9996802341570001,
+      0.9995408304086669
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999670962700421,
+      0.9999468318889632
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999139369080924
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 34,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.667701192323042,
+       "r2_y": 0.6152396576295887
+      },
+      "xy_mlp": {
+       "r2_x": 0.7781862250765692,
+       "r2_y": 0.7076209172975603
+      },
+      "r_ridge": {
+       "r2": 0.8111585481999256
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4958551366521857,
+       "real_slope": 1.001820786503618
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5721123218536377,
+       "real_slope": 1.2216826367611977
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.262376637470843,
+       "real_slope": 1.0095338094857782
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7858906404839623
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4491137005388737
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.10778716951608658,
+       "xy_rmse_cf": 0.05117092281579971,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0749473571777344,
+       "r_cf": 1.0804535150527954,
+       "r_cfridge": 1.0789135694503784
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.9173168540000916,
+       "xy_rmse_cf": 0.9673860669136047,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1138864755630493,
+       "r_cf": 1.12734854221344,
+       "r_cfridge": 1.1266207695007324
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.22126077115535736,
+       "xy_rmse_cf": 0.08088571578264236,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.07003915309906,
+       "r_cf": 1.0757254362106323,
+       "r_cfridge": 1.0757085084915161
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.7958122491836548,
+       "xy_rmse_cf": 0.32642239332199097,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.7260355353355408,
+       "r_cf": 0.44795987010002136,
+       "r_cfridge": 0.4477507472038269
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.9288380742073059,
+       "xy_rmse_cf": 0.06347417831420898,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.4806236028671265,
+       "r_cf": 1.7816524505615234,
+       "r_cfridge": 1.7849981784820557
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9043844793540654,
+      0.85463301806691
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999205488178646,
+      0.9998838355796947
+     ],
+     "r_ridge_held_out_r2": [
+      0.9968019794447801
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 55,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -3.3319510967134365,
+       "r2_y": -6.0614715611848915
+      },
+      "xy_mlp": {
+       "r2_x": 0.6919865412738708,
+       "r2_y": 0.7471421564742347
+      },
+      "r_ridge": {
+       "r2": 0.6644054439086384
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.500358515917653,
+       "real_slope": 1.0024266124692476
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5841336747010549,
+       "real_slope": 1.2234821287440318
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.305987468196286,
+       "real_slope": 1.0099189497853627
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7839535911168372
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4508831362343497
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.1759137511253357,
+       "xy_rmse_cf": 0.060141704976558685,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0636540651321411,
+       "r_cf": 1.0799827575683594,
+       "r_cfridge": 1.0867899656295776
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.958926796913147,
+       "xy_rmse_cf": 1.037588119506836,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0875818729400635,
+       "r_cf": 1.1255074739456177,
+       "r_cfridge": 1.13958740234375
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.2576519846916199,
+       "xy_rmse_cf": 0.10520106554031372,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0586609840393066,
+       "r_cf": 1.0753651857376099,
+       "r_cfridge": 1.0794328451156616
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.9970321655273438,
+       "xy_rmse_cf": 0.4596027433872223,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.7044718861579895,
+       "r_cf": 0.450157105922699,
+       "r_cfridge": 0.4637738764286041
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 1.0889427661895752,
+       "xy_rmse_cf": 0.05678963661193848,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.2832846641540527,
+       "r_cf": 1.779259204864502,
+       "r_cfridge": 1.7600873708724976
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_B1_30000": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9997080273378435,
+      0.9994379956490449
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999447409888721,
+      0.999902663839131
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999018976153984
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 56,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.7966510996392477,
+       "r2_y": 0.5347862931137115
+      },
+      "xy_mlp": {
+       "r2_x": 0.8149601469982266,
+       "r2_y": 0.8003802075018646
+      },
+      "r_ridge": {
+       "r2": 0.7926494284608341
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.511049789009672,
+       "real_slope": 1.00217837736285
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.7212287220689986,
+       "real_slope": 1.2324229335668035
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.265044319735031,
+       "real_slope": 1.0355259231067595
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7846478966493453
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.45150672478808296
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.07042038440704346,
+       "xy_rmse_cf": 0.062073394656181335,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0731098651885986,
+       "r_cf": 1.0803824663162231,
+       "r_cfridge": 1.0804649591445923
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.8862573504447937,
+       "xy_rmse_cf": 1.421884298324585,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1127824783325195,
+       "r_cf": 1.1270111799240112,
+       "r_cfridge": 1.12761390209198
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.20339973270893097,
+       "xy_rmse_cf": 0.09598331153392792,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0693821907043457,
+       "r_cf": 1.0759245157241821,
+       "r_cfridge": 1.0754735469818115
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.6192620992660522,
+       "xy_rmse_cf": 0.3939177691936493,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.6547091603279114,
+       "r_cf": 0.44972917437553406,
+       "r_cfridge": 0.4506460726261139
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.501270592212677,
+       "xy_rmse_cf": 0.07208673655986786,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.4002002477645874,
+       "r_cf": 1.7801625728607178,
+       "r_cfridge": 1.7806469202041626
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9583152376618995,
+      0.9333200722383805
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999008582598116,
+      0.9998232984052464
+     ],
+     "r_ridge_held_out_r2": [
+      0.9980708684990028
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 33,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.2236551551528887,
+       "r2_y": -0.6702718809848263
+      },
+      "xy_mlp": {
+       "r2_x": 0.7749432000089564,
+       "r2_y": 0.7822253458943098
+      },
+      "r_ridge": {
+       "r2": 0.5702187846388789
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.5162582987486717,
+       "real_slope": 1.0052112918911558
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6080236898528204,
+       "real_slope": 1.1731962596668912
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.254675318120103,
+       "real_slope": 0.9468021056550072
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.788325005343982
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.449141721551617
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.12715260684490204,
+       "xy_rmse_cf": 0.05654202774167061,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.060998558998108,
+       "r_cf": 1.0807057619094849,
+       "r_cfridge": 1.0863643884658813
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.0002567768096924,
+       "xy_rmse_cf": 1.0144233703613281,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.0862455368041992,
+       "r_cf": 1.1264917850494385,
+       "r_cfridge": 1.1403863430023193
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.252625972032547,
+       "xy_rmse_cf": 0.1111619770526886,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0539227724075317,
+       "r_cf": 1.075882911682129,
+       "r_cfridge": 1.0796760320663452
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.8043535947799683,
+       "xy_rmse_cf": 0.31862306594848633,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.7840771079063416,
+       "r_cf": 0.4481470286846161,
+       "r_cfridge": 0.47967392206192017
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.7404941320419312,
+       "xy_rmse_cf": 0.0433761402964592,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.2418638467788696,
+       "r_cf": 1.7833062410354614,
+       "r_cfridge": 1.7675113677978516
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_B1_61170": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9997113632805606,
+      0.9995140727363478
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999605628161925,
+      0.9999375378904154
+     ],
+     "r_ridge_held_out_r2": [
+      0.9999078708190992
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 24,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.7378713666560754,
+       "r2_y": 0.4998740335370513
+      },
+      "xy_mlp": {
+       "r2_x": 0.775179303838347,
+       "r2_y": 0.6780818916321191
+      },
+      "r_ridge": {
+       "r2": 0.8243217333828783
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4967955082955986,
+       "real_slope": 0.9978982841621462
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6369972990618813,
+       "real_slope": 1.2001596493463886
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.248408046635714,
+       "real_slope": 0.9969681620031188
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7852932442984883
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.44821767860816586
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.09622151404619217,
+       "xy_rmse_cf": 0.044951558113098145,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0735093355178833,
+       "r_cf": 1.0798269510269165,
+       "r_cfridge": 1.080140471458435
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.9125481247901917,
+       "xy_rmse_cf": 1.0472843647003174,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.113525390625,
+       "r_cf": 1.1264575719833374,
+       "r_cfridge": 1.1264071464538574
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.2108406275510788,
+       "xy_rmse_cf": 0.06303372234106064,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.068949818611145,
+       "r_cf": 1.0750607252120972,
+       "r_cfridge": 1.0755109786987305
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 1.9452919960021973,
+       "xy_rmse_cf": 0.32376542687416077,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.6927121877670288,
+       "r_cf": 0.4463244676589966,
+       "r_cfridge": 0.4477217197418213
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.773655116558075,
+       "xy_rmse_cf": 0.06186825782060623,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.4713850021362305,
+       "r_cf": 1.7809191942214966,
+       "r_cfridge": 1.7836171388626099
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.855103178208614,
+      0.7616207228172827
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999122503317973,
+      0.9998971136997158
+     ],
+     "r_ridge_held_out_r2": [
+      0.9968573737361972
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 55,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": -0.017648349921878248,
+       "r2_y": -0.2034343002072836
+      },
+      "xy_mlp": {
+       "r2_x": 0.729512250264754,
+       "r2_y": 0.7355346970852781
+      },
+      "r_ridge": {
+       "r2": 0.5621614023056012
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.5074153792376475,
+       "real_slope": 1.0019599054444777
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.6112548112869263,
+       "real_slope": 1.1741462875814994
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.266894583938399,
+       "real_slope": 0.9770141241366992
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7885778337007479
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4498146625442637
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.147695392370224,
+       "xy_rmse_cf": 0.05103136971592903,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.069151759147644,
+       "r_cf": 1.080539584159851,
+       "r_cfridge": 1.0895975828170776
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.9513817429542542,
+       "xy_rmse_cf": 0.891431450843811,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1024912595748901,
+       "r_cf": 1.1262636184692383,
+       "r_cfridge": 1.140968680381775
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.24467284977436066,
+       "xy_rmse_cf": 0.09137366712093353,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0636990070343018,
+       "r_cf": 1.0756539106369019,
+       "r_cfridge": 1.0793362855911255
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.018599033355713,
+       "xy_rmse_cf": 0.35548636317253113,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.9085595011711121,
+       "r_cf": 0.44855305552482605,
+       "r_cfridge": 0.4656178653240204
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.9162012934684753,
+       "xy_rmse_cf": 0.04055166617035866,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.3349525928497314,
+       "r_cf": 1.7839363813400269,
+       "r_cfridge": 1.7549033164978027
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_C0_30000": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.996224594991316,
+      0.9971144148724995
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999250274121764,
+      0.999912844556712
+     ],
+     "r_ridge_held_out_r2": [
+      0.9996741782966196
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.01,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 59,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.7052836658182797,
+       "r2_y": 0.39503225457836133
+      },
+      "xy_mlp": {
+       "r2_x": 0.7914149116892945,
+       "r2_y": 0.5941902654743226
+      },
+      "r_ridge": {
+       "r2": 0.8539595727515676
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.485339507611111,
+       "real_slope": 0.9930622859222153
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.502841571966807,
+       "real_slope": 0.8479003666662701
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.272695389623292,
+       "real_slope": 0.9751677495857398
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7866446904483297
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4507243494606681
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.04086925834417343,
+       "xy_rmse_cf": 0.04901569336652756,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0754048824310303,
+       "r_cf": 1.0803229808807373,
+       "r_cfridge": 1.0818244218826294
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.9480355381965637,
+       "xy_rmse_cf": 0.714323103427887,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1159398555755615,
+       "r_cf": 1.1266995668411255,
+       "r_cfridge": 1.1310347318649292
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.2574317753314972,
+       "xy_rmse_cf": 0.10608884692192078,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.071023941040039,
+       "r_cf": 1.0756233930587769,
+       "r_cfridge": 1.0760873556137085
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.2311298847198486,
+       "xy_rmse_cf": 0.36678415536880493,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.6486537456512451,
+       "r_cf": 0.44970574975013733,
+       "r_cfridge": 0.4444238245487213
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.2400636225938797,
+       "xy_rmse_cf": 0.056128814816474915,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.4923683404922485,
+       "r_cf": 1.782067894935608,
+       "r_cfridge": 1.783855676651001
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9826392154997229,
+      0.9749535515676191
+     ],
+     "xy_mlp_held_out_r2": [
+      0.999889581755581,
+      0.9998151519651869
+     ],
+     "r_ridge_held_out_r2": [
+      0.9948651305124925
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 55,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.4710534008704964,
+       "r2_y": -0.011179978254151957
+      },
+      "xy_mlp": {
+       "r2_x": 0.7666741001980256,
+       "r2_y": 0.7589538397498553
+      },
+      "r_ridge": {
+       "r2": 0.7669023314801314
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.512841680736253,
+       "real_slope": 1.0024408674707599
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5572907262378268,
+       "real_slope": 0.5235226510786543
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.281644491384728,
+       "real_slope": 1.0206010170055155
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7861570550335781
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.4493976603779528
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.06585174798965454,
+       "xy_rmse_cf": 0.07186385989189148,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0750679969787598,
+       "r_cf": 1.0793250799179077,
+       "r_cfridge": 1.086851954460144
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.007861852645874,
+       "xy_rmse_cf": 0.8793925046920776,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.111978530883789,
+       "r_cf": 1.126358151435852,
+       "r_cfridge": 1.1265944242477417
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.35372495651245117,
+       "xy_rmse_cf": 0.11484841257333755,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0651649236679077,
+       "r_cf": 1.0745048522949219,
+       "r_cfridge": 1.0737411975860596
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.0471689701080322,
+       "xy_rmse_cf": 0.4726993143558502,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.7592076063156128,
+       "r_cf": 0.449703574180603,
+       "r_cfridge": 0.4791228175163269
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.2874329090118408,
+       "xy_rmse_cf": 0.05545458197593689,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.470215082168579,
+       "r_cf": 1.7772516012191772,
+       "r_cfridge": 1.7526847124099731
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  },
+  "K2_C0_61170": {
+   "features": {
+    "cls": {
+     "dim": 192,
+     "xy_ridge_held_out_r2": [
+      0.9976877639190173,
+      0.9984846096272266
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9999327677018073,
+      0.9999285258170741
+     ],
+     "r_ridge_held_out_r2": [
+      0.9997213602046817
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.01,
+      "r_ridge": 0.01
+     },
+     "mlp_best_epoch": 52,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.7151137940480414,
+       "r2_y": 0.3328108020713365
+      },
+      "xy_mlp": {
+       "r2_x": 0.7750291174309347,
+       "r2_y": 0.6862533211830515
+      },
+      "r_ridge": {
+       "r2": 0.8700532177696143
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4876783216240432,
+       "real_slope": 0.993192208464912
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.4778050217363569,
+       "real_slope": 0.7326505537710937
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.286350949206437,
+       "real_slope": 1.079034587801105
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7875173828668065
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.44911807030439377
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.04243570566177368,
+       "xy_rmse_cf": 0.04979017749428749,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.0775680541992188,
+       "r_cf": 1.0806623697280884,
+       "r_cfridge": 1.0795421600341797
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 0.9209316968917847,
+       "xy_rmse_cf": 0.7501958608627319,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1231160163879395,
+       "r_cf": 1.1271249055862427,
+       "r_cfridge": 1.1271475553512573
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.2642686665058136,
+       "xy_rmse_cf": 0.0849459245800972,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.073408603668213,
+       "r_cf": 1.0762150287628174,
+       "r_cfridge": 1.0742645263671875
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.099355936050415,
+       "xy_rmse_cf": 0.3772294521331787,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.6566061973571777,
+       "r_cf": 0.4484514594078064,
+       "r_cfridge": 0.4454779326915741
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.2843143343925476,
+       "xy_rmse_cf": 0.0464169941842556,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.5266441106796265,
+       "r_cf": 1.783174753189087,
+       "r_cfridge": 1.7862497568130493
+      }
+     }
+    },
+    "proj": {
+     "dim": 96,
+     "xy_ridge_held_out_r2": [
+      0.9808131260077814,
+      0.9711001504263957
+     ],
+     "xy_mlp_held_out_r2": [
+      0.9998981285576999,
+      0.9998752764349249
+     ],
+     "r_ridge_held_out_r2": [
+      0.9952533312987064
+     ],
+     "ridge_alpha": {
+      "xy_ridge": 0.1,
+      "r_ridge": 0.1
+     },
+     "mlp_best_epoch": 52,
+     "eval_real_r2_id_fit_probes": {
+      "xy_ridge": {
+       "r2_x": 0.4384089940775364,
+       "r2_y": 0.36101469907604145
+      },
+      "xy_mlp": {
+       "r2_x": 0.7645459120655587,
+       "r2_y": 0.776350952238274
+      },
+      "r_ridge": {
+       "r2": 0.7589209055683124
+      }
+     },
+     "speeds": {
+      "ID": {
+       "videos": 176.0,
+       "true": 2.5,
+       "real": 2.4911233225856164,
+       "real_slope": 0.9839455607173984
+      },
+      "slow": {
+       "videos": 80.0,
+       "true": 0.4,
+       "real": 0.5040174822012583,
+       "real_slope": 0.6754496883527905
+      },
+      "fast": {
+       "videos": 176.0,
+       "true": 5.25,
+       "real": 5.210502652282065,
+       "real_slope": 0.9763944442967751
+      }
+     },
+     "radius_real": {
+      "large": {
+       "videos": 112.0,
+       "true": 1.7857142857142858,
+       "real": 1.7857156488157455
+      },
+      "small": {
+       "videos": 32.0,
+       "true": 0.44999999999999996,
+       "real": 0.44941644701692796
+      }
+     },
+     "check_cf": {
+      "ID": {
+       "frames": 4058,
+       "xy_rmse_id_fit": 0.049885209649801254,
+       "xy_rmse_cf": 0.056566283106803894,
+       "r_true": 1.0804446935653687,
+       "r_id_fit": 1.071229338645935,
+       "r_cf": 1.0811418294906616,
+       "r_cfridge": 1.0871440172195435
+      },
+      "slow": {
+       "frames": 1888,
+       "xy_rmse_id_fit": 1.008620023727417,
+       "xy_rmse_cf": 0.7740288376808167,
+       "r_true": 1.1269243955612183,
+       "r_id_fit": 1.1014662981033325,
+       "r_cf": 1.1278049945831299,
+       "r_cfridge": 1.1343423128128052
+      },
+      "fast": {
+       "frames": 2671,
+       "xy_rmse_id_fit": 0.3079356551170349,
+       "xy_rmse_cf": 0.11552400141954422,
+       "r_true": 1.0757560729980469,
+       "r_id_fit": 1.0673853158950806,
+       "r_cf": 1.0764280557632446,
+       "r_cfridge": 1.0785729885101318
+      },
+      "small r": {
+       "frames": 805,
+       "xy_rmse_id_fit": 2.0360159873962402,
+       "xy_rmse_cf": 0.3913337290287018,
+       "r_true": 0.4485359489917755,
+       "r_id_fit": 0.7440979480743408,
+       "r_cf": 0.4476301670074463,
+       "r_cfridge": 0.46452245116233826
+      },
+      "large r": {
+       "frames": 2268,
+       "xy_rmse_id_fit": 0.2204415500164032,
+       "xy_rmse_cf": 0.06996426731348038,
+       "r_true": 1.7813681364059448,
+       "r_id_fit": 1.4395108222961426,
+       "r_cf": 1.7807852029800415,
+       "r_cfridge": 1.7371814250946045
+      }
+     }
+    }
+   },
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "protocol": {
+    "fit_videos": 3000,
+    "eval_videos": 1056,
+    "eval_video_ids": null,
+    "full": true,
+    "frames": "real frames only; velocity = cross-fit MLP probe, frames 4..12 (report_lehami.summarize, real columns)"
+   }
+  }
+ },
+ "sha256": {
+  "k2_report.py": "c4c9bdac7a63a078945919a86cc8cd96bb78ab9bc803d9c04e0d182afc189380",
+  "k0_table.py": "082e785c8ef6be6e3f4e83c80351fea2cd7b4ef02e72c9e75da514e6f5310597",
+  "report_lehami.py": "302a04775dd70378337a44af030ce2db012d5995611ab5df8c0c71f149ead3fa"
+ }
+}

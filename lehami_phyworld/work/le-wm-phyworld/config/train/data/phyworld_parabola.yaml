@@ -1,0 +1,9 @@
+dataset:
+  num_steps: ${eval:'${num_preds} + ${history_size}'}
+  frameskip: 1
+  name: ${oc.env:DINO_WORK}/data_ssd/lewm_phyworld/parabola_train.h5
+  keys_to_load:
+    - pixels
+    - action
+  keys_to_cache:
+    - action

@@ -1,4 +1,37 @@
-# thread0: DINO-WM reproduction
+# LeHami predictors on PhyWorld parabola: do they keep an out-of-range velocity?
+
+This branch adds one experiment, in [`lehami_phyworld/`](lehami_phyworld/). Code, settings, how to run and the full results are in [lehami_phyworld/README.md](lehami_phyworld/README.md).
+
+Checkpoints, evaluation outputs, reports and videos: [huggingface.co/hanbin5/lehami-phyworld](https://huggingface.co/hanbin5/lehami-phyworld)
+
+A world model trained only on in-range data tends to predict out-of-range motion as if it were in range. On PhyWorld parabola (a red ball thrown horizontally; training velocities about 1.0 to 4.0 units/s), DINO-WM and LeWM predict a fast ball (true 5.25) at 3.0 to 4.0. This experiment asks whether the LeHami predictors (latent dynamics with a Hamiltonian structure, [rominay/LeHami](https://github.com/rominay/LeHami)) keep that velocity, and which encoder they need for it.
+
+![Out-of-range table](assets/lehami_ood_table.png)
+
+One step: the velocity read from a predicted frame, given the real frames before it (mean over frames 4 to 12; true: in-range (ID) 2.50, slow 0.40, fast 5.25). Fast slope: the slope of the predicted on the true velocity inside the fast group. Grey rows did not pass the in-range gate, so their out-of-range class is not judged.
+
+![Rollouts](assets/lehami_rollout_grid.gif)
+
+Rollouts of one video per group (top: in range, middle: slow, bottom: fast). GT is the real video. The model panels draw a ball at the position and radius a probe reads from the predicted latent (DINO-WM: the ball its decoder draws). The border marks the model whose ball centre stays nearest to the real one (mean pixel distance over frames 4 to 31, a rule fixed before looking).
+
+## Results
+
+The velocity is read from the latent by a cross-fit probe. A run's out-of-range class is judged only when it passes the in-range gate: gate 1, the probe reads the real fast frames (mean ≥ 4.7 and slope ≥ 0.7); gate 2, the in-range one step is right (mean in [2.30, 2.70] and slope ≥ 0.8). Class of the fast one step: pulled (≤ 4.3 and slope ≤ 0.3), follows (≥ 4.7 and slope ≥ 0.5), between otherwise.
+
+| Setting | Encoder | Arm A (MLP T) | Arm B (quadratic T) | Arm C (transformer) |
+|---|---|---|---|---|
+| LH-P | trained from scratch with the predictor | gate fail (both seeds) | gate fail (both seeds) | gate fail (both seeds) |
+| K2 | starts from LeWM run1's encoder, trained with the predictor | follows (5.97, 5.21) | follows (6.16, 6.12) | gate fail (seed 0) |
+| K5 | LeWM run1's encoder, frozen | between (5.08, 4.69) | follows (5.82, 5.74) | gate fail (seed 0) |
+| Reference | DINO-WM 4.00 (pulled); LeWM runs 1-3: 3.05, 3.20, 3.39 (pulled) | | | |
+
+Numbers in brackets are the fast one step of seed 0 and seed 1 (true 5.25).
+
+## Base repository
+
+The rest of this README is the README of `main` (the DINO-WM reproduction this branch starts from).
+
+### thread0: DINO-WM reproduction
 
 This repository is a fork of [gaoyuezhou/dino_wm](https://github.com/gaoyuezhou/dino_wm), the code of DINO-WM ([arXiv:2411.04983](https://arxiv.org/abs/2411.04983), "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning"). We re-ran the paper's planning benchmarks with the released code. For PointMaze, PushT and Wall we used the authors' released world models. For Rope and Granular we trained the world models ourselves, because no checkpoints were released.
 
