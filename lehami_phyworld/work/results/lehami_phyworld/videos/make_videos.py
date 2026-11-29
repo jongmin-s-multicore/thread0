@@ -1,4 +1,5 @@
-"""Rollout videos GT | DINO-WM | LeWM | LeHami A | LeHami B on PhyWorld parabola eval videos (request of Lab: LeHami from the user, 2026-11-28; Coder). CPU only; the
+"""Rollout videos GT | DINO-WM | DINOv2+LeHami A | DINOv2+LeHami B | LeWM | LeWM+LeHami A | LeWM+LeHami B on PhyWorld parabola eval videos (request of Lab: LeHami
+from the user, 2026-11-28; seven panels 2026-11-29, the user's "DINOv2에 LeHami 붙인 실험 결과로 ... 영상도 다시 만들어" through Lab: LeHami; Coder). CPU only; the
 stored evaluation files are only read, no model is run.
 
 Panels (224 px, butted, a small black box with a white name in the top-left corner, results/camera_motion/single_to_moving_videos.py label_box; no title or caption):
@@ -6,7 +7,10 @@ Panels (224 px, butted, a small black box with a white name in the top-left corn
   DINO-WM   results/phyworld/main/eval_step60000.npz stats_rollout (decoder frames, 224 px): area, cx, cy of the red mask. Context: real frames 0-2; from frame 3 a red
             disc at (cx, cy) with radius sqrt(area / pi) px; no disc where the predicted mask is empty (area 0).
   LeWM      results/lewm_phyworld/eval/eval_weights_epoch_10.npz (run1) xy_mlp_rollout, r_ridge_rollout (world units). Context: real frames 0-2; from frame 3 a disc.
-  LeHami A, B  runs/lehami_phyworld/k2_arm{A,B}_s0/eval_step61170/eval_step61170.npz, the same keys. Context: real frames 0-3; from frame 4 a disc.
+  DINOv2+LeHami A, B  K6 with the patch-mean input (LeHami on DINO-WM's frozen DINOv2, the mean of its patch tokens): runs/lehami_phyworld/k6_mean_arm{A,B}_s0/
+            eval_step61170/eval_step61170.npz, the same keys. Context: real frames 0-3; from frame 4 a disc.
+  LeWM+LeHami A, B  (named "LeHami A, B" before 2026-11-29) runs/lehami_phyworld/k2_arm{A,B}_s0/eval_step61170/eval_step61170.npz, the same keys. Context: real
+            frames 0-3; from frame 4 a disc.
   A disc: white background (the PhyWorld background, 255), red (253, 0, 0) as the real ball, anti-aliased. World -> pixel: x_px = a_x x + b_x, y_px = a_y y + b_y and
   r_px = k_r r, fitted here on the GT frames (red-mask centroid and area against positions and the true radius, frames whose mask does not touch the border); the fit
   residuals are written to videos.json and the README.
@@ -20,7 +24,7 @@ Labels (2026-11-28 second version, the user's request through Lab: LeHami): the 
   frame, (positions x(t) - x(t-1)) * 10, and at frame 0 the true velocity of params. The middle dot is drawn as a small disc (the Hershey font has no "·").
 Border (2026-11-28 third version, the user's "잘 나온 결과는 테두리로 강조" through Lab: LeHami; a rule, not a choice by eye): per video, the model panel whose
   predicted ball centre is nearest to the GT ball centre on average gets a 3 px border (#1f6f78) inside the panel for the whole video. The mean pixel distance
-  is taken over the frames 4-31 (all four models predict) where the real ball is wholly inside the image (DINO-WM's real-frame mask, as for the velocity) and
+  is taken over the frames 4-31 (every model predicts) where the real ball is wholly inside the image (DINO-WM's real-frame mask, as for the velocity) and
   that model's ball is drawn (DINO-WM: non-empty predicted mask; LeWM, LeHami: the disc not wholly outside the panel). GT centre = the calibrated positions
   (a_x x + b_x, a_y y + b_y); model centres = the drawn disc centres. Equal means (exactly) -> all of them. The means are in videos.json (best_panel).
 --half_speed: also writes every video at half speed to <out>/half_speed/ (each frame twice at 10 fps, the hold 2 s), the same names.
@@ -45,10 +49,11 @@ ROOT = os.environ["DINO_WORK"]
 H5 = os.path.join(ROOT, "data_ssd/lewm_phyworld/parabola_eval.h5")
 DINO = os.path.join(ROOT, "results/phyworld/main/eval_step60000.npz")
 LEWM = os.path.join(ROOT, "results/lewm_phyworld/eval/eval_weights_epoch_10.npz")
-LEHAMI = {a: os.path.join(ROOT, f"runs/lehami_phyworld/k2_arm{a}_s0/eval_step61170/eval_step61170.npz") for a in ("A", "B")}
+LEHAMI = {f"LeWM+LeHami {a}": os.path.join(ROOT, f"runs/lehami_phyworld/k2_arm{a}_s0/eval_step61170/eval_step61170.npz") for a in ("A", "B")}
+K6 = {f"DINOv2+LeHami {a}": os.path.join(ROOT, f"runs/lehami_phyworld/k6_mean_arm{a}_s0/eval_step61170/eval_step61170.npz") for a in ("A", "B")}
 T, PX, FPS, HOLD = 32, 224, 10, 10
 RED, WHITE = (253, 0, 0), 255
-START = {"DINO-WM": 3, "LeWM": 3, "LeHami A": 4, "LeHami B": 4}
+START = {"DINO-WM": 3, "DINOv2+LeHami A": 4, "DINOv2+LeHami B": 4, "LeWM": 3, "LeWM+LeHami A": 4, "LeWM+LeHami B": 4}   # the panel order after GT
 QS = (25, 50, 75)
 
 
@@ -272,19 +277,19 @@ def main(argv=None):
     ap.add_argument("--half_speed", action="store_true", help="also write the videos at half speed to <out>/half_speed/")
     a = ap.parse_args(argv)
     t0 = time.time()
-    ins = [H5, DINO, LEWM, *LEHAMI.values()]
+    ins = [H5, DINO, LEWM, *K6.values(), *LEHAMI.values()]
     E = np.load(LEWM)
     params, pos = E["params"], E["positions"]
     D = np.load(DINO)
-    for p in [DINO, *LEHAMI.values()]:
+    for p in [DINO, *K6.values(), *LEHAMI.values()]:
         assert np.array_equal(np.load(p)["params"], params), f"{p}: other eval videos"
     sr = D["stats_real"].astype(np.float64)
     inside = (sr[..., 0] > 0) & (sr[..., 3] == 0)
     dino_ax = float(np.polyfit(pos[..., 0][inside], sr[..., 1][inside], 1)[0])
     M = {"inside": inside, "dino": D["stats_rollout"].astype(np.float64), "dino_recon": D["stats_recon"].astype(np.float64), "dino_ax": dino_ax, "LeWM": {"xy": E["xy_mlp_rollout"].astype(np.float64), "r": E["r_ridge_rollout"].astype(np.float64)}}
-    for arm, p in LEHAMI.items():
+    for name, p in {**K6, **LEHAMI}.items():
         z = np.load(p)
-        M[f"LeHami {arm}"] = {"xy": z["xy_mlp_rollout"].astype(np.float64), "r": z["r_ridge_rollout"].astype(np.float64)}
+        M[name] = {"xy": z["xy_mlp_rollout"].astype(np.float64), "r": z["r_ridge_rollout"].astype(np.float64)}
     with h5py.File(H5, "r") as f:
         pix = f["pixels"]
         assert pix.shape[0] == len(params) * T

@@ -12,7 +12,7 @@ One step: the velocity read from a predicted frame, given the real frames before
 
 ![Rollouts](assets/lehami_rollout_grid.gif)
 
-Rollouts of one video per group (top: in range, middle: slow, bottom: fast). GT is the real video. The model panels draw a ball at the position and radius a probe reads from the predicted latent (DINO-WM: the ball its decoder draws). The border marks the model whose ball centre stays nearest to the real one (mean pixel distance over frames 4 to 31, a rule fixed before looking).
+Rollouts of one video per group (top: in range, middle: slow, bottom: fast). Panels from the left: GT (the real video), DINO-WM, DINOv2+LeHami A and B (K6, patch-mean input, seed 0), LeWM (run1), LeWM+LeHami A and B (K2, seed 0). The model panels draw a ball at the position and radius a probe reads from the predicted latent (DINO-WM: the ball its decoder draws). The border marks the model whose ball centre stays nearest to the real one (mean pixel distance over frames 4 to 31, a rule fixed before looking).
 
 ## Results
 
@@ -23,7 +23,9 @@ The velocity is read from the latent by a cross-fit probe. A run's out-of-range 
 | LH-P | trained from scratch with the predictor | gate fail (both seeds) | gate fail (both seeds) | gate fail (both seeds) |
 | K2 | starts from LeWM run1's encoder, trained with the predictor | follows (5.97, 5.21) | follows (6.16, 6.12) | gate fail (seed 0) |
 | K5 | LeWM run1's encoder, frozen | between (5.08, 4.69) | follows (5.82, 5.74) | gate fail (seed 0) |
-| Reference | DINO-WM 4.00 (pulled); LeWM runs 1-3: 3.05, 3.20, 3.39 (pulled) | | | |
+| K6 | DINO-WM's DINOv2, frozen; input: CLS token | gate fail (both seeds) | between (4.49, 4.44) | not run |
+| K6 | DINO-WM's DINOv2, frozen; input: mean of the patch tokens | pulled (3.38, 3.46) | between (4.69, 4.61) | not run |
+| Reference | DINO-WM 4.00 (pulled); LeWM runs 1-3: 3.05, 3.20, 3.39 (pulled); LeWM predictor on frozen DINOv2 CLS, seeds 0-2: 1.93, 1.68, 1.67 (seed 1 pulled, seeds 0 and 2 gate fail) | | | |
 
 Numbers in brackets are the fast one step of seed 0 and seed 1 (true 5.25).
 
