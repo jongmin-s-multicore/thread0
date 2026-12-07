@@ -10,6 +10,7 @@ A cloth (FleX, the `cloth_sim` data of this repository) is moved by an arm. The 
 | `20261202_ptc_recipe_split` (recipe split) | Does PT-C's self-fed 7-step loss, or its (q, p) input, explain its behaviour at 0.10x? | H-loss: false (three seeds), in the opposite direction: with teacher forcing the 0.10x cloth keeps its size better. H-p: true, one seed (preliminary) (result.md 1) |
 | `20261206_cloth_mid4_ptc` (mid4, seed 0) | Trained on four sizes (0.60, 0.80, 1.25, 1.60), does PT-C keep the out-of-range sizes better than DINO-WM trained on the same four? | H-mid4: undecided; only one of the two sizes (2.48x) is marked "PT-C better" (result.md 1) |
 | `20261207_cloth_mid4_followup` (mid4 follow-up) | The same with PT-C seeds 1 and 2; and a row M (DINO-WM's ViT predictor trained the PT-C way) to split the gain into the training recipe and the form | H-big: true (two seeds; seed 0 points the same way) (result.md 1.1). H-share: undecided (three seeds) (result.md 3.1) |
+| same folder, Part 3 (mid2) | Both rows trained on two sizes (0.80, 1.25), and the difference across 9 → 4 → 2 training sizes | No verdict; description only (result.md 7–9). The direction differs by step and size (see the root README) |
 
 The quantity is u: for an out-of-range size, the part of the size difference (in log cloth pixels, rollout steps 4 to 12, a shared decoder) that the rollout moves back toward the training range, divided by that difference. u = 0 keeps the size, u = 1 moves it all the way to the edge of the range. D = u(DINO-WM) − u(PT-C); a positive D means PT-C keeps the size better. For mid4 and the follow-up, "PT-C better" needs D ≥ 0.10, a bootstrap band above 0 (10,000 episode resamples) and PT-C's u below every base seed value (mid4 design 6.2); the other designs use their own thresholds (see each design.md).
 
@@ -24,6 +25,7 @@ The full tables are in the reports below and in each `result.md`.
 | `cloth_mid4/` | mid4 seed 0 (`m4_values.json`, `m4_tables.md`) | `work/results/cloth_mid4/m4_report.py` |
 | `cloth_mid4_followup_part1/` | follow-up Part 1: C seeds 0 to 2 against the base (`m4f1_values.json`, `m4f1_tables.md`) | `work/results/cloth_mid4/m4_report_f_p1.py` |
 | `cloth_mid4_followup/` | follow-up Parts 1 and 2: C and M, D_way and D_form, H-share (`m4f_values.json`, `m4f_tables.md`) | `work/results/cloth_mid4/m4_report_f.py` |
+| `cloth_mid2/` | follow-up Part 3: inside mid2 and Δg across 9 → 4 → 2 (`m2_values.json`, `m2_tables.md`) | `work/results/cloth_mid2/m2_report_v2.py` |
 
 In the reports and in `docs/`, the machine's working folder is written as `$DINO_WORK`. In `docs/20261202_ptc_recipe_split/design.md` section 3, two host names were replaced by "two lab RTX 3060 hosts". Nothing else was changed.
 
@@ -36,8 +38,9 @@ In the reports and in `docs/`, the machine's working folder is written as `$DINO
 | `work/results/lc6_patch/` | LC6-patch: evaluation tokens and the shared decoder pair (stage 0), the six arms and their training (`lc6p_models.py`, `lc6p_train.py`, stage 1), evaluation and report (stage 3), videos |
 | `work/results/ptc_split/` | recipe split: teacher-forcing arms R-TF and R-TF-q (`rs_models.py`, `rs_train.py`, `rs_eval.py`, `rs_report_v4.py`), videos code |
 | `work/results/cloth_mid4/` | mid4: inputs (`m4_prep.py`), PT-C training on the mid4 list (`m4_train.py`, seed argument `m4_train_v2.py`), DINO-WM mid4 read again (`m4_dino_eval.py`), the row M (`m4_mmodel_v2.py`, `m4_mtrain_v2.py`, `m4_meval.py`), reports, videos, run scripts |
+| `work/results/cloth_mid2/` | Part 3: the mid2 inputs chosen from the mid4 cache (`m2_prep.py`), the B-mid2 command and checks (`m2_checks.py`), B-mid2 merge and evaluation (`m2_dino_eval.py`), the report (`m2_report_v2.py`; `m2_report.py` is version 1), videos, run scripts (`run_m2_c.sh`, `run_m2_b.sh`, `run_m2_eval_v2.sh`) |
 | `work/results/…` (other folders) | files the code above imports: `lehami_cloth/` (sets, evaluation, analysis), `lehami_lcfs/`, `lehami_phyworld/lh_common.py` (the loss), `video_tools/`, `size_dynamics/videos_onestep/`, `lab/size_law/`, `lab/fixed_token/`, `colab_seeds/`, `rollout_quality/`, `uwm_jepa_phyworld/common.py`, `phyworld/` |
-| `work/thread0-clothsize/` | the DINO-WM files the code needs that differ from `main` or are not on it (branch `hanbin5/cloth-size-exp`, not pushed: commit `c082eb6` plus its uncommitted changes to `repro/colab/predictor_long.py` and `predictor_multi.py`, and `repro/eval/cloth_size_eval2.py`) |
+| `work/thread0-clothsize/` | the DINO-WM files the code needs that differ from `main` or are not on it (branch `hanbin5/cloth-size-exp`, not pushed: commit `c082eb6` plus its uncommitted changes to `repro/colab/predictor_long.py` and `predictor_multi.py`, and `repro/eval/cloth_size_eval2.py`; `repro/colab/ckpt_tools.py` merges the trained DINO-WM states into evaluation checkpoints) |
 
 Notes on the copied files:
 
@@ -87,6 +90,12 @@ bash $DINO_WORK/results/cloth_mid4/run_m4_m_seed_v2.sh 0
 bash $DINO_WORK/results/cloth_mid4/run_m4_f_eval.sh eval all
 bash $DINO_WORK/results/cloth_mid4/run_m4_f_eval.sh report
 python $DINO_WORK/results/cloth_mid4/m4_report_f_p1.py --part 1
+# Part 3 (mid2): C-mid2 and B-mid2 training (GPU 1, RTX 3090), then merge, evaluation (RTX 3090 Ti), report, videos
+bash $DINO_WORK/results/cloth_mid2/run_m2_c.sh
+bash $DINO_WORK/results/cloth_mid2/run_m2_b.sh
+bash $DINO_WORK/results/cloth_mid2/run_m2_eval_v2.sh merge
+bash $DINO_WORK/results/cloth_mid2/run_m2_eval_v2.sh eval
+bash $DINO_WORK/results/cloth_mid2/run_m2_eval_v2.sh report
 ```
 
 The recipe split runs are described in `work/results/ptc_split/README_v4.md`.

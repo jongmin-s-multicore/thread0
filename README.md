@@ -52,6 +52,34 @@ Summary sentence: with the training sizes narrowed to four, the model trained wi
 
 H-share counts seed 0 of M, but the values of PT-C seed 0 and the base were known before M was trained (result.md 3).
 
+## Part 3: two training sizes, and 9 → 4 → 2 (description, not a verdict)
+
+Part 3 trains both rows on two sizes only (0.80 and 1.25, "mid2"; seed 0): C-mid2 (PT-C) and B-mid2 (DINO-WM, the base's training command with only the size list changed). It gives no verdict; everything below is description (result.md 7).
+
+Inside mid2 (result.md 7.1; the marks borrow the names above, with one base seed there is no seed-value condition): PT-C is better at 0.60x (D2 0.141 [0.045, 0.279]) and 0.40x (0.115 [0.068, 0.169]), the two small sizes nearest the range. It is not different at 0.26x, 0.10x, 1.60x and 2.48x, and undecided at 2.00x and 4.2x. So with two sizes the gain is on the small side, not on the large side as with four. The in-range one-step error is again larger for PT-C (E1 0.71 to 0.74 against 0.43 to 0.46; result.md 8).
+
+Δg = g(DINO-WM) − g(PT-C), rollout, where g is the log size moved toward the range (positive: PT-C moves the size less), for the sizes outside the range in all three conditions (result.md 7.2):
+
+| Size | nine sizes | four sizes | two sizes | Words (decided before the values) |
+|---|---|---|---|---|
+| 0.10 | 0.181 [0.117, 0.249] | 0.083 [0.021, 0.145] | 0.008 [−0.067, 0.082] | the narrower the training sizes, the smaller the difference (description, one seed per condition, three points) |
+| 4.2 | −0.011 [−0.019, −0.002] | 0.100 [0.085, 0.116] | 0.052 [0.038, 0.066] | the sign of Δg changes between the conditions; the order of the differences is not the order of narrowing |
+
+The direction differs from step to step (result.md 8):
+
+- 4.2x: from nine to four sizes the difference grows (−0.011 → 0.100, the same side as Part 1's large-size result); from four to two it becomes smaller (0.052).
+- 0.10x: it becomes smaller at each step (0.181, 0.083, 0.008).
+- 0.40x: from four to two it grows (0.031 → 0.077). At 2.00x and 2.48x it becomes smaller from four to two (0.069 → 0.028, 0.076 → 0.022).
+- Within four sizes the large-size gain is a verdict (Part 1, H-big true). How the difference changes from nine to four and from four to two sizes is description at every step, and its direction depends on the size (result.md 10).
+
+Clues that change together between the conditions (result.md 7.2, 7.4):
+
+- The DINO-WM rows of four and two sizes were trained with the same `predictor_multi.py` and precision (TF32, bf16 autocast) for 61,875 steps. The nine-size row (all9-lr) was trained with the version that lowers the lr (`predictor_multi_lr.py`) for 123,750 steps, with the same precision, on an RTX 3090 Ti.
+- The base of four sizes is the mean of three seeds; B-mid2 is one seed; PT-C is seed 0 in all three conditions. One seed per condition and three points.
+- Training cards: PT-C nine sizes RTX 3090, four sizes RTX 3090 Ti, two sizes RTX 3090.
+- The edge sizes and the distance to the out-of-range sizes differ between the conditions.
+- That B and B-mid2 ran the same trainer was checked by the files' modification times and a field of the split file, not by a sha256 (design 19.2).
+
 ## Setup and runs
 
 See [ptc_cloth/README.md](ptc_cloth/README.md#setup): copy `ptc_cloth/work/` into a working folder `$DINO_WORK`, put this repository's `main` with `ptc_cloth/work/thread0-clothsize/` over it at `$DINO_WORK/thread0-clothsize`, clone LeHami at `f90a3b1`, set the paths as that section says, then run the scripts in order. Checkpoints, token caches and data are not in this branch.
@@ -60,7 +88,7 @@ See [ptc_cloth/README.md](ptc_cloth/README.md#setup): copy `ptc_cloth/work/` int
 |---|---|---|---|---|---|
 | PT-C | 8, 13 frames | 61,170 | fp32 | 3.70 GiB | 4,501 MiB (seed 0, RTX 3090 Ti) |
 | M | 8, 13 frames | 61,170 | fp32 | 3.62 GiB | – |
-| DINO-WM mid4 (base) | 24, 2 frames (teacher forcing) | 61,875 | TF32, bf16 autocast | – | – |
+| DINO-WM mid4 (base) and B-mid2 | 24, 2 frames (teacher forcing) | 61,875 | TF32, bf16 autocast | – | – |
 
 ## thread0: DINO-WM reproduction (main)
 
