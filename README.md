@@ -1,4 +1,71 @@
-# thread0: DINO-WM reproduction
+# PT-C on cloth sizes: does a token predictor keep an out-of-range cloth size better than DINO-WM?
+
+This branch adds one line of experiments, in [`ptc_cloth/`](ptc_cloth/). Code, the design and result documents, the reports, setup and runs are in [ptc_cloth/README.md](ptc_cloth/README.md).
+
+A cloth is moved by an arm, and the world models are trained on four cloth sizes (0.60, 0.80, 1.25 and 1.60 times the base size). Given a cloth of a size outside that range, DINO-WM's predictor tends to move the predicted cloth size back toward the training range. PT-C is a predictor on the same frozen DINOv2 patch tokens: each of the 196 tokens is a state with a momentum, and a transformer predicts their change. The question is whether PT-C keeps the out-of-range size better than DINO-WM trained on the same four sizes, and whether the gain comes from PT-C's training recipe or from its form. For the second part a row M was trained: DINO-WM's own ViT predictor with PT-C's training recipe (standardised tokens, a self-fed 7-step loss, 61,170 steps, lr 5e-5 with cosine decay, batch 8, fp32, dropout 0).
+
+![Rollout at 4.2x, step 12](assets/ptc_cloth_a420_step12.png)
+
+Rollout of a 4.2x cloth (outside the training range), step 12 of 12, from the real frames 0 to 3. Panels: GT (the real video), DINO-WM mid4 (B, seed 2, epoch 15), M (seed 1), PT-C mid4 (C, seed 1). All model panels are drawn by the same shared decoder. The border marks the model whose cloth pixel counts over steps 4 to 12 are nearest to GT's (`video_tools/vt_cloth.py`, `score412`).
+
+![Rollout at 1.0x, step 12](assets/ptc_cloth_ind_step12.png)
+
+The same for a 1.0x cloth (between the trained sizes, not trained itself).
+
+## Results
+
+u is the part of the size difference (log cloth pixels over rollout steps 4 to 12) that the rollout moves back toward the training range, divided by that difference (0 = size kept). D_s = u(DINO-WM mid4 base, seeds 1 to 3) − u(PT-C): positive means PT-C keeps the size better. D_way = u(base) − u(M) is the part of the gain the training recipe gives; D_form = u(M) − u(PT-C) is the part the form gives. The brackets are 95 % bootstrap bands over 10,000 episode resamples. "Better" below means: D ≥ 0.10, the band above 0 and (for D_s and D_way) the model's u below every base seed value; "not different": |D| < 0.05 with the model's u between the smallest and largest base seed value (for D_form: |D| < 0.05 with the band inside −0.10 to 0.10); "undecided": neither (mid4 design 6.2, follow-up design 5.2). Source: `ptc_cloth/docs/20261207_cloth_mid4_followup/result.md` (Korean).
+
+D_s on the three large out-of-range sizes, PT-C seeds 0, 1, 2 (result.md 1.2):
+
+| Size | Base u | seed 0: PT-C u, D_s | seed 1 | seed 2 | Mark |
+|---|---|---|---|---|---|
+| 2.00 | 0.361 | 0.122, 0.239 [0.162, 0.376] | 0.138, 0.223 [0.149, 0.357] | 0.135, 0.227 [0.154, 0.360] | PT-C better (three seeds) |
+| 2.48 | 0.281 | 0.138, 0.143 [0.107, 0.191] | 0.164, 0.117 [0.083, 0.163] | 0.146, 0.135 [0.098, 0.185] | PT-C better (three seeds) |
+| 4.2 | 0.296 | 0.177, 0.119 [0.097, 0.146] | 0.196, 0.101 [0.080, 0.125] | 0.185, 0.111 [0.089, 0.137] | PT-C better (three seeds) |
+
+D_way and D_form on the same sizes, seeds 0 / 1 / 2 (result.md 3.2):
+
+| Size | D_way | D_form |
+|---|---|---|
+| 2.00 | 0.232 M better / 0.200 M better / 0.183 M better | 0.007 not different / 0.023 not different / 0.043 not different |
+| 2.48 | 0.112 M better / 0.079 undecided / 0.077 undecided | 0.031 not different / 0.038 not different / 0.057 undecided |
+| 4.2 | 0.014 not different / −0.029 not different / −0.028 not different | 0.105 form better / 0.129 form better / 0.139 form better |
+
+This table is a description, not a verdict (result.md 6): at 2.00x the gain is on the training-recipe side (three seeds), at 4.2x on the form side (three seeds), at 2.48x on the recipe side in seed 0 only. H-share is undecided (three seeds), so the result is written as "the model trained with PT-C's recipe", not as "PT-C" or "PT-C's training recipe" (design 5.4, result.md 3.1).
+
+D_way also contains a difference in precision: the base (DINO-WM mid4) was trained with TF32 and bf16 autocast, M and PT-C in fp32. D_form does not contain it (result.md 3.5).
+
+Verdicts:
+
+| Hypothesis | Verdict |
+|---|---|
+| H-big: PT-C trained on mid4 keeps the cloth size better than the DINO-WM mid4 base on all three large sizes (2.00, 2.48, 4.2x); judged on seeds 1 and 2, because the hypothesis was set after seeing seed 0 | true (two seeds; seed 0 points the same way) (result.md 1.1) |
+| H-mid4 (the earlier design's hypothesis): PT-C better at both 2.48x and 0.26x | undecided (three seeds); in all three seeds only one of the two sizes (2.48x) is marked "PT-C better" (result.md 1.1) |
+| H-share: is the large-size gain the training recipe's part, the form's part, or both (per seed) | undecided (three seeds) (result.md 3.1) |
+
+Summary sentence: with the training sizes narrowed to four, the model trained with PT-C's recipe keeps the cloth size of the large out-of-range sizes (2.00x to 4.2x) better than DINO-WM (two seeds; seed 0 points the same way) (result.md 3.1). It comes with three clues:
+
+1. The difference is in the rollout, not in the one-step prediction: none of the 18 one-step marks is "PT-C better" (result.md 1.2, 1.3).
+2. On the small side no size is marked "PT-C better": 0.40x not different (two of three seeds), 0.26x not different (one seed, preliminary), 0.10x undecided (three seeds). There the recipe and the form go opposite ways: D_way is negative and D_form positive in all nine cells (result.md 1.3, 3.3).
+3. The in-range one-step error E1 of PT-C is 1.5 to 1.7 times DINO-WM's, about half from the recipe and half from the form (result.md 1.3, 3.3).
+
+H-share counts seed 0 of M, but the values of PT-C seed 0 and the base were known before M was trained (result.md 3).
+
+## Setup and runs
+
+See [ptc_cloth/README.md](ptc_cloth/README.md#setup): copy `ptc_cloth/work/` into a working folder `$DINO_WORK`, put this repository's `main` with `ptc_cloth/work/thread0-clothsize/` over it at `$DINO_WORK/thread0-clothsize`, clone LeHami at `f90a3b1`, set the paths as that section says, then run the scripts in order. Checkpoints, token caches and data are not in this branch.
+
+| Row | Batch, clip | Steps | Precision | Peak GPU memory (torch) | Card memory (nvidia-smi) |
+|---|---|---|---|---|---|
+| PT-C | 8, 13 frames | 61,170 | fp32 | 3.70 GiB | 4,501 MiB (seed 0, RTX 3090 Ti) |
+| M | 8, 13 frames | 61,170 | fp32 | 3.62 GiB | – |
+| DINO-WM mid4 (base) | 24, 2 frames (teacher forcing) | 61,875 | TF32, bf16 autocast | – | – |
+
+## thread0: DINO-WM reproduction (main)
+
+The rest of this README is the README of `main` (the DINO-WM reproduction this branch starts from), with its headings one level down.
+
 
 This repository is a fork of [gaoyuezhou/dino_wm](https://github.com/gaoyuezhou/dino_wm), the code of DINO-WM ([arXiv:2411.04983](https://arxiv.org/abs/2411.04983), "DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning"). We re-ran the paper's planning benchmarks with the released code. For PointMaze, PushT and Wall we used the authors' released world models. For Rope and Granular we trained the world models ourselves, because no checkpoints were released.
 
@@ -6,7 +73,7 @@ This repository is a fork of [gaoyuezhou/dino_wm](https://github.com/gaoyuezhou/
 - Detailed results and discussion (Korean): issues [#1](https://github.com/jongmin-s-multicore/thread0/issues/1) (PointMaze, PushT, Wall) and [#2](https://github.com/jongmin-s-multicore/thread0/issues/2) (Rope, Granular). Full numbers for the main results table are in the JSON comments of those issues. The additional runs reported below are PointMaze seeds 1 and 101, the original-code-path re-run, the Rope predictor-lr 5e-5 retrain, the Rope/Granular arm-video re-runs and the Rope/Granular open-loop GD runs (`rope_gd`, `granular_gd`). They are not in the issues yet. Their run records are on the `hanbin5/local` branch (`repro/runs/`).
 - Protocol (Korean): [repro/SETTINGS.md](repro/SETTINGS.md). It covers models, data, hyper-parameters, evaluation and differences from upstream. How to run (Korean): [repro/README.md](repro/README.md).
 
-## Results
+### Results
 
 Each row is one sub-folder of [`[benchmark]`](https://drive.google.com/drive/folders/1qzPCzAmGGkH3RAtbHiuM1o4GWQTlGXI0) in the [video folder](https://drive.google.com/drive/folders/17M0MZGSDPzu7CCT3ez3ABMyZGjavTfx3). The planning seed is 99 in every row. Paper numbers are from arXiv v2. MPC numbers are from Table 1. Open-loop CEM and GD numbers are from Table 8.
 
@@ -30,9 +97,9 @@ Each row is one sub-folder of [`[benchmark]`](https://drive.google.com/drive/fol
 
 Summary. MPC-CEM matches the paper on PointMaze, PushT and Wall. Every gap is 0.02, which is within the binomial standard error of 50 episodes (0.02–0.04 at success rates of 0.90–0.98). Granular reaches the paper's level (CD 0.216 vs 0.26, lower is better). Rope does not reproduce (0.933 vs 0.41). Upstream issue [gaoyuezhou/dino_wm#24](https://github.com/gaoyuezhou/dino_wm/issues/24) reports the same outcome. Open-loop CEM on Wall is below the paper at every number of optimization steps we measured (at most 0.58 vs 0.74). Open-loop GD on PushT is higher than in the paper (0.56 vs 0.28) with the upstream GD config. We did not find the cause. On Rope and Granular, open-loop GD ends with a higher CD than MPC iteration 1, which is open-loop CEM with 30 opt steps (Rope 1.821 vs 1.199, Granular 0.664 vs 0.409). GD has the lower CD in 1 of the 10 instances in each environment.
 
-## What each experiment is
+### What each experiment is
 
-### Environments and tasks
+#### Environments and tasks
 
 | Environment | Task | Goal of an episode | Success |
 |---|---|---|---|
@@ -42,24 +109,24 @@ Summary. MPC-CEM matches the paper on PointMaze, PushT and Wall. Every gap is 0.
 | Rope (NVIDIA FleX) | Push a rope with an xArm6 pusher | Start: a particle state from a random validation trajectory. Goal: the reset rope shape, translated and rotated | No success test. Upstream's test is false for every episode. The metric is the Chamfer distance |
 | Granular (NVIDIA FleX) | Push granular particles with an xArm6 pusher | Start as for Rope. Goal: the reset particle pile, translated and scaled | as Rope |
 
-### World models
+#### World models
 
 - Released (PointMaze, PushT, Wall): checkpoints from the authors' [OSF project](https://osf.io/bmw48/?view_only=a56a296ce3b24cceaf408383a175ce28). Each model consists of frozen DINOv2 ViT-S/14 patch features, a ViT predictor and a VQ-VAE decoder. The decoder is used only for the videos and the prediction-quality metric.
 - Ours (Rope, Granular): trained with upstream `train.py` on the OSF datasets for 100 epochs (history 1, frameskip 1, batch 32, upstream default learning rates). See [SETTINGS.md §4.2](repro/SETTINGS.md).
 
-### Planners (upstream `conf/plan*.yaml` and `conf/planner/*.yaml` unless noted)
+#### Planners (upstream `conf/plan*.yaml` and `conf/planner/*.yaml` unless noted)
 
 - MPC-CEM: CEM plans 5 actions ahead (300 samples, top 30). It runs 10 opt steps for PointMaze and Wall, and 30 for PushT, Rope and Granular. All 5 actions are executed in the simulator. The agent then replans from the observation it reached. Upstream has no limit on the number of replanning iterations. We capped them at 20 for PointMaze and Wall, 10 for PushT, and 5 for Rope and Granular. An episode counts as solved once it succeeds after any iteration. This rule is upstream behaviour. PointMaze used 4 iterations, after which all episodes were solved. PushT used 10 and Wall used 20.
 - Open-loop CEM: CEM plans the whole horizon (5 actions) once and the plan is executed without feedback. With the MPC settings (10 opt steps for PointMaze and Wall, 30 for PushT), open-loop CEM is the same computation as MPC iteration 1. We compare this setting with the paper's "CEM" column. Ours are PointMaze 0.86, PushT 0.90, Wall 0.54. The paper reports 0.80 / 0.86 / 0.74. The `pointmaze_cem30` and `wall_cem30` folders are the open-loop CEM rows of the results table. They are an extra run with the default of upstream `conf/planner/cem.yaml` (30 opt steps). PushT needs no such run because its MPC setting uses 30.
 - Open-loop GD: gradient descent on the action sequence through the world model (upstream `conf/planner/gd.yaml`: SGD lr 1, 1000 steps, noise 0.003). For Rope and Granular the simulator scores the plan at opt step 0 and after the last step (`planner.eval_every=1000`).
 - The planning objective is the MSE between the world model's predicted final latent and the goal observation's latent. PushT and Wall add a proprioception term. The simulator executes and scores the plan. As in upstream, the planners also read the simulator's success test while planning ([gaoyuezhou/dino_wm#26](https://github.com/gaoyuezhou/dino_wm/issues/26)). CEM and GD stop optimizing once every episode has succeeded. MPC stops replanning an episode once it has succeeded.
 
-### Metrics
+#### Metrics
 
 - Success rate: fraction of the 50 episodes that pass the success test above. Open-loop planners are scored on the state after the whole plan (5 planned actions = 25 env steps). MPC is scored on the state at the end of the first replanning iteration after which the episode passed, or after the last iteration if it never passed. This scoring is upstream behaviour. An episode that passed once stays counted as a success.
 - Chamfer distance (CD): the distance between the final particle positions and the goal particle positions (xyz, sum of the two directional mean nearest-neighbour distances), averaged over the 10 instances. Lower is better.
 
-## How to read the videos
+### How to read the videos
 
 Every folder contains `output_final_<i>_<tag>.mp4` for episodes `i` = 0–9. The episodes are the first 10 of the 50 evaluated episodes, or all 10 instances for Rope and Granular. `<tag>` is `success` or `failure` from the final evaluation. Every Rope and Granular video is tagged `failure`, because upstream's success test for them is false for every episode. The metric for these two environments is CD.
 
@@ -79,7 +146,7 @@ Each frame is a 2 × 2 grid with a label in every panel:
 
 The plotted frames, labels and overlays are drawn after the metrics are computed. With the overlay on and off, `logs.json` is byte-identical and the start/goal file (`plan_targets.pkl`) contains the same values. For PointMaze the start/goal file is also byte-identical. For PushT its pickle bytes differ. Old videos were converted with `repro/eval/{pusht_goal_overlay,pointmaze_goal_overlay,reformat_eval_videos}.py`.
 
-## Additional results
+### Additional results
 
 The results in this section are not in the video folder.
 
@@ -113,7 +180,7 @@ For Rope and Granular, encode–decode reconstruction of the target frame is alm
 
 Not reproduced: Reacher, the baselines IRIS / DreamerV3 / TD-MPC2 / AVDC, the generalization environments, and the encoder and ablation studies. The Reacher data and environment were not released. The baselines are not in the codebase. The WallRandom and PushObj datasets were not released, and GranularRandom needs changes to the environment code. The encoder and ablation studies need many retrained models, and the mask and decoder-loss ablations need code changes. See [SETTINGS.md §1](repro/SETTINGS.md).
 
-## Running it
+### Running it
 
 Hardware used: two 24 GB GPUs (RTX 3090 Ti + RTX 3090) on Ubuntu 24.04. Setup scripts and the job queue are in `repro/` ([repro/README.md](repro/README.md), Korean). Run the commands below in one bash or zsh shell, from the repo root. The code blocks contain no `#` comments on purpose. Without `setopt interactivecomments`, zsh passes an inline `# ...` to the command as arguments. This option is off by default, and oh-my-zsh, for example, turns it on.
 
@@ -189,7 +256,7 @@ Training Rope and Granular (`num_hist` 1, batch 32, 100 epochs) with our code to
 
 What was tested. On 2026-10-09 we ran the commands above on the machine above in bash, with an empty home directory, a clean environment (`env -i`) and pip (no uv on `PATH`). Every step succeeded, including `check_env.sh --pyflex` and the quick planning run. The `core` and `deformable` downloads and the job queue were not repeated in that run. For those two downloads we linked our existing data. The `checkpoints` download, which uses the same downloader, was run. In a separate Ubuntu 24.04 container without `/usr/lib/nvidia`, the mujoco-py build failed without `libosmesa6-dev` and succeeded with it. The PointMaze frames rendered in that container differ from the dataset frames by a mean of 0.03 on the 0–255 scale (0.00 with the GPU renderer). Other Linux distributions and other GPUs are untested.
 
-## Branches and changes to upstream
+### Branches and changes to upstream
 
 - `main`: upstream `0a9492f` plus fixes and features that apply to any GPU environment, and the reproduction tooling in `repro/`. Every edited upstream block has a `[repro]` comment. To list the edits, run `git diff 0a9492f -- . ':!repro' ':!*.md' ':!.gitignore'`.
 - [`hanbin5/local`](https://github.com/jongmin-s-multicore/thread0/tree/hanbin5/local): `main` plus memory/speed changes for 24 GB GPUs and the run records of the results above (`repro/LOCAL.md`, `repro/runs/`). All results in this README were produced with this branch's code. LOCAL.md §6 maps each job to the commit it ran from. The changes are fp32 SDPA attention, chunked CEM rollouts and GD, decoding only the plotted rollouts, skipping CEM for episodes that MPC has solved, and validation under `no_grad`. With one exception, they keep the computation identical or within 1.4e-6 relative error. The exception is skipping solved episodes, which changes MPC from iteration 2 on. Iteration 1 is identical. With skipping, the remaining episodes draw random numbers in a different order, and the inner CEM's early stop checks the unsolved episodes. Without skipping it checks all 50.
@@ -207,6 +274,6 @@ Changes on `main`:
 
 Protocol choices that differ from upstream defaults, such as the MPC iteration caps, are listed in [SETTINGS.md §6](repro/SETTINGS.md).
 
-## License
+### License
 
 Code is MIT like upstream ([LICENSE](LICENSE), © gaoyuezhou). `repro/` and our changes are MIT as well. Datasets and released checkpoints are from the authors' [OSF project](https://osf.io/bmw48/?view_only=a56a296ce3b24cceaf408383a175ce28) and are not redistributed here. Our trained weights are not redistributed either. The upstream README is kept as [README_upstream.md](README_upstream.md). Repository conventions are in [AGENTS.md](AGENTS.md) (Korean).

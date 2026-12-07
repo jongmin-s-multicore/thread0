@@ -1,0 +1,858 @@
+{
+ "design": "20261202_ptc_recipe_split 16 (331b7f66468a0f7e)",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "arms": {
+  "PT-C": {
+   "0": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.2631803982328407,
+    "a420_u_rel": 0.06776362874034243,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA A100-SXM4-80GB', '2.3.0+cu121')"
+    ]
+   },
+   "1": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.2120100028378063,
+    "a420_u_rel": 0.10264755799540344,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA GeForce RTX 3090 Ti', '2.3.0+cu121')"
+    ]
+   },
+   "2": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.26336529460769437,
+    "a420_u_rel": 0.10524442709709278,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA GeForce RTX 3090', '2.3.0+cu121')"
+    ]
+   }
+  },
+  "R-TF": {
+   "0": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": -0.034067538752888274,
+    "a420_u_rel": -0.004631230197622767,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA A100-SXM4-80GB', '2.3.0+cu121')"
+    ]
+   },
+   "1": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.03892697528369354,
+    "a420_u_rel": -0.06116806260414888,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA GeForce RTX 3090 Ti', '2.3.0+cu121')"
+    ]
+   },
+   "2": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.08613217359872068,
+    "a420_u_rel": -0.00011106319277612948,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA GeForce RTX 3090', '2.3.0+cu121')"
+    ]
+   }
+  },
+  "R-TF-q": {
+   "0": null,
+   "1": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.24236170232848772,
+    "a420_u_rel": 0.06038902491977231,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA GeForce RTX 3090 Ti', '2.3.0+cu121')"
+    ]
+   },
+   "2": {
+    "diverged": false,
+    "passes": false,
+    "n_G1": 5,
+    "n_G2": 0,
+    "n_G3": 5,
+    "a010_u_edge": 0.19063926535631076,
+    "a420_u_rel": -0.0071225035640617605,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA GeForce RTX 3090', '2.3.0+cu121')"
+    ]
+   }
+  }
+ },
+ "marks": {
+  "H-loss (0.10x u_edge)": {
+   "read_seeds": [
+    0,
+    1,
+    2
+   ],
+   "path": "14.2 (세 seed)",
+   "u_hi": {
+    "0": -0.034067538752888274,
+    "1": 0.03892697528369354,
+    "2": 0.08613217359872068
+   },
+   "u_lo": {
+    "0": 0.2631803982328407,
+    "1": 0.2120100028378063,
+    "2": 0.26336529460769437
+   },
+   "D": {
+    "0": -0.29724793698572893,
+    "1": -0.17308302755411276,
+    "2": -0.1772331210089737
+   },
+   "N": 0.0801331415677393,
+   "threshold": 0.1602662831354786,
+   "mark": "거짓",
+   "reverse": "teacher forcing 이 더 적게 당긴다",
+   "unread": {},
+   "notes": []
+  },
+  "H-loss (4.2x u_rel) 서술": {
+   "read_seeds": [
+    0,
+    1,
+    2
+   ],
+   "path": "14.2 (세 seed)",
+   "u_hi": {
+    "0": -0.004631230197622767,
+    "1": -0.06116806260414888,
+    "2": -0.00011106319277612948
+   },
+   "u_lo": {
+    "0": 0.06776362874034243,
+    "1": 0.10264755799540344,
+    "2": 0.10524442709709278
+   },
+   "D": {
+    "0": -0.0723948589379652,
+    "1": -0.16381562059955232,
+    "2": -0.1053554902898689
+   },
+   "N": 0.0407046662742485,
+   "threshold": 0.15,
+   "mark": "거짓",
+   "unread": {},
+   "notes": []
+  },
+  "H-p (0.10x u_edge)": {
+   "read_seeds": [
+    1
+   ],
+   "path": "11절 (seed 하나, 예비)",
+   "u_hi": {
+    "1": 0.24236170232848772
+   },
+   "u_lo": {
+    "1": 0.03892697528369354
+   },
+   "prelim": "seed 하나 (예비)",
+   "D": {
+    "1": 0.20343472704479418
+   },
+   "N_u": 0.05065329908679489,
+   "threshold": 0.15,
+   "mark": "참",
+   "unread": {
+    "0": [
+     "R-TF-q 의 file 없음 (끝나지 않음)"
+    ],
+    "2": [
+     "R-TF-q 가 그 seed 의 다섯 run-checkpoint 에서 gate 를 넘지 못함"
+    ]
+   },
+   "notes": []
+  },
+  "H-p (4.2x u_rel) 서술": {
+   "read_seeds": [
+    1
+   ],
+   "path": "11절 (seed 하나, 예비)",
+   "u_hi": {
+    "1": 0.06038902491977231
+   },
+   "u_lo": {
+    "1": -0.06116806260414888
+   },
+   "prelim": "seed 하나 (예비)",
+   "D": {
+    "1": 0.12155708752392119
+   },
+   "N_u": 0.03594568078308144,
+   "threshold": 0.15,
+   "mark": "가를 수 없음",
+   "unread": {
+    "0": [
+     "R-TF-q 의 file 없음 (끝나지 않음)"
+    ],
+    "2": [
+     "R-TF-q 가 그 seed 의 다섯 run-checkpoint 에서 gate 를 넘지 못함"
+    ]
+   },
+   "notes": []
+  }
+ },
+ "unread": {
+  "H-loss": {},
+  "H-p": {
+   "0": [
+    "R-TF-q 의 file 없음 (끝나지 않음)"
+   ],
+   "2": [
+    "R-TF-q 가 그 seed 의 다섯 run-checkpoint 에서 gate 를 넘지 못함"
+   ]
+  }
+ },
+ "narrative": {
+  "D_loss,2 GPU 1 vs L4": {
+   "0.10x u_edge": {
+    "D_loss,2 GPU 1": -0.1772331210089737,
+    "D_loss,2 L4": -0.17726076209220507,
+    "tau": 0.1602662831354786,
+    "cell GPU 1": "< 0.05",
+    "cell L4": "< 0.05",
+    "same_cell": true
+   },
+   "4.2x u_rel": {
+    "D_loss,2 GPU 1": -0.1053554902898689,
+    "D_loss,2 L4": -0.10535841706149032,
+    "tau": 0.15,
+    "cell GPU 1": "< 0.05",
+    "cell L4": "< 0.05",
+    "same_cell": true
+   }
+  },
+  "seed 2 near a threshold (c)": {
+   "D_loss,2": {
+    "D": -0.1772331210089737,
+    "tau": 0.1602662831354786,
+    "c": 0.0001480608387610105,
+    "near": [],
+    "mark": null
+   },
+   "D_p,2": {
+    "D": 0.10450709175759008,
+    "tau": 0.15,
+    "c": 0.0001480608387610105,
+    "near": [],
+    "mark": null
+   }
+  },
+  "D per seed": {
+   "0": {
+    "H-loss D (0.10x u_edge)": -0.29724793698572893,
+    "H-loss D (4.2x u_rel)": -0.0723948589379652,
+    "H-p D (0.10x u_edge)": null,
+    "H-p D (4.2x u_rel)": null
+   },
+   "1": {
+    "H-loss D (0.10x u_edge)": -0.17308302755411276,
+    "H-loss D (4.2x u_rel)": -0.16381562059955232,
+    "H-p D (0.10x u_edge)": 0.20343472704479418,
+    "H-p D (4.2x u_rel)": 0.12155708752392119
+   },
+   "2": {
+    "H-loss D (0.10x u_edge)": -0.1772331210089737,
+    "H-loss D (4.2x u_rel)": -0.1053554902898689,
+    "H-p D (0.10x u_edge)": 0.10450709175759008,
+    "H-p D (4.2x u_rel)": -0.0070114403712856314
+   },
+   "2 (L4, 서술)": {
+    "H-loss D (0.10x u_edge)": -0.17726076209220507,
+    "H-loss D (4.2x u_rel)": -0.10535841706149032,
+    "H-p D (0.10x u_edge)": null,
+    "H-p D (4.2x u_rel)": null
+   }
+  },
+  "PT-C class over its seeds [0, 1, 2]": {
+   "a010_u_edge_class": "kept",
+   "a420_u_rel_class": "kept"
+  },
+  "R-TF class over its seeds [0, 1, 2]": {
+   "a010_u_edge_class": "kept",
+   "a420_u_rel_class": "kept"
+  },
+  "R-TF-q class over its seeds [1, 2]": {
+   "a010_u_edge_class": "kept",
+   "a420_u_rel_class": "kept"
+  },
+  "LC6-patch PT-C seed 0 (RTX 3090, 서술)": {
+   "diverged": false,
+   "passes": true,
+   "n_G1": 5,
+   "n_G2": 5,
+   "n_G3": 5,
+   "a010_u_edge": 0.2626633019246012,
+   "a420_u_rel": 0.066701877212322,
+   "a010_u_edge_class": "kept",
+   "a420_u_rel_class": "kept",
+   "cards": [
+    "('NVIDIA GeForce RTX 3090', '2.3.0+cu121')"
+   ]
+  },
+  "PT-C seed values": {
+   "0": {
+    "a010_u_edge": 0.2631803982328407,
+    "a420_u_rel": 0.06776362874034243
+   },
+   "1": {
+    "a010_u_edge": 0.2120100028378063,
+    "a420_u_rel": 0.10264755799540344
+   },
+   "2": {
+    "a010_u_edge": 0.26336529460769437,
+    "a420_u_rel": 0.10524442709709278
+   },
+   "2 (L4, 서술)": {
+    "a010_u_edge": 0.2634317707269628,
+    "a420_u_rel": 0.10524856605312868
+   }
+  },
+  "L4 arms of seed 2 (서술)": {
+   "PT-C": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.2634317707269628,
+    "a420_u_rel": 0.10524856605312868,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA L4', '2.3.0+cu121')"
+    ]
+   },
+   "R-TF": {
+    "diverged": false,
+    "passes": true,
+    "n_G1": 5,
+    "n_G2": 5,
+    "n_G3": 5,
+    "a010_u_edge": 0.08617100863475771,
+    "a420_u_rel": -0.00010985100836164094,
+    "a010_u_edge_class": "kept",
+    "a420_u_rel_class": "kept",
+    "cards": [
+     "('NVIDIA L4', '2.3.0+cu121')"
+    ]
+   }
+  },
+  "DINO-WM all9-lr (the same tool)": {
+   "a010_u_edge_class": "partial",
+   "a420_u_rel_class": "kept"
+  }
+ },
+ "status_files": {
+  "PT-C seed 0": {
+   "file": null,
+   "sha256": null
+  },
+  "PT-C seed 1": {
+   "file": null,
+   "sha256": null
+  },
+  "PT-C seed 2": {
+   "file": null,
+   "sha256": null
+  },
+  "R-TF seed 0": {
+   "file": null,
+   "sha256": null
+  },
+  "R-TF seed 1": {
+   "file": null,
+   "sha256": null
+  },
+  "R-TF seed 2": {
+   "file": null,
+   "sha256": null
+  },
+  "R-TF-q seed 0": {
+   "file": null,
+   "sha256": null
+  },
+  "R-TF-q seed 1": {
+   "file": null,
+   "sha256": null
+  },
+  "R-TF-q seed 2": {
+   "file": null,
+   "sha256": null
+  }
+ },
+ "seed2_checks": {
+  "PT-C": {
+   "ok": true,
+   "why": null
+  },
+  "R-TF": {
+   "ok": true,
+   "why": null
+  },
+  "R-TF-q": {
+   "ok": true,
+   "why": null
+  }
+ },
+ "card_difference": {
+  "rows": {
+   "PT-C s2 e26": {
+    "arm": "PT-C",
+    "epoch": 26,
+    "max_abs_e_E1": 2.389477696133034e-05,
+    "max_abs_e": 2.389477696133034e-05,
+    "max_abs_E1": 4.485214089022804e-09,
+    "d_a010_u_edge": -4.187065191618711e-06,
+    "d_a420_u_rel": -6.912389215907311e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     53014,
+     53014
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "PT-C s2 e27": {
+    "arm": "PT-C",
+    "epoch": 27,
+    "max_abs_e_E1": 3.480103707429599e-05,
+    "max_abs_e": 3.480103707429599e-05,
+    "max_abs_E1": 4.40737391027568e-09,
+    "d_a010_u_edge": -2.9234885880580208e-05,
+    "d_a420_u_rel": -5.467611544796025e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     55053,
+     55053
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "PT-C s2 e28": {
+    "arm": "PT-C",
+    "epoch": 28,
+    "max_abs_e_E1": 1.9119270791474047e-05,
+    "max_abs_e": 1.9119270791474047e-05,
+    "max_abs_E1": 4.638772810316993e-09,
+    "d_a010_u_edge": -0.00011721141829135195,
+    "d_a420_u_rel": -6.555925044393618e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     57092,
+     57092
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "PT-C s2 e29": {
+    "arm": "PT-C",
+    "epoch": 29,
+    "max_abs_e_E1": 1.246170621546118e-05,
+    "max_abs_e": 1.246170621546118e-05,
+    "max_abs_E1": 4.105033424295357e-09,
+    "d_a010_u_edge": -3.3686388217490926e-05,
+    "d_a420_u_rel": -6.885726961669558e-07,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     59131,
+     59131
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "PT-C s2 e30": {
+    "arm": "PT-C",
+    "epoch": 30,
+    "max_abs_e_E1": 1.2512564700573742e-05,
+    "max_abs_e": 1.2512564700573742e-05,
+    "max_abs_E1": 5.3093562879524825e-09,
+    "d_a010_u_edge": -0.0001480608387610105,
+    "d_a420_u_rel": -1.0702816782143243e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     61170,
+     61170
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "R-TF s2 e26": {
+    "arm": "R-TF",
+    "epoch": 26,
+    "max_abs_e_E1": 1.482593819092555e-05,
+    "max_abs_e": 1.482593819092555e-05,
+    "max_abs_E1": 4.467466174773449e-09,
+    "d_a010_u_edge": -0.0001261075503821603,
+    "d_a420_u_rel": 3.712708138797066e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     53014,
+     53014
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "R-TF s2 e27": {
+    "arm": "R-TF",
+    "epoch": 27,
+    "max_abs_e_E1": 1.683289147039191e-05,
+    "max_abs_e": 1.683289147039191e-05,
+    "max_abs_E1": 6.07420502785061e-09,
+    "d_a010_u_edge": -9.755567571337331e-06,
+    "d_a420_u_rel": 2.131364215761009e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     55053,
+     55053
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "R-TF s2 e28": {
+    "arm": "R-TF",
+    "epoch": 28,
+    "max_abs_e_E1": 1.4349540455985826e-05,
+    "max_abs_e": 1.4349540455985826e-05,
+    "max_abs_E1": 4.004282017078253e-09,
+    "d_a010_u_edge": -3.4167178323926684e-05,
+    "d_a420_u_rel": 1.3131893030149267e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     57092,
+     57092
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "R-TF s2 e29": {
+    "arm": "R-TF",
+    "epoch": 29,
+    "max_abs_e_E1": 6.475810150660677e-06,
+    "max_abs_e": 6.475810150660677e-06,
+    "max_abs_E1": 5.512788670003488e-09,
+    "d_a010_u_edge": -8.29157011314613e-05,
+    "d_a420_u_rel": -3.983799792273146e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     59131,
+     59131
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   },
+   "R-TF s2 e30": {
+    "arm": "R-TF",
+    "epoch": 30,
+    "max_abs_e_E1": 2.4384891122747332e-05,
+    "max_abs_e": 2.4384891122747332e-05,
+    "max_abs_E1": 5.149909054757984e-09,
+    "d_a010_u_edge": 5.877081722363564e-05,
+    "d_a420_u_rel": -9.234383937742601e-06,
+    "same": {
+     "G1": true,
+     "G2": true,
+     "G3": true,
+     "passed": true
+    },
+    "same_weights": true,
+    "step": [
+     61170,
+     61170
+    ],
+    "card_gpu1": [
+     "NVIDIA GeForce RTX 3090",
+     "2.3.0+cu121"
+    ],
+    "card_l4": [
+     "NVIDIA L4",
+     "2.3.0+cu121"
+    ]
+   }
+  },
+  "missing": [],
+  "V-env": {
+   "passed": true,
+   "tolerance": {
+    "e": 0.01,
+    "E1": 0.01,
+    "u_edge_a010": 0.02
+   },
+   "pairs": 10,
+   "same_weights_all": true
+  },
+  "c": 0.0001480608387610105,
+  "c_pairs": 10
+ },
+ "sentence": {
+  "seed_lines": [
+   "seed 0: NVIDIA A100-SXM4-80GB, torch 2.3.0+cu121",
+   "seed 1: NVIDIA GeForce RTX 3090 Ti, torch 2.3.0+cu121",
+   "seed 2: NVIDIA GeForce RTX 3090, torch 2.3.0+cu121",
+   "seed 2 의 L4 평가 (PT-C, R-TF; 서술): NVIDIA L4, torch 2.3.0+cu121"
+  ],
+  "card": "seed 0 은 Colab A100, seed 1 은 이 machine 의 RTX 3090 Ti 에서 했다. seed 2 는 Colab L4 에서 학습하고 이 machine 의 RTX 3090 에서 평가했다 (torch 는 둘 다 2.3.0). seed 2 의 평가는 학습과 다른 card 에서 했다.",
+  "why": "seed 2 의 R-TF-q 평가를 받기 전에 L4 VM 이 없어졌다. Colab 을 쓰지 않기로 한 사용자의 결정 (2026-12-05) 으로 L4 에서 다시 평가하지 않았다.",
+  "card_notes": [],
+  "cards": {
+   "PTC": {
+    "0": [
+     [
+      "NVIDIA A100-SXM4-80GB",
+      "2.3.0+cu121"
+     ]
+    ],
+    "1": [
+     [
+      "NVIDIA GeForce RTX 3090 Ti",
+      "2.3.0+cu121"
+     ]
+    ],
+    "2": [
+     [
+      "NVIDIA GeForce RTX 3090",
+      "2.3.0+cu121"
+     ]
+    ]
+   },
+   "PTTF": {
+    "0": [
+     [
+      "NVIDIA A100-SXM4-80GB",
+      "2.3.0+cu121"
+     ]
+    ],
+    "1": [
+     [
+      "NVIDIA GeForce RTX 3090 Ti",
+      "2.3.0+cu121"
+     ]
+    ],
+    "2": [
+     [
+      "NVIDIA GeForce RTX 3090",
+      "2.3.0+cu121"
+     ]
+    ]
+   },
+   "PTTFQ": {
+    "0": [],
+    "1": [
+     [
+      "NVIDIA GeForce RTX 3090 Ti",
+      "2.3.0+cu121"
+     ]
+    ],
+    "2": [
+     [
+      "NVIDIA GeForce RTX 3090",
+      "2.3.0+cu121"
+     ]
+    ]
+   }
+  }
+ },
+ "vchecks": {
+  "0": {
+   "V-token": true,
+   "V-env": true
+  },
+  "2": {
+   "V-token": true,
+   "V-env (이 machine)": true
+  }
+ },
+ "vtoken2": {
+  "runs/lab/hardware/colab/ss/out_ptc_s2_20261203T222019Z/vtoken_check.json": true,
+  "runs/lab/hardware/colab/ss/out_ptc_s2_20261204T022332Z/vtoken_check.json": true,
+  "runs/lab/hardware/colab/ss/out_ptc_s2_20261204T062620Z/vtoken_check.json": true,
+  "runs/lab/hardware/colab/ss/out_ptc_s2_20261205T123152Z/vtoken_check.json": true
+ },
+ "paths_rule": {
+  "3": "14.2 (세 seed)",
+  "2": "5절 (두 seed)",
+  "1": "11절 (seed 하나, 예비)"
+ },
+ "inputs_sha256": {
+  "counts.npz": "b4b3913f8050560d9a5f4bf4cba436ea840b477e2d21032bf03783e852896d50",
+  "one_seed_constants.json": "f72bfd1c3032ac051c164a4a75d36780d865d33339160b4b3e10f4931f20492c",
+  "sources.json": "c788b651318fcad923a34fb39d737620e71ad9c4bb77cd122c1340f1aa608143",
+  "V-token seed 0": "93fb88cae6ae9c8f28b368fff11f2c8db3cb34be8a0a5602b57b784e772e20f8",
+  "V-env seed 0": "ac11530a879996fec1178db8cd2cbf5db76532730bb8bf2422cdd134a67b2a6d",
+  "V-token seed 2 (runs/lab/hardware/colab/ss/out_ptc_s2_20261203T222019Z/vtoken_check.json)": "4e01b0653fbbf09cb4cb41dcc319f400c5f87e2015f8a4be3fb8f2ce287c0be8",
+  "V-token seed 2 (runs/lab/hardware/colab/ss/out_ptc_s2_20261204T022332Z/vtoken_check.json)": "04e46fa359758ec01738bf52fcb9825132704547df822c63433b81ecba22b2b5",
+  "V-token seed 2 (runs/lab/hardware/colab/ss/out_ptc_s2_20261204T062620Z/vtoken_check.json)": "5d20a88d3376d4e2b71f11a20f86a7a37e63930b4a95b2781fd2733685e7bb27",
+  "V-token seed 2 (runs/lab/hardware/colab/ss/out_ptc_s2_20261205T123152Z/vtoken_check.json)": "bba094030cf02f77fca8f2e56f87f771f402c626911c443f58af2d1612d2b57c",
+  "checks2": "3696d730fd358e0ae5842a22eced2246b1b4d5c3c7b0809fe7480cb49ad7e999",
+  "sources_l4.json": "57f21864292356be2473811a376e3c26473f801bba2b17ebb3af312496bfc0a2",
+  "sources_gpu1_l4pairs.json": "ddb1984bcf035a6eee4f8b3f6b5bdb0b4a5aeb64bc18ec879c9e433ee0e75b77",
+  "lc6_patch PTC_s0_e26.npz": "24c94c39bb83960d76432b9186d0468a27ff339f425c955975386b36f1de43f9",
+  "lc6_patch PTC_s0_e27.npz": "adec59bd38887913f95c365cb07dc664cbc5f8f0d6af05347d54d4ff78ddd1a9",
+  "lc6_patch PTC_s0_e28.npz": "d167ca4a1e131934f314e4b440c40de426cfd0191c9b416073abe21d7afa007b",
+  "lc6_patch PTC_s0_e29.npz": "19203851c6814beacb8408b61d37d325cf3f4136f592ee49a216e9dd5188735b",
+  "lc6_patch PTC_s0_e30.npz": "72a468c42d21b0f2d32937858c6df2e6be8db99a214a973839de5d7dbf65110f"
+ },
+ "code_sha256": {
+  "rs_report_v4.py": "1c7ce15340896ed477699e202bcd6103c984d4949c00f2bb2d520b1793f37aff",
+  "rs_report_v3.py": "2a8c2c60ae8f29992b73835b6c4ef39fae1c4c120805b561bdb688bdd57ab2ff",
+  "lc6p_report.py": "8769c67068ad3cf287f816f879cd5d78267b3aa11f29d21b9d813ebfe07ebeca",
+  "cs_common.py": "cf727f7fa07a56fdcab447e99a2568a70cf6a987a049c45caf22228e65a94e0b"
+ }
+}
