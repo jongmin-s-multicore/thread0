@@ -43,6 +43,7 @@ The reports these numbers come from are in `reports/` (also on Hugging Face). Th
 | `reports/k2_report_s01/` | K2: LeWM-initialised encoder, trained jointly |
 | `reports/k5_report_s01/` | K5: LeWM encoder frozen |
 | `reports/k6_report/` | K6: frozen DINOv2 (DINO-WM's encoder), CLS and patch-mean inputs, next to the DINO-WM row and the LeWM predictor on frozen DINOv2 CLS |
+| `reports/k6_projector/` | K6 projector: Part 0 linear readouts of the stored K6 runs, Part 1 five projector variants (two seeds). Design and result files are in `design/` |
 
 ## Code
 
@@ -54,6 +55,7 @@ The reports these numbers come from are in `reports/` (also on Hugging Face). Th
 | `work/le-wm-phyworld/phyworld/` | LeWM-side PhyWorld scripts: data conversion (`convert_phyworld.py`), evaluation (`eval_phyworld.py`, `readout_cf.py`), the LeWM report |
 | `work/le-wm-phyworld/config/train/data/phyworld_parabola.yaml` | the LeWM data config |
 | `work/results/phyworld/make_report.py` | the DINO-WM PhyWorld measurement the reports import |
+| `work/results/k6_projector/` | the K6 projector arms (training, evaluation, Part 0, report, chain, tests) |
 
 The code is the one that produced the results; only the machine paths were replaced by `$DINO_WORK`.
 
@@ -96,6 +98,10 @@ Each chain runs a start check, a speed bench, the training, the evaluation of bo
 - K0 readout. `k6_k0.py` reads q (96) and the standardised input (384) as K0 does; `--input-only` reads the input alone (no checkpoint). The K6 report compares the re-read q with each run's evaluation file; a run that does not reproduce at step 61,170 is not counted in H-K6a and H-K6b.
 - Report. Gate, class and arm result are the LH-P functions. The DINO-WM row is the LH-P report's. The LeWM predictor on frozen DINOv2 CLS rows are built the way the LH-P report builds the LeWM rows from stored files only (one step at frames 4 to 12, the stored rollout from frames 0 to 2).
 
+### K6 projector code
+
+`work/results/k6_projector/`: `kp_models.py`, `kp_train.py`, `kp_eval.py`, `kp_part0.py`, `kp_report.py`, `kp_chain.sh`, `tests/`. They run the K6 code (`train_k6.main`, `eval_k6.main`) and change only the model building and the SIGReg weight for the arm; the K6 and LH-P files are imported unchanged. Its `README.md` (Korean) gives the definitions. `SHA256SUMS` there and `SHA256SUMS_k6` list the hashes of these public copies.
+
 ## Licenses of the sources
 
 - `work/results/lehami_phyworld/lh_common.py` holds a modified copy of the loss of [rominay/LeHami](https://github.com/rominay/LeHami) (commit `f90a3b1`, Apache License 2.0, Copyright 2026 Romina Yalovetzky, Randall Balestriero, and Yann LeCun). Its license and NOTICE are in `LICENSES/`, and a notice comment at the top of the file says what was changed.
@@ -115,6 +121,7 @@ Each chain runs a start check, a speed bench, the training, the evaluation of bo
 | `reports/`, `videos/` | the reports and the five-panel rollout videos (also at half speed) |
 | Part 2 (uploaded later) | the step-30,000 evaluations and the K0 readout arrays (3.81 GB) |
 | `data/` (Part 3) | the 1,056 evaluation videos converted from PhyWorld (`parabola_eval.h5`, `.npz`, 118 MB), with `data/README.md` (source, CC BY 4.0, changes, hashes) |
+| K6 projector (uploading) | `checkpoints/k6_projector/kp_<arm>_s<seed>/`, `eval/k6_projector/kp_<arm>_s<seed>/` |
 | K6 (Part 4) | `checkpoints/lehami/k6_{cls,mean}_arm{A,B}_s{0,1}/` (config, log, `stats.npz`, weights at 30,000 and 61,170), `eval/k6_*/eval_step{30000,61170}/`, `eval/k6_k0/` (K0 readouts, json), `reports/k6_report/`, `videos_7panel/` (the seven-panel rollout videos, also at half speed), `checkpoints/frozen_dinov2/` and `eval/frozen_dinov2/` (the LeWM predictor on frozen DINOv2 CLS, three seeds) |
 
 Paths inside the json files read `$DINO_WORK/...`.

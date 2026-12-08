@@ -29,6 +29,59 @@ The velocity is read from the latent by a cross-fit probe. A run's out-of-range 
 
 Numbers in brackets are the fast one step of seed 0 and seed 1 (true 5.25).
 
+## K6: LeHami on DINO-WM's frozen DINOv2, and its projector
+
+### What was tested
+
+K6 puts the LeHami predictors (arm A: MLP kinetic term, arm B: quadratic) on the frozen DINOv2 (ViT-S/14) features that DINO-WM uses, with the CLS token or the mean of the patch tokens as input, two seeds each. The question: with DINO-WM's own encoder, does a LeHami predictor keep the velocity of a fast ball (true 5.25) that DINO-WM's predictor pulls to 4.00?
+
+A follow-up (K6 projector) takes the mean-token arm B setup and asks why it works: is the learned projector (384 → 2048 → 96, with SIGReg) needed? Part 0 reads the stored K6 latents with linear probes (CPU); Part 1 trains five variants with two seeds each.
+
+### Result
+
+K6 (rules fixed before the values; the sentences below are the verdicts as written):
+
+> H-K6a 는 맞음이다. CLS-B, mean-A, mean-B 가 두 seed 모두 gate 를 넘었다.
+>
+> H-K6b 는 가르지 못함이다. 두 seed 모두 gate 를 넘은 B arm (CLS-B, mean-B) 은 두 seed 모두 between 이다. follows (예측) 도 pulled (반박) 도 아니다.
+
+In English: H-K6a (some arm passes the in-range gate in both seeds) is true: CLS-B, mean-A and mean-B pass. H-K6b (a passing arm B follows the fast ball) is undecided: both passing B arms are "between" (4.44 to 4.69), neither follows nor pulled. The per-run values are in the table above and in [reports/k6_report](lehami_phyworld/reports/k6_report/k6_report.md).
+
+K6 projector, verdict sentence from [result.md](lehami_phyworld/design/k6_projector/result.md) (one verb reworded):
+
+> 판정 문장: PhyWorld 의 고정 DINOv2 token 평균 위에서 K6 (quadratic T) 이 범위 안을 배우고 fast 공을 덜 끌어오는 것은 학습하는 비선형 projector 와 SIGReg 가 함께 있을 때다. projector 를 빼거나, SIGReg 를 빼거나, projector 를 선형으로 바꾸면 범위 안부터 넘지 못한다 (두 seed).
+
+In English: on the frozen DINOv2 mean token, K6 with quadratic T learns the in-range motion and pulls the fast ball less only when the learned nonlinear projector and SIGReg are both there. Without the projector, without SIGReg, or with a linear projector, it does not pass the in-range gate (two seeds).
+
+| Arm | q | In-range gate (seed 0, 1) | Fast one step (seed 0, 1; true 5.25) |
+|---|---|---|---|
+| REF | learned MLP projector, SIGReg (K6 mean-B) | pass, pass | 4.69, 4.61 |
+| NP | no projector (q 384) | fail, fail | 2.76, 2.87 |
+| NS | learned MLP projector, no SIGReg | fail, fail | 0.75, 0.75 |
+| RP | frozen random MLP projector | fail, fail | 1.87, 1.97 |
+| LP | learned linear projector, SIGReg | fail, fail | 3.79, 3.86 |
+
+Hypotheses: H-proj true, H-sig true, H-lin-proj false, H-learn undecided, H-lin (Part 0) false. In Part 0, a linear readout fitted on in-range videos does not read the fast velocity from p (slope negative in all four stored runs). Tables: [part0_tables.md](lehami_phyworld/reports/k6_projector/part0_tables.md), [kp_tables.md](lehami_phyworld/reports/k6_projector/kp_tables.md). Design and result files (Korean): [K6](lehami_phyworld/design/k6/design_and_result.md), [projector design](lehami_phyworld/design/k6_projector/design.md), [projector result](lehami_phyworld/design/k6_projector/result.md).
+
+This is one dataset (one ball, one mean token), step 61,170 only, and a probe reading.
+
+### Reproduce
+
+Set up `$DINO_WORK` as in [lehami_phyworld/README.md](lehami_phyworld/README.md#setup) (items 1, 3, 4 and 7 are the ones K6 needs).
+
+```bash
+# K6: input cls or patchmean, arm A or B, seed 0 or 1
+bash $DINO_WORK/results/lehami_phyworld/chain_k6.sh patchmean B 0
+
+# K6 projector, Part 1: arm REF, NP, NS, RP or LP, seed 0 or 1
+bash $DINO_WORK/results/k6_projector/kp_chain.sh REF 0
+# Part 0 (CPU, stored K6 mean-A and mean-B runs) and the two-seed report
+CUDA_VISIBLE_DEVICES= $DINO_WORK/le-wm/.venv/bin/python -I $DINO_WORK/results/k6_projector/kp_part0.py
+CUDA_VISIBLE_DEVICES= $DINO_WORK/le-wm/.venv/bin/python -I $DINO_WORK/results/k6_projector/kp_report.py
+```
+
+K6 weights and evaluations are on Hugging Face ([hanbin5/lehami-phyworld](https://huggingface.co/hanbin5/lehami-phyworld), Part 4). The K6 projector weights and evaluations (`checkpoints/k6_projector/`, `eval/k6_projector/`) are uploading.
+
 ## thread0: DINO-WM reproduction (main)
 
 The rest of this README is the README of `main` (the DINO-WM reproduction this branch starts from), with its headings one level down.
