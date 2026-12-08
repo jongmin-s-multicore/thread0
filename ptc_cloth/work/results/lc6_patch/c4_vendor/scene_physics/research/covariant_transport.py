@@ -37,12 +37,21 @@ class ExpTransportResult:
     endpoints. Otherwise it is None and no support norms are computed. This
     sampled radial diagnostic neither bounds the continuous path between stages
     nor tests membership in the TRAIN convex hull. Extrapolation is not clipped.
+
+    max_metric_condition is the largest spectral kappa_2(G)=sigma_max/sigma_min;
+    min_metric_eigenvalue is the smallest eigenvalue of G, minimized separately.
+    Both are detached scalars sampled on this SAME chart at all four stages
+    and every actual RK4 substep endpoint (including the terminal endpoint).
+    They are None when diagnostics are disabled. These are coordinate-dependent
+    numerical diagnostics, not a conditioning bound between the sampled points.
     """
 
     coordinates: Tensor
     path_velocity: Tensor
     transported: Tensor
     max_coordinate_radius_ratio: Tensor | None = None
+    max_metric_condition: Tensor | None = None
+    min_metric_eigenvalue: Tensor | None = None
 
 
 def _require_finite(name: str, *values: Tensor) -> None:
@@ -73,6 +82,8 @@ def exp_transport(chart: QuadraticChart, s: Tensor, eta: Tensor, w: Tensor,
         raise ValueError("substeps must be a positive integer")
 
     max_radius: Tensor | None = None
+    max_condition: Tensor | None = None
+    min_eigenvalue: Tensor | None = None
     radius: Tensor | None = None
     center: Tensor | None = None
     if diagnose:
@@ -84,12 +95,26 @@ def exp_transport(chart: QuadraticChart, s: Tensor, eta: Tensor, w: Tensor,
             chart._coordinate(chart.training_coordinate_center, "training coordinate center")
             center = chart.training_coordinate_center.detach()
 
-    def record(x: Tensor) -> None:
-        nonlocal max_radius
-        relative = x.detach() if center is None else x.detach() - center
-        reached = relative.norm()
-        _require_finite("support radius", reached)
-        max_radius = reached if max_radius is None else torch.maximum(max_radius, reached)
+    def record(x: Tensor, metric: Tensor | None = None) -> None:
+        nonlocal max_radius, max_condition, min_eigenvalue
+        with torch.no_grad():
+            x = x.detach()
+            relative = x if center is None else x - center
+            reached = relative.norm()
+            _require_finite("support radius", reached)
+            max_radius = reached if max_radius is None else torch.maximum(max_radius, reached)
+            if metric is None:
+                # An actual substep endpoint is not generally its k4 stage point.
+                jacobian = chart.jacobian(x)
+                metric = jacobian.T @ jacobian
+            metric = metric.detach()
+            _require_finite("diagnostic metric", metric)
+            condition = torch.linalg.cond(metric)
+            eigenvalues = torch.linalg.eigvalsh(metric)
+            _require_finite("diagnostic metric spectrum", condition, eigenvalues)
+            max_condition = condition if max_condition is None else torch.maximum(max_condition, condition)
+            smallest = eigenvalues[0]
+            min_eigenvalue = smallest if min_eigenvalue is None else torch.minimum(min_eigenvalue, smallest)
 
     def rhs(x: Tensor, v: Tensor, transported: Tensor) -> tuple[Tensor, Tensor, Tensor]:
         _require_finite("RK4 stage state", v, transported)
@@ -101,7 +126,7 @@ def exp_transport(chart: QuadraticChart, s: Tensor, eta: Tensor, w: Tensor,
         connections = torch.linalg.solve(metric, jacobian.T @ bending)
         _require_finite("RK4 stage connection", connections)
         if diagnose:
-            record(x)
+            record(x, metric)
         return v, -connections[:, 0], -connections[:, 1]
 
     x, v, transported = s, eta, w
@@ -126,4 +151,6 @@ def exp_transport(chart: QuadraticChart, s: Tensor, eta: Tensor, w: Tensor,
         assert max_radius is not None and radius is not None
         ratio = max_radius / radius
         _require_finite("support radius ratio", ratio)
-    return ExpTransportResult(x, v, transported, ratio)
+    return ExpTransportResult(x, v, transported, ratio,
+                              max_metric_condition=max_condition,
+                              min_metric_eigenvalue=min_eigenvalue)

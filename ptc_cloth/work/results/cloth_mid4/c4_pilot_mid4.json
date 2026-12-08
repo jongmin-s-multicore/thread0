@@ -1,0 +1,17 @@
+{
+  "seed": 0,
+  "batch": 1,
+  "prefix": 4,
+  "warm_phase_updates": 16,
+  "continuation_updates": 112,
+  "threads": 4,
+  "validation_updates": [0, 16, 64, 128],
+  "geometry": {"neighbors": 24, "rank": 3, "ridge": 0.001, "substeps": 2},
+  "cohort": {
+    "train_splits": ["a060_train", "a080_train", "a125_train", "a160_train"],
+    "train_per_size": 2,
+    "validation_per_size": 1,
+    "eval_sets": ["nine/a080", "nine/ind", "nine/a026", "nine/a248", "pr420/a420"],
+    "eval_per_set": 2
+  }
+}

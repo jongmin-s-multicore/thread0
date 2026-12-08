@@ -129,6 +129,57 @@ def _child(root, mode):
         ev.comparison_recipe(historical_run,historical,cfg["action"])
     receipt.write_text(json.dumps({"actions_json_sha256":cfg["train_action_mapping_sha256"]}))
     assert ev.comparison_recipe(historical_run,historical,cfg["action"]) == ev.comparison_recipe(run,cfg,cfg["action"])
+
+    # Exercise native cache/counts/HDF5 layouts and a 4.2x evaluation set.
+    from m4_c4_pilot_data import load as load_pilot
+    from lc6p_train import P
+    from m4_c4_pilot import FIXED, training_plan
+    plan = list(training_plan(native,8,FIXED))
+    assert len(plan) == 128
+    native_order = list(native.C.StepBatchSampler(range(8),1,0,max_steps=128))
+    assert [batch for _,batch,_ in plan] == native_order
+    for step,phase_offset,length in ((15,0,16),(16,16,112),(17,16,112),(127,16,112)):
+        assert plan[step][2] == native.C.lr_at("step",step-phase_offset,length,native.LR)
+    key = "pr420/a420"
+    # This basename exists in a080_train; source split defines identity.
+    name = "episode_00000.mp4"
+    P.EVTOK.mkdir(parents=True)
+    P.EVAL_H5.parent.mkdir(parents=True)
+    P.COUNTS.parent.mkdir(parents=True)
+    eval_tokens = np.lib.format.open_memmap(P.EVTOK / "420.npy",mode="w+",dtype=np.float16,shape=(1,65,196,384))
+    eval_tokens[:] = np.arange(65,dtype=np.float16)[None,:,None,None] / 64
+    del eval_tokens
+    index = P.EVTOK / "index.json"
+    index.write_text(json.dumps({"sets":{key:{"names":[name],"file":"420.npy"}}}))
+    np.savez(P.COUNTS,**{f"names/{key}":np.array([name])})
+    with h5py.File(P.EVAL_H5,"w") as handle:
+        group = handle.create_group(key)
+        group["names"] = np.array([name.encode()])
+        group["action"] = np.arange(390,dtype=np.float32).reshape(65,6) / 390
+    cache_index = P.CACHE / "index.json"
+    original_index, original_mapping = cache_index.read_text(), P.TRAIN_JSON.read_text()
+    indexed = json.loads(original_index)
+    episodes = indexed["sets"]["train"]["episodes"]
+    for i, other in enumerate(episodes[3:]):
+        other.update(split="a060_train",size="a060",name=episodes[i]["name"])
+    cache_index.write_text(json.dumps(indexed))
+    P.TRAIN_JSON.write_text(json.dumps({"episodes":episodes}))
+    pilot_cfg = {"cohort":{"train_splits":["a080_train","a060_train"],"train_per_size":2,"validation_per_size":1,
+                           "eval_sets":[key],"eval_per_set":1}}
+    train, validation, test, identity = load_pilot(pilot_cfg,root,None)
+    assert [r[0] for r in train] == [f"{s}/episode_{i:05d}.mp4" for s in ("a080_train","a060_train") for i in (0,1)]
+    assert [r[0] for r in validation] == [f"{s}/episode_00002.mp4" for s in ("a080_train","a060_train")]
+    assert test[0][:2] == (f"{P.L.SETS[key][1]}/{name}",key)
+    std = native.Standardize("PT","cpu")
+    torch.testing.assert_close(test[0][2][:,0], (torch.arange(0,65,5)/64-std.mu[0])/std.sd[0])
+    assert identity["kind"] == "native_mid4_cache_subset"
+    index.write_text(json.dumps({"sets":{key:{"names":["other.mp4"],"file":"420.npy"}}}))
+    with pytest.raises(ValueError,match="order disagree"):
+        load_pilot(pilot_cfg,root,None)
+    cache_index.write_text(original_index)
+    P.TRAIN_JSON.write_text(original_mapping)
+    # The next checkpoint restore runs the bank's separate eval-index audit.
+    index.unlink()
     ds = native.Clips(cfg["clip"])
     wpath = run / "weights_step3.pt"
     model, bank = ev.restore_model(cfg,wpath,3,dev="cpu")

@@ -64,6 +64,12 @@ def _removed_fraction(removed, original):
     return (removed.norm() / norm).item() if bool(norm > 0) else None
 
 
+def _relative_norm_error(before, after):
+    """Absolute relative norm drift: zero->zero is 0; zero->nonzero is undefined."""
+    return ((after - before).abs() / before).item() if bool(before > 0) else (
+        0.0 if not bool(after > 0) else None)
+
+
 @torch.no_grad()
 def _intervention_residuals(model, q, p, action, step):
     """Symmetric 1% radial tangent-p intervention, holding q and u fixed.
@@ -89,19 +95,29 @@ def _diagnostics(chart_at, chart, z, j, metric, w, point, tangent_p, previous_p,
 
     metric_norm=sqrt(w.T G w)=||Jw||, so pure transport compares corrected
     initial w+xi_p to the transported endpoint, not the learned correction or
-    chart transition. Relative error is zero for zero->zero, None for
-    zero->nonzero. Cosines and removed fractions are None for zero denominator.
+    chart transition. Geodesic speed is ||J eta||, in latent/path-parameter
+    units, distinct from independent p in latent/model-step units. Both norms
+    are conserved by the continuous fixed-chart equations, with RK4 truncation
+    error in their endpoint comparisons. Relative error is zero for zero->zero,
+    None for zero->nonzero. Cosines/removed fractions are None at zero denominator.
     Legacy dt_halving_* keys halve the PATH integration step (twice substeps),
-    NOT a physical/model-time interval. Head outputs and the chart stay fixed.
+    NOT a physical/model-time interval. Head outputs and the chart stay fixed;
+    dt_halving_velocity_rms compares independent p, whereas
+    dt_halving_path_velocity_rms compares ambient J eta at the actual endpoints.
+    max_metric_condition and min_metric_eigenvalue aggregate only this chart's
+    stages/substep endpoints, not successor charts or the fine/intervention runs.
+    metric_condition retains its previous INITIAL-metric meaning, and
+    chart_design_condition still concerns the TRAIN fit, not G.
     """
     corrected = w + xi_p
     corrected_p = j @ corrected
     fine = exp_transport(chart, z, xi_q, corrected, 2 * substeps)
     fine_q = chart.retract(fine.coordinates)
-    fine_p = chart.jacobian(fine.coordinates) @ fine.transported
+    fine_j = chart.jacobian(fine.coordinates)
+    fine_p = fine_j @ fine.transported
+    endpoint_path_velocity = chart.jacobian(result.coordinates) @ result.path_velocity
+    speed_before, speed_after = (j @ xi_q).norm(), endpoint_path_velocity.norm()
     before, after = corrected_p.norm(), pi.norm()
-    relative = ((after - before).abs() / before).item() if bool(before > 0) else (
-        0.0 if not bool(after > 0) else None)
     removed = torch.zeros_like(tangent_p) if previous_p is None else tangent_p - previous_p
     fit = chart.fit_diagnostics
     successor = _successor_diagnostics(chart_at, qi, pi)
@@ -124,7 +140,9 @@ def _diagnostics(chart_at, chart, z, j, metric, w, point, tangent_p, previous_p,
         "chart_fit_reconstruction_rms": fit.reconstruction_rms.item(),
         "chart_fit_relative_reconstruction_rms": fit.relative_reconstruction_rms.item(),
         "chart_design_condition": fit.design_condition.item(),
-        "metric_condition": torch.linalg.cond(metric).item(),
+        "metric_condition": torch.linalg.cond(metric.detach()).item(),
+        "max_metric_condition": result.max_metric_condition.item(),
+        "min_metric_eigenvalue": result.min_metric_eigenvalue.item(),
         "max_coordinate_radius_ratio": max_support,
         "chart_radial_extrapolation": max_support > 1.,
         "velocity_removed_rms": _rms(removed).item(),
@@ -133,6 +151,10 @@ def _diagnostics(chart_at, chart, z, j, metric, w, point, tangent_p, previous_p,
                                           else _removed_fraction(removed, previous_p)),
         "dt_halving_rms": _rms(fine_q - qi).item(),
         "dt_halving_velocity_rms": _rms(fine_p - pi).item(),
+        "dt_halving_path_velocity_rms": _rms(fine_j @ fine.path_velocity - endpoint_path_velocity).item(),
+        "geodesic_speed_before": speed_before.item(),
+        "geodesic_speed_after": speed_after.item(),
+        "geodesic_speed_relative_error": _relative_norm_error(speed_before, speed_after),
         "p_position_residual_cosine": _cosine(tangent_p, rq),
         "p_displacement_cosine": _cosine(tangent_p, qi - point),
         "position_residual_removed_norm_fraction": _removed_fraction(rq - j @ xi_q, rq),
@@ -141,7 +163,7 @@ def _diagnostics(chart_at, chart, z, j, metric, w, point, tangent_p, previous_p,
         "parallel_transport_ambient_change_rms": _rms(pi - corrected_p).item(),
         "metric_norm_before_transport": before.item(),
         "metric_norm_after_transport": after.item(),
-        "metric_norm_relative_error": relative,
+        "metric_norm_relative_error": _relative_norm_error(before, after),
         "initial_intrinsic_vs_native_sg_rms": initial_difference[0],
         "initial_intrinsic_vs_native_sg_cosine": initial_difference[1],
         "p_to_q_directional_gain": gain,
@@ -161,10 +183,13 @@ def rollout(model, chart_at, prefix, actions, causal_velocity, substeps=2, diagn
     recharted; no SG, future state, masks, RGB, tracks or theta enter inference.
 
     diagnose is evaluation-only: additionally reconstruct all K prefix frames,
-    compare initial intrinsic and ambient SG, halve the path step, and measure
-    a symmetric p->q intervention on the SAME charts and controls. No diagnostic
-    prediction, chart or intervention replaces rollout state. Geometry failures
-    raise GeometryNumericalError with step/batch/stage and zero fallback count.
+    compare initial intrinsic and ambient SG, halve the path step at fixed heads,
+    monitor stage/endpoint metric spectra and fixed-chart geodesic/transport norm
+    conservation, and measure a symmetric p->q intervention on the SAME charts
+    and controls. Spectral decompositions are detached and never change a solve.
+    No diagnostic prediction, chart or intervention replaces rollout state.
+    Geometry failures raise GeometryNumericalError with step/batch/stage and
+    zero fallback count.
     """
     if isinstance(substeps, bool) or not isinstance(substeps, int) or substeps < 1:
         raise ValueError("substeps must be a positive integer")

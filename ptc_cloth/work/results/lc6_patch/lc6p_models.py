@@ -48,7 +48,9 @@ class _CPUMask:
 def make_core(n):
     """thread0 models.vit.ViTPredictor for one frame of n tokens; its attention masks become all-ones buffers"""
     import models.vit as vit
-    assert not vit.USE_SDPA, "DINO_WM_SDPA must be off: the fused attention has no double backward"
+    # The public DINO-WM pin has only the unfused path; the optional pilot
+    # overlay exposes a flag whose enabled path lacks double backward.
+    assert not getattr(vit, "USE_SDPA", False), "DINO_WM_SDPA must be off: the fused attention has no double backward"
     orig = vit.generate_mask_matrix
     vit.generate_mask_matrix = lambda npatch, nwindow: _CPUMask(orig(npatch, nwindow))
     try:
