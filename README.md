@@ -84,7 +84,7 @@ Clues that change together between the conditions (result.md 7.2, 7.4):
 
 ## Setup and runs
 
-See [ptc_cloth/README.md](ptc_cloth/README.md#setup): copy `ptc_cloth/work/` into a working folder `$DINO_WORK`, put this repository's `main` with `ptc_cloth/work/thread0-clothsize/` over it at `$DINO_WORK/thread0-clothsize`, clone LeHami at `f90a3b1`, set the paths as that section says, then run the scripts in order. Checkpoints, token caches and data are not in this branch.
+See [ptc_cloth/README.md](ptc_cloth/README.md#setup): copy `ptc_cloth/work/` into a working folder `$DINO_WORK`, put this repository's `main` with `ptc_cloth/work/thread0-clothsize/` over it at `$DINO_WORK/thread0-clothsize`, clone LeHami at `f90a3b1`, set the paths as that section says, then run the scripts in order. Checkpoints and data are not in this branch. They are on Hugging Face: the weights, decoders, statistics and evaluation outputs in [hanbin5/ptc-cloth](https://huggingface.co/hanbin5/ptc-cloth), the evaluation sets outside the nine training sizes in [hanbin5/cloth-sim-eval](https://huggingface.co/datasets/hanbin5/cloth-sim-eval), the training data in [hanbin5/cloth-sim](https://huggingface.co/datasets/hanbin5/cloth-sim) and the DINO-WM checkpoints of the size runs in [hanbin5/dino-wm-cloth-size](https://huggingface.co/hanbin5/dino-wm-cloth-size). [ptc_cloth/README.md](ptc_cloth/README.md#stored-files-on-hugging-face) says where to put the files. The token caches are not stored; the scripts make them from the data.
 
 | Row | Batch, clip | Steps | Precision | Peak GPU memory (torch) | Card memory (nvidia-smi) |
 |---|---|---|---|---|---|

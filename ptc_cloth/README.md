@@ -40,7 +40,8 @@ In the reports and in `docs/`, the machine's working folder is written as `$DINO
 | `work/results/cloth_mid4/` | mid4: inputs (`m4_prep.py`), PT-C training on the mid4 list (`m4_train.py`, seed argument `m4_train_v2.py`), DINO-WM mid4 read again (`m4_dino_eval.py`), the row M (`m4_mmodel_v2.py`, `m4_mtrain_v2.py`, `m4_meval.py`), reports, videos, run scripts |
 | `work/results/cloth_mid2/` | Part 3: the mid2 inputs chosen from the mid4 cache (`m2_prep.py`), the B-mid2 command and checks (`m2_checks.py`), B-mid2 merge and evaluation (`m2_dino_eval.py`), the report (`m2_report_v2.py`; `m2_report.py` is version 1), videos, run scripts (`run_m2_c.sh`, `run_m2_b.sh`, `run_m2_eval_v2.sh`) |
 | `work/results/ptc_mech/` | PT-C mechanism (design `20261208_ptc_mechanism`), training code of the rows so far: E5 (DINO-WM with history 4, `pm_e5.py`; tokens from a disk file, `pm_e5_mm.py`; on a larger outside card, `pm_e5_out.py` and `run_pm_e5_outside.sh`, see [OUTSIDE_RUNS.md](OUTSIDE_RUNS.md)), E3 (PT-C without p, `pm_e3.py`), F2a and F2b (PT-B with a velocity-dependent force, `pm_f2.py`); the inputs E5 reads are in `work/runs/` (the slim checkpoint and the mid4 training list); the design is [docs/20261208_ptc_mechanism/design.md](docs/20261208_ptc_mechanism/design.md) |
-| `work/results/…` (other folders) | files the code above imports: `lehami_cloth/` (sets, evaluation, analysis), `lehami_lcfs/`, `lehami_phyworld/lh_common.py` (the loss), `video_tools/`, `size_dynamics/videos_onestep/`, `lehami_diss/dh_models.py` (the base of F2), `lab/size_law/`, `lab/fixed_token/`, `colab_seeds/`, `rollout_quality/`, `uwm_jepa_phyworld/common.py`, `phyworld/` |
+| `work/results/…` (other folders) | files the code above imports: `lehami_cloth/` (sets, evaluation, analysis; `lc_convert.py` and `lc_prep.py` make the frame files and the real pixel counts from the data), `lehami_lcfs/`, `lehami_phyworld/lh_common.py` (the loss), `video_tools/`, `size_dynamics/videos_onestep/`, `lehami_diss/dh_models.py` (the base of F2), `lab/size_law/`, `lab/fixed_token/`, `colab_seeds/`, `rollout_quality/`, `uwm_jepa_phyworld/common.py`, `phyworld/` |
+| `work/runs/lab/size_law/train/out/` | the nine-size training list (`train_cloth_sim_h1f5_all9lr_split.json`), read by `lehami_cloth/lc_convert.py` |
 | `work/thread0-clothsize/` | the DINO-WM files the code needs that differ from `main` or are not on it (branch `hanbin5/cloth-size-exp`, not pushed: commit `c082eb6` plus its uncommitted changes to `repro/colab/predictor_long.py` and `predictor_multi.py`, and `repro/eval/cloth_size_eval2.py`; `repro/colab/ckpt_tools.py` merges the trained DINO-WM states into evaluation checkpoints) |
 
 Notes on the copied files:
@@ -55,7 +56,33 @@ Notes on the copied files:
 1. `export DINO_WORK=<a working folder>` and copy `work/results` into `$DINO_WORK/results`.
 2. DINO-WM code: check out `main` of this repository as `$DINO_WORK/thread0-clothsize`, then copy `work/thread0-clothsize/*` over it. Make the DINO-WM environment as in `repro/README.md` (`$DINO_WORK/envs/dino_wm`, torch 2.3.0+cu121). Every script sources `thread0-clothsize/repro/env.sh`.
 3. LeHami: clone [rominay/LeHami](https://github.com/rominay/LeHami) at commit `f90a3b1` into `$DINO_WORK/lehami` (Apache-2.0; not copied here). `lc6p_models.py` imports its `ham_flow.py`.
-4. Data and stored files (not in this branch): the `cloth_sim` data at `$DATASET_DIR/cloth_sim` (the training data of the size runs is the Hugging Face dataset [hanbin5/cloth-sim](https://huggingface.co/datasets/hanbin5/cloth-sim)), the evaluation sets of `lehami_cloth/lc_common.py` (`cloth_sim_ladder`, `cloth_sim_pairs`, `cloth_sim_pairs_42`), the DINO-WM checkpoints of the size runs (`$DINO_TRAIN/outputs/train_cloth_sim_h1f5_*`; some size runs are on Hugging Face [hanbin5/dino-wm-cloth-size](https://huggingface.co/hanbin5/dino-wm-cloth-size)), the token caches (`data_ssd/lc6_patch`, `data_ssd/cloth_mid4`) and the PT-C and M weights. The scripts make the caches from the data.
+4. Data and stored files are not in this branch. They are on Hugging Face; [Stored files](#stored-files-on-hugging-face) says where to put them.
+   - The training data of the size runs is the dataset [hanbin5/cloth-sim](https://huggingface.co/datasets/hanbin5/cloth-sim), at `$DATASET_DIR/cloth_sim`.
+   - The evaluation sets outside its nine sizes (`cloth_sim_ladder`, `cloth_sim_pairs`, `cloth_sim_pairs_42` of `lehami_cloth/lc_common.py`) are the dataset [hanbin5/cloth-sim-eval](https://huggingface.co/datasets/hanbin5/cloth-sim-eval).
+   - The DINO-WM checkpoints of the nine-size and four-size runs (`$DINO_TRAIN/outputs/train_cloth_sim_h1f5_*`) are in [hanbin5/dino-wm-cloth-size](https://huggingface.co/hanbin5/dino-wm-cloth-size).
+   - The PT-C, M, R-TF, R-TF-q and B-mid2 weights, the shared decoders, the token statistics, the real pixel counts and the evaluation outputs are in [hanbin5/ptc-cloth](https://huggingface.co/hanbin5/ptc-cloth).
+   - The token caches (`data_ssd/lc6_patch`, `data_ssd/cloth_mid4`) are not stored. The scripts make them from the data.
+   - `lehami_cloth/lc_convert.py` makes `data_ssd/lehami_cloth/all9_train.h5` (the frames of the nine-size training list). `lehami_cloth/lc_prep.py` then makes `data_ssd/lehami_cloth/eval_sets.h5` and `runs/lehami_cloth/prep/counts.npz` (the real cloth pixel counts; the file the reports read is stored as `eval_inputs/counts.npz`).
+
+### Stored files on Hugging Face
+
+Put the files at the paths the code reads. `$DINO_TRAIN` is `$DINO_WORK/train_runs` (`repro/env.sh`).
+
+| Hugging Face | Local path |
+|---|---|
+| [hanbin5/ptc-cloth](https://huggingface.co/hanbin5/ptc-cloth): `lc6_patch/`, `ptc_split/PTTF_s1`, `PTTF_s2`, `PTTFQ_s1`, `PTTFQ_s2`, `cloth_mid4/`, `cloth_mid2/PTC_s0/` | `$DINO_WORK/train_runs/` and the same path, for example `lc6_patch/PTC_s0/` at `$DINO_WORK/train_runs/lc6_patch/PTC_s0/` |
+| `cloth_mid2/B-mid2/outputs/<run>/` | `$DINO_TRAIN/outputs/<run>/` |
+| `cloth_mid2/B-mid2/predictor_multi/` | `cmd.json` and `v_cmd_b2.json` at `$DINO_WORK/runs/cloth_mid2/b_train/`, the `.jsonl` log and the split file at `$DINO_WORK/runs/cloth_mid2/b_train/out/` |
+| `stats/lc6_patch/` | `token_stats.npz` and its json at `$DINO_WORK/data_ssd/lc6_patch/`, `all9_train.json` at `$DINO_WORK/data_ssd/lehami_cloth/` |
+| `stats/cloth_mid4/`, `stats/cloth_mid2/` | `$DINO_WORK/data_ssd/cloth_mid4/`, `$DINO_WORK/data_ssd/cloth_mid2/` |
+| `eval_inputs/counts.npz` | `$DINO_WORK/runs/lehami_cloth/prep/counts.npz` |
+| `eval_inputs/vread.npz`, `vread.json` | `$DINO_WORK/runs/lc6_patch/stage0/` |
+| `eval/lehami_cloth/dino_all9lr.npz` | `$DINO_WORK/runs/lehami_cloth/eval/dino_all9lr.npz` |
+| `eval/<folder>/` (the other folders) | `$DINO_WORK/runs/<folder>/`, for example `eval/cloth_mid4/eval/` at `$DINO_WORK/runs/cloth_mid4/eval/` |
+| `ptc_split/seed0_colab_a100/` | a folder of its own. These runs were trained on a Colab VM (`PTC_s0` there is not the LC6-patch PT-C seed 0 of `lc6_patch/PTC_s0`). `rs_report_v4.py` takes the folders of seed 0 as arguments (`ptc_split/README_v4.md`) |
+| [hanbin5/cloth-sim-eval](https://huggingface.co/datasets/hanbin5/cloth-sim-eval): `cloth_sim_ladder/`, `cloth_sim_pairs/`, `cloth_sim_pairs_42/` | `$DATASET_DIR/` and the same folder name |
+
+With the evaluation outputs (`eval/`, `eval_inputs/`) at these paths, the report scripts make the reports without a GPU. The weights are needed only to run the evaluations again.
 
 ### Paths
 
@@ -66,11 +93,13 @@ Notes on the copied files:
   - `results/lab/size_law/n4_extra.py` line 28
   - `results/lab/size_law/large_42/ls_common.py` line 25
   - `results/lehami_cloth/lc_analyze.py` line 51
+  - `results/lehami_cloth/lc_convert.py` line 28
   - `results/lehami_cloth/lc_eval.py` line 34
+  - `results/lehami_cloth/lc_prep.py` line 30
   - `results/lehami_cloth/videos/make_cloth_videos.py` line 33
   - `results/uwm_jepa_phyworld/common.py` line 13
-- Data paths written in the code: `results/lehami_cloth/lc_common.py` line 21 (`DATA`, the cloth data root), `results/cloth_mid4/m4_prep.py` line 53 (`CLOTH`), `results/lab/size_law/large_42/ls_common.py` line 30 (`OLD_PAIRS_ROOT`). `ls_common.py` line 31 reads `LS_PAIRS_ROOT`, `lab/fixed_token/ft_common.py` reads `FT_DATA` and `FT_ROOT`. `results/ptc_mech/pm_e5.py` line 39 (`DATA`, the data root) reads `PM_DATA`; `run_pm_e5_outside.sh` sets it from `DATASET_DIR`.
-- `results/ptc_split/README_v4.md` line 92 shows the path only in an example command.
+- Data paths written in the code: `results/lehami_cloth/lc_common.py` line 21 (`DATA`, the cloth data root), `results/lehami_cloth/lc_convert.py` line 34 (`DATA`, the `cloth_sim` folder), `results/cloth_mid4/m4_prep.py` line 53 (`CLOTH`), `results/lab/size_law/large_42/ls_common.py` line 30 (`OLD_PAIRS_ROOT`). `ls_common.py` line 31 reads `LS_PAIRS_ROOT`, `lab/fixed_token/ft_common.py` reads `FT_DATA` and `FT_ROOT`. `results/ptc_mech/pm_e5.py` line 39 (`DATA`, the data root) reads `PM_DATA`; `run_pm_e5_outside.sh` sets it from `DATASET_DIR`.
+- `results/ptc_split/README_v4.md` line 92 and the usage lines of `lc_convert.py` (15, 16) and `lc_prep.py` (13) show the path only in example commands.
 - The slim checkpoint `work/runs/cloth_size/slim/cloth_sim_slim.pt` keeps two paths of the machine in its config: `ckpt_base_path` (`/home/hanbin5/Research/machine/train_runs`) and the data path (`/data/dinowm/data/cloth_sim`). The trainer does not use them: the data root comes from the command (`predictor_long.remap`).
 - The files were not changed, so that their sha256 stays the one the reports record.
 
