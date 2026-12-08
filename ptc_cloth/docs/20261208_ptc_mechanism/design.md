@@ -715,6 +715,695 @@ Manifold 세션이 보낸 사실 셋 (`notes/manifold_discussion.md` 14절) 에 
 
 - Coder: OUTSIDE_RUNS.md 를 이 절에 맞춰 쓴다 (20.1 의 칸, 20.2 의 목록, token 표본의 frame 목록, data 를 받는 길, 돌려주는 길). Engineer: OUTSIDE_RUNS.md 와 이 절이 같은지 보고, 20.3 의 확인과 20.5 의 고름. Hardware: 돌려받은 file 을 이 머신으로 옮기고 sha 를 낸다.
 
+## 21 E4's form: what changes besides locality (2026-12-08T03:59:44 UTC, Coder 의 알림, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. E4 의 결과를 읽을 때 붙일 단서를 적는다.
+
+- Coder 의 사실: E4 는 10월의 OperatorPredictor (op conv) 꼴이다. block 여섯마다 down 404 → 96, 3×3 LocalConv (circular 격자), up 96 → 404, MLP 2,048, dropout 0.1, 마지막 LayerNorm, abs 출력이고 자리 embedding 이 없다. 한 층은 3×3 이웃만 읽고, 여섯 층을 거치면 출력 token 하나에 닿는 입력은 13×13 = 169 token 이다 (2절과 같음). parameter 는 10,920,322 개로 B 의 19,964,562 개의 0.55 배다. 정밀도, 학습 목록, step 수, seed 0 규칙은 B 와 같다. 처음 weight 는 B 의 trainer 가 seed 0 에서 conv predictor 를 곧 만든 값이라 10월 run 과 다르다 (3.2 대로 견주지 않는다).
+- E4 가 B 와 다른 곳은 국소성 하나가 아니다:
+  1. 국소성: 층마다 3×3 이웃만 읽는다 (L 이 묻는 곳).
+  2. 자리 embedding 이 없다: conv 는 자리를 옮겨도 같은 계산을 하는 꼴이다 (DINOv2 token 자체에는 자리의 정보가 있다, 10월의 probe).
+  3. 폭 96 의 좁은 통로와 parameter 수 0.55 배.
+- 읽기의 단서 (값 전에 정함):
+  - E4 가 B 보다 "덜 옮긴다" 면, L 의 판정은 5.2 대로 내되 문장에 "국소성, 자리를 옮겨도 같은 계산, 좁은 통로가 함께 바뀌었다" 를 붙인다. "국소성이 까닭이다" 로 줄여 쓰지 않는다.
+  - E4 가 gate 를 넘지 못하면 5.2 대로 L 의 핵심 행을 읽지 않음이고, 문장에 "parameter 가 B 의 0.55 배인 행" 을 붙인다 (용량의 몫을 가르지 못함).
+  - E1 의 국소 몫 LS 를 E4 의 저장 checkpoint 에서도 서술로 낸다 (4.2 의 법, CPU). 층마다 국소인 꼴이 실제로 얼마나 국소인 map 이 되는지를 C, B 와 나란히 적는다.
+- V-one-change 에 위 2, 3 을 "따라 바뀌는 칸" 으로 적는다.
+
+## 22 The V-frame check when the real cloth shows two pink pieces (2026-12-08T04:04:28 UTC, Coder 의 물음, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 16.6 의 V-frame 확인의 조건 하나를 고친다.
+
+- 사실 (Coder, 실제 frame 의 측정): 16.6 의 표본 (nine/ind row 0–9 의 step 6, 12, 20 frame) 에서 19 frame 의 성분 수가 1 이고, row 9 의 step 12 가 2 다. 그 frame 의 실제 천은 접혀서 분홍 면과 주황 면이 함께 보인다. size test 의 천 mask 는 분홍만 잡고, 그 분홍이 틈을 두고 두 조각 (337 px, 309 px. 둘 다 천의 5 % 를 넘음) 이다. Designer 도 그림 (`runs/_test_tmp/pm_eval_dry/vcheck_row9_step12.png`) 에서 분홍이 두 조각으로 보이는 것을 확인했다.
+- 16.6 의 V-frame 확인의 "성분 하나" 조건은 code 가 맞는지 보려는 조건이었다. 실제 천의 분홍이 두 조각으로 보이는 frame 이 있으므로 "모두 1" 은 맞는 조건이 못 된다.
+- 정함 (Coder 의 안 (가)): V-frame 확인의 통과 조건을 "표본 20 frame 에서 code 가 센 성분 수가 사람이 그 frame 의 분홍 영역을 눈으로 센 조각 수 (넓이 5 % 이상으로 보이는 조각) 와 모두 같다" 로 바꾼다. 눈으로 세는 일은 Engineer 가 하고, 20 frame 의 수를 기록한다.
+- 고르지 않은 안: (나) "20 가운데 19 이상" 은 code 가 틀리는 frame 하나를 허락한다. (다) mask 를 분홍과 주황을 합친 천 전체로 바꾸면 size test 와 이 설계의 u 와 같은 천 mask 가 아니게 된다.
+- 판정에 쓰는 V-frame (16.1) 은 바뀌지 않는다: frame 마다 model 의 성분 수를 같은 frame 의 Enc-Dec 의 성분 수와 견준다. 실제가 2 인 frame 에서는 model 도 2 까지 허락된다.
+
+## 23 Correction of section 22, and closing before counting (2026-12-08T04:09:35 UTC, Engineer 의 눈 세기와 짚음, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 22절의 사실 하나를 고치고, V-frame 의 성분 세기 앞에 closing 을 더한다. 22절의 줄은 지우지 않고 이 절로 고친다.
+
+- 고침: 22절의 "size test 의 천 mask 는 분홍만 잡고, 그 분홍이 틈을 두고 두 조각" 과 "Designer 도 그림에서 분홍이 두 조각으로 보이는 것을 확인했다" 는 틀렸다. 천 mask (`eval_acwm_phys_quant.measure` 58 행) 는 주황 (hue 8–16) 과 분홍 (158–170) 을 둘 다 잡는다. row 9 step 12 의 두 성분 (337, 309 px) 은 분홍 면 하나와 주황 면 하나이고, 둘 사이의 두 색이 섞인 경계 pixel 95 개의 hue (0–7, 171–179) 가 두 범위에 들지 않아 틈이 생겼다 (Engineer, `runs/lab/engineer_scratch/vframe_eye/png/mask_r9s12.png`). Designer 는 mask 그림의 흰 조각 둘을 분홍 둘로 잘못 읽었다.
+- Engineer 의 눈 세기 (`results/lab/shared/engineer/vframe_eye_counts_20261208.json`, ccb9b6ed, mask 를 내기 전에 기록): 표본 20 frame 모두 천이 한 조각이다.
+- 22절의 고르지 않은 안 (다) 의 까닭 ("분홍과 주황을 합친 mask 로 바꾸면 size test 와 다른 mask 가 됨") 도 같은 틀린 전제였다. 지금의 mask 가 이미 두 색을 합친 mask 다.
+- 문제: 접힌 천은 두 색의 경계에서 둘로 셈해질 수 있다. 판정의 V-frame (16.1) 에서도 같은 일이 model 의 frame 과 Enc-Dec 의 frame 에 모두 생길 수 있다.
+- 정함: 성분을 세기 전에만 천 mask 에 closing (3 × 3 정사각 구조 요소, dilation 두 번 뒤 erosion 두 번, 경계 2 px 안팎의 틈을 메움) 을 한다. u 와 크기의 측정 (천 pixel 의 수) 은 closing 전의 mask 로 하고 바뀌지 않는다.
+  - 까닭: 경계 pixel 의 hue 범위를 넓히면 gripper 의 빨간 공 (hue 0 근처) 이 천에 들어온다. closing 은 hue 범위를 바꾸지 않고 몇 pixel 의 틈만 메운다.
+  - closing 은 model 의 frame 과 Enc-Dec 의 frame 에 같게 한다. 16.1 의 "넓이가 천의 5 % 이상인 성분만 셈" 과 "같은 frame 의 Enc-Dec 보다 성분이 많은 frame 의 몫이 30 % 를 넘으면 실패" 는 바뀌지 않는다 (넓이는 closing 뒤의 성분에서 낸다).
+- V-frame 의 code 확인 (22절의 조건): closing 뒤의 성분 수가 Engineer 의 눈 세기와 20 frame 모두에서 같아야 한다 (지금 표본은 모두 1). 넘지 못하면 그 frame 과 성분 수를 Lab 과 Designer 에게 알리고, closing 의 크기를 값 전에 다시 정한다.
+
+## 24 A set of truly broken cloth frames for the V-frame check (2026-12-08T04:11:47 UTC, Lab 의 부탁, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 23절의 closing 이 실제로 조각난 천까지 한 조각으로 붙이지 않는지 보는 표본을 더한다.
+
+- 표본 B (조각난 천): LC6-patch 의 PT-B seed 0 의 checkpoint e30 (61,170 step) 이 그린 rollout frame. 그 run 은 결과가 이미 나왔고 (LC6-patch result, PT-B 는 gate 를 넘지 못함), 이 설계의 판정에 들지 않는 행이다. set 은 nine/ind 의 row 0–9, step 9 와 12 (20 frame) 다.
+  - frame 의 출처: 저장된 평가 file 에 그 rollout 의 token 이 있으면 그것을 같은 decoder 쌍으로 그린다. 없으면 저장 checkpoint 로 rollout 을 다시 내어 그린다 (RTX 3090 Ti 나 CPU, LC6-patch 의 평가 code). 어느 쪽인지와 sha 를 Coder 가 적는다.
+- 눈 세기: Engineer 가 표본 B 의 20 frame 에서 천 (주황과 분홍) 의 조각 수를 눈으로 세어, code 의 mask 와 성분 수를 보기 전에 기록한다 (넓이 5 % 이상으로 보이는 조각). 23절의 표본 A (실제 frame 20 장) 와 같은 법이다.
+- 통과 조건 (V-frame 의 code 확인, 22절과 23절을 이 절로 합쳐 읽는다): closing 뒤의 성분 수가 표본 A 의 20 frame 과 표본 B 의 20 frame 에서 모두 눈 세기와 같다.
+  - 표본 B 의 눈 세기에 조각이 둘 이상인 frame 이 하나도 없으면, 표본 B 는 붙임의 시험이 못 된다. 그때 Engineer 가 같은 run 의 step 12 가운데 눈으로 조각난 frame 을 row 10 부터 차례로 찾아 열 장이 될 때까지 더한다 (찾는 동안 code 의 값은 보지 않는다).
+  - 넘지 못하면: 표본 A 에서 code 의 수가 눈보다 많으면 closing 이 모자라고, 표본 B 에서 code 의 수가 눈보다 적으면 closing 이 지나치다. 그 frame 과 수를 Lab 과 Designer 에게 알린다. Designer 가 closing 의 크기 (1 번이나 3 번) 를 정하고, 같은 두 표본으로 다시 본다. 어느 크기로도 두 표본을 함께 넘지 못하면 V-frame 의 자동 부분은 쓰지 않고, 눈 확인 (16.1) 만으로 V-frame 을 낸다.
+- 이 표본은 도구의 확인이다. 표본 B 의 값 (PT-B 의 조각 수) 은 이 설계의 판정과 서술에 쓰지 않는다.
+
+## 25 More broken frames for sample B (2026-12-08T04:20:52 UTC, Engineer 의 알림, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다.
+
+- 사실 (Engineer, `results/lab/shared/engineer/vframe_eye_counts_B_20261208.json` 546643a5, mask 를 보기 전에 기록): 표본 B 의 20 frame 가운데 눈으로 조각난 frame 은 row 2 의 step 12 한 장이다. 23절의 closing 으로 센 수는 표본 A 와 B 의 40 frame 모두에서 눈과 같다.
+- 24절의 "조각난 frame 이 하나도 없으면 더한다" 에는 들지 않지만, 붙임의 시험이 frame 한 장뿐이라 약하다. 이 절로 더한다:
+  - Engineer 가 같은 run (LC6-patch PT-B seed 0 e30) 의 nine/ind row 10 부터 차례로 step 9 와 12 의 frame 을 눈으로 보고, 조각난 frame 이 다섯 장 (row 2 step 12 를 넣어) 이 될 때까지 찾는다. 찾는 동안 mask 와 code 의 수는 보지 않는다. row 99 까지 보아도 다섯 장이 안 되면 찾은 만큼으로 하고 그 수를 적는다.
+  - 찾은 frame 에서 23절의 closing 뒤의 수가 눈과 모두 같아야 V-frame 의 code 확인이 통과한다. 지금 40 frame 의 통과는 남는다.
+  - 넘지 못하면 24절대로 closing 의 크기를 다시 정한다.
+- 이 frame 들도 도구의 확인이고 판정에 쓰지 않는다.
+
+## 26 Sample C replaces the search of section 25 (2026-12-08T04:21:55 UTC, Lab 의 결정, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 24절의 V-frame code 확인에 표본 C 를 더한다. 25절의 "같은 run 에서 다섯 장까지 찾음" 은 이 절로 바뀐다 (25절은 지우지 않는다).
+
+- 표본 C: 결과가 이미 나온 LC6-patch 의 PT-B 와 PT-A run (seed 0, 1, checkpoint e30) 의 rollout frame 가운데, 눈으로 조각난 frame 열 장 안팎. set 은 아홉 크기의 범위 안 set 이고 step 6–12 다.
+  - 고르는 법: Engineer 가 run 과 set 의 차례대로 (PT-B s0, PT-B s1, PT-A s0, PT-A s1; nine/ind, a080, a125, …; row 0 부터) frame 을 눈으로 보고, 조각난 frame 을 열 장 모을 때까지 고른다. 한 run 에서 네 장을 넘게 고르지 않는다 (한 run 의 꼴에 치우치지 않게). 고르는 동안 mask 와 code 의 수는 보지 않는다. 열 장에 못 미치면 찾은 만큼으로 하고 그 수를 적는다.
+  - 고른 frame 마다 조각 수를 눈으로 세어 기록한다 (넓이 5 % 이상으로 보이는 조각).
+  - frame 의 출처 (저장 token 이나 저장 checkpoint 로 다시 낸 rollout) 와 sha 를 Coder 가 적는다 (24절과 같은 법).
+- 통과 조건: 23절의 closing 뒤의 성분 수가 표본 A (실제 frame 20), B (PT-B s0 e30 의 20, 24절), C 에서 모두 눈 세기와 같다. 넘지 못하면 24절대로 closing 의 크기를 다시 정한다.
+- 표본 C 의 frame 은 도구의 확인이고, 이 설계의 판정과 서술에 쓰지 않는다. PT-A, PT-B 의 결과는 이미 나왔고 이 설계의 행이 아니다.
+
+## 27 Teacher forcing with p on mid4 (R1), the q-only cell (R1b), and more seeds for H-p (R2) (2026-12-08T04:42:33 UTC, 사용자의 말 "둘 다 해" (Paper 를 거쳐), Lab 의 부탁, 새 run 의 값 전)
+
+1–26절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절은 행 셋과 그 행에 대한 후보의 예측을 더한다.
+
+### 27.0 Exposure and background
+
+- 이 절은 recipe split (`../20261202_ptc_recipe_split/result.md`) 의 값과 영상 서술을 본 뒤에 썼다. 아홉 크기에서 R-TF ((q, p) 입력, teacher forcing) 의 0.10 배 u_edge 는 −0.034, 0.039, 0.086 으로 PT-C (0.263, 0.212, 0.263) 보다 작았고, H-loss 는 거짓 (세 seed, 반대 방향: "teacher forcing 이 더 적게 당긴다"), H-p 는 참 (seed 1, 예비) 이었다. 영상 서술: R-TF 는 범위 안 1.00 배에서도 step 8 부터 띠로 꼬여 모양을 잃고 실제보다 덜 움직인다.
+- 이 때문에 R-TF 가 덜 옮기는 것은 대안 S ("덜 움직여 크기가 남는다", 1절) 와 함께 읽어야 한다. R1 의 판정에는 V-frame (16.1, 23–26절) 을 함께 쓴다.
+- Paper 의 예측 (값 전, Lab 이 전함): R1 은 큰 쪽 세 크기와 작은 쪽 모두에서 PT-C 보다 덜 옮긴다.
+
+### 27.1 Rows
+
+| 행 | 입력 | 학습 | 견주는 행 | 새 학습 |
+|---|---|---|---|---|
+| R1 | (q, p) (PT-C 와 같은 꼴) | teacher forcing: frame k = 4–10 마다 실제 frame 의 (q, p) 를 넣어 frame k 의 (q, p) 를 맞춘다. 항과 무게는 C 와 같다 (recipe split 2절의 R-TF) | C (세 seed), B (세 seed) | mid4, seed 0 |
+| R1b | q 만 (E3 과 같은 network: [q_i, e(u)], Δq 출력) | teacher forcing, q 의 MSE (recipe split 의 R-TF-q) | R1, E3 | mid4, seed 0 |
+
+- recipe 의 나머지는 C 와 같다 (mid4 목록, clip 13, lr 5e-5 warmup 611 뒤 cosine, 61,170 step, batch 8, fp32, dropout 0, checkpoint 다섯). 처음 weight 와 batch 차례는 같은 seed 의 C 와 같다 (R1 은 C seed 0 과, R1b 는 E3 과 공통 부분이 bit 같다. recipe split 2절의 법).
+- R1b 를 학습한다 (Lab 의 물음): R1b 가 있으면 입력 (q 만, (q, p)) × 학습 (자기 출력 rollout, teacher forcing) 의 2 × 2 가 찬다.
+
+| | rollout (자기 출력 7 step) | teacher forcing |
+|---|---|---|
+| q 만 | E3 | R1b |
+| (q, p) | C | R1 |
+
+  - R1b 는 mid4 에서 recipe split 의 H-p (teacher forcing 에서 p 의 몫) 를 다시 보는 칸이고, E3 과 함께 학습 방식의 몫을 q 만의 입력에서 본다. 학습 시간이 짧다 (27.5).
+- gate: mid4 6.1 에 V-frame (16.1, 23–26절) 을 더한다. R1 과 R1b 모두.
+
+### 27.2 Marks (4.2 배가 판정, 다른 다섯 크기는 서술)
+
+- R1 대 C, R1 대 B: 4.1 의 표시 (ref 의 세 seed 범위 조건 포함).
+- R1b 대 R1, R1b 대 E3, R1 대 C 의 2 × 2 의 짝 가운데 ref 가 seed 하나인 견줌 (R1b 대 R1, R1b 대 E3): 14.3 의 F2 처럼 짝 차의 표시를 쓴다: "더 옮긴다" 는 D ≥ 0.10 이고 아래 끝 > 0, "다르지 않다" 는 \|D\| < 0.05 이고 구간이 −0.10 … +0.10 안, "덜 옮긴다" 는 반대 조건, 그 밖은 가르지 못함. 구간은 13.1 의 같은 뽑기다.
+- gate 나 V-frame 을 넘지 못한 행의 표시는 "읽지 않음 (<행> 의 gate 또는 V-frame)" 이다. R1 이 V-frame 에서 실패하면 R1 의 범위 밖 u 는 값만 적는다 (모양을 잃은 rollout 의 크기는 크기를 지킨 것으로 읽지 않는다).
+
+### 27.3 Predictions of the candidates on R1 and R1b
+
+| 견줌 (4.2 배) | L | V (와 F) | R |
+|---|---|---|---|
+| R1b 대 R1 (teacher forcing 에서 p 를 뺌) | 예측 없음 | R1b 가 더 옮긴다 | 예측 없음 |
+| R1 대 C (p 가 있을 때 rollout 학습을 뺌) | 예측 없음 | 예측 없음 | R1 이 더 옮긴다 |
+| R1b 대 E3 (q 만일 때 rollout 학습을 뺌) | 예측 없음 | 예측 없음 | R1b 가 더 옮긴다 |
+
+- 까닭: V (와 F) 는 p 의 몫을 말하고 학습 방식에는 예측을 하지 않는다. R 은 rollout 학습과 delta 출력의 조합이 이득의 몫이라는 주장이라, rollout 학습을 빼면 (R1, R1b) 이득이 줄어야 한다. L 은 입력과 학습 방식이 의존 범위를 바꾸지 않는다고 보므로 예측하지 않는다.
+- 5.2 의 "반대 쪽" 의 법을 쓴다. 이 예측들은 후보의 핵심 행을 바꾸지 않는다 (L 은 E4, V 는 E3, R 은 E6, F 는 F1 과 F2b). 반대 쪽 표시가 나면 그 후보는 거짓이다.
+- Paper 의 예측 (R1 이 C 보다 덜 옮긴다) 은 결과 때 서술로 견준다. 그 결과는 R 의 예측과 반대 쪽이다 (R 은 거짓).
+- 대안 S (서술): R1, R1b, E3, C 의 범위 안 반응 G 와 4.2 배의 u 를 한 표에 나란히 적는다. G 가 작은 행이 u 도 작으면 "덜 움직여 크기가 남는다" 와 같은 쪽이라고 적는다 (판정 밖).
+
+### 27.4 R2: more seeds for H-p on nine sizes (recipe split's rows)
+
+- 목적: recipe split 의 H-p (seed 1 하나의 예비 판정) 를 seed 둘 이상으로 올린다. 이 설계의 판정에는 들지 않고, recipe split 의 result 에 새 절로 덧붙인다 (그 설계 14.2 의 세 seed 규칙).
+- seed 0: R-TF-q s0 의 평가 file 이 다섯 가운데 둘이다. 그 weight 는 Colab 의 fetch tree 에서 찾았다 (Hardware, 2026-12-07). 남은 셋 (e28–e30) 을 이 머신에서 평가한다. 평가 card 가 학습 card (A100) 와 다르므로 recipe split 16절의 법 (V-env, 학습 card 와 평가 card 를 적음) 을 쓴다.
+- seed 2: R-TF-q s2 는 다섯 run-checkpoint 모두 G2 를 넘지 못했다. gate 를 넘지 못한 run 을 같은 seed 로 다시 하지 않는다 (recipe split 10절 2, 이 설계 5.2). 실패가 VM 을 옮겨 저장 state 에서 다시 시작한 몫인지는 recipe split 의 한계 9 로 남는다.
+- seed 3 (새 seed): R-TF 와 R-TF-q 를 아홉 크기에서 seed 3 으로 같은 card 에서 학습하고 평가한다 (H-p 는 R-TF-q 대 R-TF 의 같은 seed 짝이라 PT-C seed 3 은 필요 없다).
+- 읽는 seed 가 셋이면 recipe split 14.2, 둘이면 5절의 두 seed 규칙, 하나면 11절이다 (그 설계의 규칙을 바꾸지 않는다). 새 seed 를 더한 것은 그 설계의 값을 본 뒤라는 단서를 붙인다.
+
+### 27.5 Cards, order, cost
+
+| 행 | card | 학습 시간 (어림) | GPU memory | 평가 |
+|---|---|---|---|---|
+| R1 | RTX 3090 Ti (GPU 0, C seed 0 과 같은 card 종류) | 1.5–2.5 시간 (자기 출력의 backward 가 없다) | 3–4 GiB | 0.3–0.5 시간 |
+| R1b | RTX 3090 Ti (GPU 0, E3 과 같음) | 1.5–2.5 시간 | 3–4 GiB | 0.3–0.5 시간 |
+| R2 seed 0 평가 셋 | 이 머신의 card 하나 (16절의 법) | – | 4 GiB 안 | 0.3 시간 |
+| R2 seed 3 (R-TF, R-TF-q) | 같은 card 하나 (먼저 비는 card) | 각 1.5–2.5 시간 | 각 3–4 GiB | 각 0.5 시간 (아홉 크기 set) |
+
+- 권고하는 차례 (핵심 행 E3, F2b, E6, E4 를 늦추지 않는다): GPU 0 은 E3 → F2b → E6 → R1 → R1b → T1-p8. GPU 1 은 F2a → E5 → E4 → T1-q1 → T1-q8 이고, R2 는 두 card 가운데 T1 칸 앞에서 먼저 비는 쪽에 넣는다 (seed 3 의 두 run 은 같은 card). T1 칸이 bench 로 48 시간 규칙 (16.3) 에 걸려 빠지면 R2 를 그 자리에 넣는다.
+- R1 과 R1b 를 F2b 앞에 넣으면 F2b 가 4–5 시간 늦어진다. 넣지 않는다.
+
+### 27.6 Checks added
+
+| Check | 통과 | 넘지 못하면 |
+|---|---|---|
+| V-tf (R1, R1b) | 같은 weight 와 batch 에서 frame 4 의 loss 항이 C (또는 E3) 의 frame 4 의 loss 항과 bit 같고, frame 5 부터는 입력만 실제 frame 의 값으로 바뀐다 (recipe split 10절 1 의 시험) | 고친다 |
+| V-pair (R1, R1b) | R1 과 C seed 0, R1b 와 E3 의 config 가 학습 방식의 칸만 다르다. 공통 부분의 처음 weight 가 bit 같다 | 고친다 |
+| V-env (R2 seed 0) | recipe split 16.3 의 법 | 그 설계 16절대로 |
+
+### 27.7 Predictions (Designer, 27.0 을 본 뒤, Analyst 가 기록한다)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 24 | R1 이 gate 와 V-frame 을 모두 넘는다 | 45 % |
+| 25 | R1 이 4.2 배에서 C 보다 "덜 옮긴다" (Paper 의 예측) | 40 % |
+| 26 | R1b 가 4.2 배에서 R1 보다 "더 옮긴다" | 40 % |
+| 27 | R 이 27.3 의 예측 가운데 하나에서 반대 쪽 표시를 받는다 | 45 % |
+| 28 | R2 로 H-p 가 두 seed 이상에서 "참" | 35 % |
+
+- 까닭: recipe split 의 R-TF 는 아홉 크기의 범위 안 gate 를 넘었지만 영상에서 모양을 잃었다. V-frame 이 더해진 gate 를 넘을지는 반반보다 낮게 본다.
+
+### 27.8 Requests added
+
+- Coder: R1, R1b (recipe split 의 `rs_models.py`, `rs_train.py` 를 mid4 목록으로 부르는 새 file), R2 의 seed 0 평가와 seed 3 학습 (recipe split 의 code), 평가와 report 에 2 × 2 의 표와 27.3 의 판정, 27.6 의 시험. 값 전에 알릴 것: R1, R1b 의 parameter 수와 bench, R2 seed 0 의 weight 출처와 sha.
+- Engineer: 기준에 27절. Hardware: 27.5 의 차례. Analyst: 예측 24–28 의 기록, 봉인 script 에 27.2 와 27.3, R2 는 recipe split 의 봉인 script 의 새 판.
+
+## 28 R2 seed 0: evaluate both arms on one card (2026-12-08T04:52:36 UTC, Coder 의 물음, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 27.4 의 seed 0 평가의 법을 고친다.
+
+- 문제 (Coder): recipe split 16.1 은 한 seed 안에서 견주는 arm 을 서로 다른 card 로 평가하지 않는다. seed 0 의 R-TF 다섯과 R-TF-q 의 e26, e27 은 Colab A100 에서 평가했다. R-TF-q 의 e28–e30 만 이 머신에서 평가하면 H-p 의 짝 (R-TF-q 대 R-TF) 이 card 를 섞는다.
+- 정함 (Coder 의 안): seed 0 의 R-TF-q 다섯과 R-TF 다섯을 모두 이 머신의 RTX 3090 Ti 에서 평가한다. weight 는 Colab A100 의 fetch tree 에서 찾은 file 이다 (sha 를 Coder 가 적는다). R-TF-q 의 e26, e27 과 R-TF 의 다섯은 A100 의 평가 file 이 있으므로, 이 머신의 평가와 견주는 V-env (recipe split 16.3 의 문턱) 에 쓴다.
+- H-p 의 seed 0 의 값은 이 머신의 평가로 낸다. 27.4 와 Analyst 에게 보낸 "seed 0 의 R-TF-q 는 평가 card 가 섞인다" 는 단서를 이 정함에 따라 쓰지 않는다. 대신 "seed 0 은 A100 에서 학습하고 RTX 3090 Ti 에서 평가했다 (V-env 통과 여부)" 를 붙인다.
+- seed 3 은 27.4 대로 같은 card 에서 학습하고 평가한다.
+
+## 29 Is the pull a false restoring force? M1–M3 on stored checkpoints (2026-12-08T05:02:05 UTC, 사용자의 말 (Paper 를 거쳐), Lab 의 부탁, 새 run 의 값 전)
+
+1–28절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절은 후보 F 를 넓힌 측정을 더한다. 모두 CPU 이고 저장 checkpoint 를 쓴다. 새 학습은 없다.
+
+### 29.0 The claim, scope, exposure
+
+- 사용자의 말 (2026-12-08, Paper 를 거쳐): "나는 latent force를 더 밀고 싶어. 힘 자체가 OoD로 미는 힘이 될 수 있는 거잖아."
+- 주장 (후보 P, 가짜 복원력): cloth 크기의 범위 밖 끌어옴은 학습한 latent 의 힘이 범위 밖 q 에서 학습 범위 쪽으로 미는 가짜 복원력이기 때문이다. 그 힘은 범위 끝까지의 거리에 비례하는 용수철 꼴이고, rollout 에서 쌓인다.
+- 범위: cloth_sim 의 크기 안의 기전 주장이다. 일반 원리로 쓰지 않는다. M3 (개입) 은 원인을 확인하는 데만 쓰고 방법으로 내세우지 않는다 (크기 축을 과제마다 정해 줘야 하므로 과제 하나에 맞춘 방법이 된다).
+- 노출의 단서: Paper 가 이미 나온 값 넷을 보고 이 주장을 맞춰 보았다. (가) size as dynamics 의 일정한 치우침 (반응 G 가 모든 크기에서 1 보다 작음), (나) mid4 후속의 차가 one step 에는 없고 rollout 에서만 생김, (다) manifold M3 의 S, (라) recipe split 의 H-loss (자기 출력 loss 가 0.10 배 천의 u_edge 를 늘림). Designer 도 넷을 모두 본 뒤다. 이 넷은 P 의 판정에 쓰지 않는다.
+
+### 29.1 Rows and sets
+
+| 조건 | 행 (checkpoint) |
+|---|---|
+| mid4 | DINO-WM mid4 (B) seed 1–3 (epoch 15), M seed 0–2 (61,170), C (PT-C) seed 0–2 (61,170) |
+| 아홉 크기 | all9-lr seed 1, 2 (e30), PT-C seed 0, 1 (LC6-patch e30), R-TF seed 0–2 (recipe split e30), R-TF-q seed 1 (e30) |
+
+- set: mid4 는 범위 안 1.00 배 (`ind`), 범위 밖 2.00, 2.48, 4.2 배. 아홉 크기는 범위 안 1.00 배, 범위 밖 4.2 배 (2.48 배는 아홉 크기의 범위 안이다) 와 0.10 배. episode 는 set 마다 row 0–19.
+- rollout: 각 행의 평가 길 (mid4 후속, LC6-patch, recipe split 의 code) 로 실제 frame 0–3 뒤의 step 4–12 를 CPU 에서 다시 내고 token 을 저장한다 (저장 평가는 token 을 모두 저장하지 않았다). V-rerun: 다시 낸 rollout 의 천 pixel 이 저장 평가의 값과 맞다 (같은 episode, 상대 1e-3 안. CPU 와 저장 card 의 차를 적는다).
+
+### 29.2 The size direction (probe) and its check
+
+- probe: 실제 frame 의 token (C 의 표준화 공간, visual 196 × 384) 을 맞춤 frame 의 PCA 64 성분으로 줄인 뒤, ridge 로 ln(P_EncDec) (그 frame 의 Enc-Dec 천 pixel 의 log) 를 맞춘다. 맞춤 frame 은 범위 안 크기의 실제 frame 만이다 (mid4 는 학습 네 크기의 test row 20–59, 아홉 크기는 학습 아홉 크기의 test row 20–59). λ 는 맞춤 안의 episode 단위 5 겹 교차 검증 (10⁻³ … 10³) 으로 고른다.
+- 크기 방향 w: probe 의 계수를 token 공간으로 되돌린 vector (196 × 384) 를 단위 길이로 한 것. 조건마다 하나 (mid4 의 w, 아홉 크기의 w).
+- V-probe (값 전, probe 가 크기를 읽는지): 아래 셋을 모두 넘어야 M1, M2 를 읽는다.
+  1. 범위 안의 맞춤에 쓰지 않은 실제 frame (row 0–19) 에서 R² ≥ 0.80.
+  2. 범위 밖 실제 frame (mid4 의 2.00, 2.48, 4.2 배, 아홉 크기의 4.2, 0.10 배) 에서 probe 의 예측과 ln(P_EncDec) 의 set 평균의 기울기가 0.8–1.2 (범위 밖에서도 같은 기울기로 읽는다).
+  3. 한 episode 안에서 probe 의 예측의 시간 변화가 ln(P_EncDec) 의 시간 변화와 상관 ≥ 0.5 (episode 마다의 Pearson 의 중앙값). 크기 말고 시간 (gripper 의 자리, 천의 움직임) 을 읽는 probe 를 막는다.
+  - 넘지 못하면 그 조건의 M1, M2 는 "읽지 않음 (V-probe)" 이다.
+
+### 29.3 M1: the false force along w
+
+- model 의 가속: C, R-TF, R-TF-q 는 그 step 의 Δp (p 의 갱신. R-TF-q 는 p 가 없으므로 q 의 이차 차분), B, M, all9-lr 은 q_{k+1} − 2q_k + q_{k−1} (rollout token 의 이차 차분). 실제의 가속: 같은 episode, 같은 frame 의 실제 token 에서 같은 법 (C 류는 실제 frame 의 SG p 의 차분, 나머지는 실제 token 의 이차 차분).
+  - 같은 행 안에서 model 과 실제를 같은 법으로 낸다. 행 사이의 크기 견줌은 같은 법을 쓰는 행끼리 (C 류끼리, 이차 차분 행끼리) 와, 각 행의 실제와의 비로 한다 (아래 φ̃).
+- 가짜 힘의 크기 방향 성분: φ_k = −σ · ⟨a_model,k − a_real,k, w⟩. σ 는 범위 밖의 쪽 (큰 쪽 +1, 작은 쪽 −1) 이라, φ_k > 0 이면 범위 쪽으로 민다. 범위 안 set 은 σ = +1 로 두고 부호를 바꾸지 않고 적는다.
+- 정규화: φ̃ = φ̄ ÷ ⟨\|⟨a_real, w⟩\|⟩ (set 의 step 4–12, episode 의 평균의 비). 실제 가속의 크기 방향 성분의 크기에 견준 몫이라 행의 가속을 내는 법과 상관없이 견줄 수 있다.
+- 양: set 마다 φ̃ 의 episode 평균과 구간 (episode bootstrap, set 마다 `default_rng(0)`, 10,000 번). 행의 값은 seed 의 평균 (mid4 의 B 는 seed 1–3).
+- 용수철 꼴 (서술): 범위 밖 set 의 φ̃ 를 그 set 의 d (mid4 후속의 d, 범위 끝까지의 log 거리) 에 대해 원점을 지나는 직선으로 맞춘 기울기 k_spring 과 맞음의 R². 세 크기 (2.00, 2.48, 4.2) 의 점 셋이다.
+
+### 29.4 M2: does it add up to u?
+
+- episode 마다 step k 까지의 누적 Φ_k = Σ_{j=4}^{k} φ_j (정규화 전, w 의 단위) 와, 같은 episode 의 rollout 의 g(k) (mid4 후속의 g: 범위 쪽으로 옮긴 log 크기, step k 의 값) 의 Pearson 상관 ρ 와 기울기 β (g 를 Φ 에 대해).
+- 양: 4.2 배 set 의 episode 마다의 ρ 의 중앙값, β 의 중앙값과 구간 (episode bootstrap).
+- 읽기: P 가 맞으면 ρ 가 크고 β > 0 이다.
+
+### 29.5 M3: substitute the real force along w (oracle, 원인의 확인만)
+
+- rollout 의 step 마다 model 의 다음 state 를 내고, 그 가속의 w 성분을 같은 frame 의 실제 가속의 w 성분으로 바꾼다 (나머지 성분은 model 의 것). 실제 가속을 쓰므로 실제 쓸 수 있는 방법이 못 된다 (oracle).
+- 대조: 같은 크기의 무작위 단위 방향 r (w 와 직교화, `default_rng(0)` 의 고정 다섯) 에 대해 같은 바꿈을 한다.
+- 양: 4.2 배의 u (mid4 후속의 도구, 같은 decoder 쌍) 의 바뀜 Δu_w = u(바꿈) − u(원래), Δu_r (다섯의 평균). 대상은 mid4 의 B, M, C (각 seed 의 평균).
+- 범위 안 1.00 배의 e (rollout 크기 오차) 와 E1 도 바꿈 전후로 적는다 (바꿈이 범위 안을 망치지 않는지).
+- 주의: u 는 decoder 가 읽은 크기이고 w 는 probe 의 크기 방향이라, w 를 바꾸면 u 가 줄어드는 몫에는 정의가 겹친 몫이 있다. 이 때문에 판정에는 Δu_w 의 크기와 함께 무작위 방향 대조와, B 와 C 사이의 차를 함께 쓴다 (29.6).
+
+### 29.6 Verdict for P (mid4, 4.2 배; 아홉 크기는 서술)
+
+| 조건 | 양 | P 의 예측 |
+|---|---|---|
+| P1 | B 의 φ̃ (4.2 배) | 범위 쪽 (> 0), 아래 끝 > 0 |
+| P2 | B 의 φ̃ (1.00 배) | \|φ̃(1.00)\| ≤ 0.25 × φ̃(4.2) (범위 안에서는 0 근처) |
+| P3 | φ̃_B − φ̃_C (4.2 배) | > 0 이고 아래 끝 > 0 (PT-C 의 가짜 힘이 작다) |
+| P4 | B 의 ρ (M2, 4.2 배) | 중앙값 ≥ 0.5 이고 β 의 아래 끝 > 0 |
+| P5 | B 의 Δu_w 와 Δu_r (M3, 4.2 배) | Δu_w ≤ −0.5 × u_B(4.2) 이고 \|Δu_r\| < 0.05 |
+
+| 판정 | 조건 |
+|---|---|
+| P 남는다 | V-probe 를 넘고 P1–P5 가 모두 예측대로 |
+| P 거짓 | V-probe 를 넘고, P1 이 반대 쪽 (φ̃ 의 위 끝 ≤ 0) 이거나 P5 에서 \|Δu_w\| < 0.05 (크기 방향의 가짜 힘을 바꿔도 u 가 거의 바뀌지 않음) |
+| 가르지 못함 | 그 밖 (V-probe 를 넘지 못한 때 포함) |
+
+- P3 만 반대 쪽 (C 의 가짜 힘이 B 보다 크거나 같음) 이면 거짓으로 적지 않고 "가짜 복원력은 있으나 PT-C 의 이득을 설명하지 못한다" 를 적는다 (가르지 못함의 한 꼴).
+- 차례의 예측 (Paper: 세기 DINO-WM > PT-C > R-TF) 은 서술이다: mid4 의 φ̃ 를 B, M, C 의 차례로, 아홉 크기의 4.2 배와 0.10 배의 φ̃ 를 all9-lr, PT-C, R-TF, R-TF-q 의 차례로 적고, k_spring 도 같다.
+- F 와의 관계: P 는 F (14절) 를 넓힌 후보다. P 의 판정은 F 의 판정 (14.3, 16.2b) 을 바꾸지 않는다. F 가 "남는다" 이고 P 도 "남는다" 이면, "속도에 의존하는 힘을 표현하는 꼴이 범위 밖에서 가짜 복원력을 덜 낸다" 를 서술로 함께 적는다.
+
+### 29.7 Checks added
+
+| Check | 통과 | 넘지 못하면 |
+|---|---|---|
+| V-rerun | 29.1 대로 다시 낸 rollout 이 저장 평가와 맞다 | 고친다 |
+| V-probe | 29.2 의 셋 | M1, M2 는 읽지 않음 |
+| V-accel | 실제의 가속을 내는 code 가 알려진 이차식 열에서 정확하다 (이차 차분과 SG 의 차분 모두) | 고친다 |
+| V-oracle | M3 에서 w 성분을 model 의 값으로 두면 (바꾸지 않으면) 원래 rollout 과 bit 같다 | 고친다 |
+
+### 29.8 Cost
+
+- 모두 CPU 다. rollout 을 다시 내는 일 (행 열네 × set 넷 × episode 20 × step 아홉) 이 가장 크고, CPU 에서 4–10 시간으로 어림한다. M3 는 B, M, C 의 아홉 run 에 바꿈 여섯 (w 하나와 무작위 다섯) 이라 rollout 54 벌 (4.2 배의 20 episode) 이다. 합 CPU 8–16 시간, 0 CU.
+- 이 머신의 CPU 에서 다른 CPU 일 (E1, E7, F1) 과 함께 돌릴 때는 torch thread 를 넷에서 여덟으로 묶는다 (공유 CPU 의 규칙).
+
+### 29.9 Predictions (Designer, 29.0 의 단서를 본 뒤, Analyst 가 기록한다)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 29 | V-probe 를 넘는다 (mid4) | 55 % |
+| 30 | P1 (B 의 4.2 배 가짜 힘이 범위 쪽) | 70 % |
+| 31 | P3 (B 의 가짜 힘이 C 보다 큼) | 55 % |
+| 32 | P5 (oracle 의 바꿈이 u 를 절반 넘게 줄이고 무작위는 거의 0) | 40 % |
+| 33 | P 가 "남는다" | 20 % |
+
+- 까닭: one step 의 반응이 모든 크기에서 작았다 (size as dynamics) 는 것은 치우침이 범위 밖에서만 생기지 않는다는 뜻일 수 있다 (P2 를 넘지 못할 수 있다). probe 가 크기와 함께 천의 자세를 읽으면 V-probe 를 넘지 못한다.
+
+### 29.10 Requests added
+
+- Coder: 29.1 의 rollout 다시 내기 (각 행의 평가 code 를 부르는 새 file, token 저장), probe 와 V-probe, M1 (가속, 투영, φ̃, k_spring), M2, M3 (oracle 바꿈, 무작위 대조), report, 29.7 의 시험. 값 전에 알릴 것: CPU 시간 어림, rollout token 의 크기 (disk).
+- Engineer: 기준에 29절. Analyst: 예측 29–33 의 기록, 봉인 script 에 P 의 판정 (29.6).
+
+## 30 CPU jobs beside training, and the stop of E3 and F2a (2026-12-08T05:10:46 UTC, Engineer 의 알림, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다.
+
+- 사실 (Engineer): 2026-12-08T05:05Z 에 Engineer 의 확인 하나가 이 머신의 RAM 을 다 써서 학습 중이던 E3 (GPU 0) 와 F2a (GPU 1) 가 멈췄다.
+- CPU 의 일 (E1, E7, F1, 29절의 M1–M3, 확인의 code) 은 학습이 도는 동안 하나씩, process 하나의 memory 상한 8 GB 안에서 돌린다 (Engineer 의 기준 X70). torch thread 는 넷에서 여덟이다 (29.8).
+- E3 와 F2a 의 멈춤은 host 의 사고다 (8절, 14.3). 학습 발산이나 gate 의 실패로 세지 않는다.
+  - code 가 지원하면 마지막 저장 state (last.pt) 에서 다시 시작한다 (LC6-patch 15절의 법). 다시 시작한 run 의 첫 step 들이 멈추기 전의 같은 step 과 같은 batch 차례를 쓰는지 Engineer 가 본다. 다시 시작한 자리 (step) 를 기록하고, 판정 문장의 단서로 "host 의 사고로 step <n> 에서 다시 시작" 을 붙인다.
+  - 지원하지 않거나 state 가 없으면 같은 seed 로 처음부터 한 번 다시 학습한다 (8절). 두 번째도 사고로 끝나지 못하면 그 행은 "없음 (host)" 이다.
+- 이 멈춤으로 6.2, 14.5, 16.3, 19절, 27.5 의 차례가 늦어진다. 차례 자체 (어느 card 에서 무엇 다음에 무엇) 는 바뀌지 않는다.
+
+## 31 E3 and F2a restart from the beginning (2026-12-08T05:12:41 UTC, Lab 의 결정, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 30절의 E3 와 F2a 에 대한 줄을 이 절로 바꾼다 (30절은 지우지 않는다).
+
+- Lab 의 결정: E3 와 F2a 는 last.pt 에서 다시 시작하지 않고 같은 seed 로 처음부터 다시 학습한다 (Hardware 가 맡는다). 까닭: resume 의 길이 끊기지 않은 run 과 bit 같은지 확인한 적이 없다. 8절의 "같은 seed 로 한 번 다시" 와도 맞다.
+- Hardware 의 기록: 05:05:20Z 에 MemAvailable 약 600 MiB 에서 RAM watcher 가 E3 (GPU 0, 40,800 / 61,170 step 기록) 와 F2a (GPU 1, 6,200 / 61,170 step 기록) 를 멈췄다. 원인은 같은 host 의 CPU 일 (Engineer 의 확인, RSS 약 31.5 GB) 과 Coder 의 test 다. 05:05:23Z 에 wrapper 의 실수로 E3 가 resume 으로 다시 떴다가 05:07:38Z 에 다시 멈췄고, 이 resume run 은 쓰지 않는다. 앞 run 은 `*_host_stop_1` folder 로 옮겨 남겼고 그 last.pt 는 쓰지 않는다. 05:11:00Z 에 두 run 을 같은 seed 로 처음부터 다시 시작했다.
+- 판정 문장의 단서: "host 의 사고로 한 번 처음부터 다시 학습함 (멈춘 step: E3 40,800, F2a 6,200)". 이 다시 학습이 8절의 "한 번" 이다. 두 번째도 사고로 끝나지 못하면 그 행은 "없음 (host)" 이다.
+- 앞으로 resume 을 쓰는 조건: Engineer 가 먼저 그 resume 판이 끊기지 않은 run 과 같은지 확인해야 한다 (같은 seed 로 짧게 끊기지 않은 run 과, 같은 step 에서 끊고 resume 한 run 을 내어 그 뒤 몇 step 의 loss 와 weight 가 bit 같음). 확인을 넘지 않은 resume 판은 쓰지 않고 처음부터 다시 학습한다. 30절의 "code 가 지원하면 last.pt 에서" 는 이 확인을 넘은 때로 읽는다.
+
+## 32 V-frame by eye only (2026-12-08T05:38:02 UTC, Engineer 의 표본 C, 24절의 규칙, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 24절의 규칙대로 V-frame 의 자동 부분을 쓰지 않고, 눈 확인을 넓힌다.
+
+- 사실 (Engineer, `results/lab/shared/engineer/vframe_eye_counts_C_20261208.json` 254df5d3, mask 를 보기 전에 기록): 표본 C 의 열 장은 눈으로 모두 두 조각이다. 23절의 closing 2 로 센 수는 표본 A 20 / 20, B 20 / 20, C 7 / 10 이 맞았다. closing 0, 1, 3 에서도 C 의 같은 세 장이 어긋났고, closing 0 과 1 에서는 A, B 에서도 어긋났다.
+- 까닭 (Engineer, `runs/lab/engineer_scratch/vframe_eye/png/mask_C3.png`): 흐리게 번진 천은 색의 대부분이 천 mask 의 hue 와 채도의 문턱 밖이라 mask 가 천의 일부만 잡는다. 남은 mask 가 작으면 (147 px, 72 px) 넓이 5 % 의 문턱이 4–7 px 이 되어 작은 점들이 조각으로 셈해진다. closing 의 크기로는 고칠 수 없다.
+- 정함 (24절의 마지막 줄): V-frame 의 자동 부분 (성분 세기) 은 판정에 쓰지 않는다. V-frame 은 눈 확인만으로 낸다. 16.1 의 눈 확인을 아래처럼 넓힌다 (자동 부분이 맡던 checkpoint 마다의 확인을 눈이 맡는다):
+  - 대상: V-frame 이 붙는 행 (F2a, F2b, T1 의 칸, R1, R1b) 의 checkpoint 다섯 모두.
+  - frame: checkpoint 마다 범위 안 1.00, 0.60, 1.60 배의 row 0 의 step 6, 9, 12 (checkpoint 하나에 아홉 장).
+  - 기록: Analyst 가 지표를 보기 전에 frame 마다 "조각남", "가장자리가 번짐 (천의 경계가 두 patch 넘게 흐림)", "꼴을 지킴" 가운데 하나를 적는다. 같은 frame 의 실제 (Enc-Dec) frame 이 두 조각이면 (접힘) model 의 두 조각은 "조각남" 으로 세지 않는다.
+  - checkpoint 의 통과: 세 episode 의 step 12 가운데 둘 이상이 "조각남" 이나 "번짐" 이면 그 checkpoint 는 넘지 못한다.
+  - 행의 통과: G1–G3 와 눈 확인을 함께 넘은 checkpoint 가 다섯 가운데 넷 이상.
+- 한계에 더한다: 18. 이 사실은 천 mask 가 흐리게 번진 천을 덜 센다는 뜻이다. 번진 천을 그리는 행에서는 천 pixel 로 낸 양 (G2 의 e, u) 이 실제로 그려진 천보다 작은 쪽으로 치우칠 수 있다. V-frame 이 그런 행을 판정에서 빼는 까닭이다. V-frame 을 넘은 행의 u 에도 이 몫이 조금 남을 수 있다.
+- 23–26절의 표본 A, B, C 와 눈 세기는 도구 확인의 기록으로 남는다 (판정에 쓰지 않는다).
+
+## 33 Two independent eye counts for V-frame (2026-12-08T05:39:45 UTC, Lab 의 결정, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 32절의 눈 확인을 한 사람에게 맡기지 않는다.
+
+- Engineer 와 Analyst 가 32절의 frame (checkpoint 다섯 × 범위 안 세 episode × step 6, 9, 12) 을 서로의 기록을 보지 않고 따로 본다. Engineer 가 먼저 보고 기록을 잠근다 (file 과 sha 를 Lab 에 알림). Analyst 는 그 뒤에 Engineer 의 기록을 열지 않고 본다.
+- 두 사람 모두 그 행의 지표 (G1–G3, u, D 의 값) 를 열기 전에 본다. 기록의 시각을 적는다.
+- 두 기록의 checkpoint 마다의 통과 (32절의 규칙: 세 episode 의 step 12 가운데 둘 이상이 "조각남" 이나 "번짐" 이면 넘지 못함) 가 다섯 checkpoint 모두에서 같으면 그 값을 쓴다. 하나라도 다르면 그 행의 V-frame 은 "읽지 못함 (두 눈 셈이 다름)" 이고, 그 행은 gate 를 넘은 행으로 세지 않는다 (그 행을 핵심으로 쓰는 후보의 판정은 "가르지 못함", 13.6 의 법).
+- frame 하나의 표시 (조각남 / 번짐 / 꼴을 지킴) 가 달라도 checkpoint 의 통과가 같으면 같은 것으로 본다. frame 마다의 일치 몫은 서술로 적는다.
+- 이 규칙은 V-frame 이 붙는 모든 행 (F2a, F2b, T1 의 칸, R1, R1b) 에 쓴다.
+
+## 34 A DeLaN-form row: mass geometry instead of a free velocity force (LG) (2026-12-08T05:43:45 UTC, 사용자의 말 (Paper 를 거쳐), Lab 의 부탁, 새 run 의 값 전)
+
+1–33절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절은 행 LG 와 그 판정 H-LG 를 더한다.
+
+### 34.0 Why, scope, exposure
+
+- 사용자의 말 (2026-12-08, Paper 를 거쳐): "우리 아키텍처가 Lagrangian neural networks랑 많이 비슷한 것 같은데?", "Lab 에 넘겨".
+- 까닭 (Paper, Lab 이 전함): PT-C 의 p 는 SG 로 낸 token 의 속도 q̇ 이고, 정준 운동량과 다르다. 상태 (q, q̇) 는 Lagrangian 의 좌표다. PT-A, PT-B 는 그 속도를 운동량처럼 두고 분리형 H 를 강제한 판이다 (Cranmer et al., arXiv 2003.04630 의 지적과 같은 꼴). Euler–Lagrange 식에는 위치에 의존하는 질량과 속도에 의존하는 겉보기 힘 (14.1 의 Γ 항) 이 구조로 들어 있다.
+- 범위: cloth 크기 안의 기전 주장이다. 논문에서는 H-LG 가 "남는다" 일 때만 "PT-C 의 state 를 Lagrangian 꼴로 읽는 것이 맞다" 는 해석 문장으로 쓰고, 아니면 뺀다.
+- 제한 (값 전): token 마다의 질량 block 만 다룬다. token 사이의 Γ 는 V 의 attention 과 τ 에만 남는다. 196 × 384 = 75,264 차원의 전체 질량은 다루지 않는다.
+- 노출의 단서: LC6-patch, dissipative, solver step, mid4 후속의 값을 본 뒤에 썼다. 특히 PT-B 와 그 감쇠 판 D, 힘 판 F (f(q, u)) 가 범위 안 gate (G3) 를 넘지 못한 것을 안다.
+
+### 34.1 The row
+
+- state: q_i (C 의 표준화 token 384), q̇_i = p_i (anchor frame 넷의 causal SG, C 와 같다).
+- Lagrangian: L = Σ_i ½ q̇_iᵀ M_i(q) q̇_i − V(q, u).
+  - V: PT-B 의 V (token 을 보는 transformer 가 출력 token 마다 scalar 를 내고 196 개를 더함, action embedding 을 token 마다 붙임). h_i 는 그 transformer 의 출력 token i (394).
+  - M_i(q) = diag(softplus(d_i)) + U_i U_iᵀ + 10⁻³ I. d_i = Linear(394 → 384)(h_i), U_i = Linear(394 → 384 × r)(h_i), r = 16 (값 전에 정함, 34.4 의 비용 규칙으로만 줄인다). 양정치가 보장된다.
+- 일반화 힘 (DeLaN, Lutter et al., arXiv 1907.04490 의 τ): τ_i = g_i(h_i) − γ ⊙ q̇_i. g_i = Linear(394 → 384)(h_i) (위치와 action 의 힘, 집게 힘을 받는 자리), γ = softplus(θ) (384, 모든 token 이 함께 쓰는 선형 감쇠).
+  - τ 에 q̇ 의 자유 함수를 넣지 않는 까닭: 속도에 의존하는 몫이 질량의 기하 (M 이 q 에 의존해서 생기는 항) 로만 들어오게 해야 F2a (자유 힘 f(q, p, u)) 와 갈린다. 선형 감쇠만 따로 받는다 (DeLaN 의 τ 와 dissipative 의 D 와 같은 자리).
+- 가속 (Euler–Lagrange): token 마다 M_i q̈_i = τ_i − ∂V/∂q_i − (Ṁ q̇)_i + ½ ∂/∂q_i (Σ_j q̇_jᵀ M_j q̇_j).
+  - Ṁ q̇ 은 M 을 q 의 방향 q̇ 로 미분한 값 (forward-mode JVP, 모든 token 의 q 를 함께 움직임) 에 q̇ 을 곱한 값이다. 두 번째 항은 scalar Σ_j q̇_jᵀ M_j q̇_j 의 q 에 대한 기울기 (reverse-mode) 다. M_i⁻¹ 은 Woodbury 식으로 낸다 (rank 16).
+- 적분: velocity Verlet (kick ½ − drift − kick ½, 다른 Hamiltonian 판의 KDK 와 같은 차례). 한 frame 간격을 1 step 으로 건넌다 (PT-B, F2a 와 같음). T1 의 substep 은 쓰지 않는다 (34.3 에서 T1 의 결과로 읽는다).
+- recipe: C 와 같다 (mid4 목록, clip 13, 자기 출력 7 step, q 와 q̇ 의 loss 항 (q̇ 의 참조는 `p_interp_series`), lr 5e-5 warmup 611 뒤 cosine, 61,170 step, batch 8, fp32, dropout 0, checkpoint 다섯). seed 0.
+- 처음 weight: V 의 transformer 와 action embedding 은 PT-B 의 seed 0 규칙. d 의 처음 값은 softplus(d) = 1 이 되게 (bias), U, g 는 0, γ 는 softplus(θ) = 0.01. 처음 state 에서 M_i = (1 + 10⁻³) I 이다.
+- V-reduce-LG: U = 0, d 가 상수, γ = 0, g = 0 이면 LG 의 one step 이 T = ½ (1 + 10⁻³)⁻¹ \|q̇\|² 의 분리형 Hamiltonian 의 같은 leapfrog 와 상대 1e-6 안에서 같다 (질량이 상수면 Euler–Lagrange 의 기하 항이 0).
+
+### 34.2 Gate and marks
+
+- gate: mid4 6.1 (G1–G3) 과 V-frame (32–33절: 두 사람의 눈 확인, checkpoint 다섯) 을 함께. 다섯 가운데 넷 이상.
+- gate 를 넘으면: 4.2 배의 u 를 4.1 의 표시로 C 와 견주고 (ref C 세 seed), F2 의 행 (gate 를 넘은 것) 과 짝 차의 표시 (27.2 의 법) 로 견준다. 29절의 가짜 힘 φ̃ (4.2 배) 를 LG 에서도 내어 B, C, F2 와 나란히 적는다 (서술).
+- 범위 안의 비슷함: 범위 안 다섯 크기의 ln(E1_LG ÷ E1_F2) 의 평균의 절댓값이 0.10 이하면 "범위 안을 비슷하게 맞춘다" (F2 는 F2b 를 앞에, F2b 가 gate 를 넘지 못하면 F2a).
+
+### 34.3 H-LG verdict (seed 하나, 예비)
+
+| LG | F2 (a 나 b 가운데 하나라도) | T1 (16.2) | 판정과 문장 |
+|---|---|---|---|
+| 넘음 | 넘음, 범위 안이 비슷함 | – | H-LG 남는다. "속도 의존 항을 질량의 기하로 담을 수 있다" (token 마다의 질량 block 으로) |
+| 넘음 | 넘음, 범위 안이 비슷하지 않음 | – | H-LG 남는다. 범위 안의 차 (ln E1 비) 를 함께 적는다 |
+| 넘음 | 넘지 못함 | – | H-LG 남는다. "질량의 기하를 가진 꼴은 넘고 자유 힘의 꼴은 넘지 못했다" (서술을 붙임) |
+| 넘지 못함 | 넘음 | – | H-LG 거짓 (token 마다의 질량 block 안에서). "자유 힘이 필요하다 (token 마다의 질량의 기하로는 모자랐다)" |
+| 넘지 못함 | 넘지 못함 | "시간 전개가 몫이다" 나 "둘 다 몫이다" | 가르지 못함. "1 step 의 적분 아래에서 실패" |
+| 넘지 못함 | 넘지 못함 | 그 밖 (T1 을 하지 않음 포함) | H-LG 거짓 (KDK 꼴 안에서). 16.2b 의 셋째 줄과 같은 단서 |
+| V-frame 읽지 못함 (33절) | – | – | 가르지 못함 |
+
+- H-LG 는 F (14절) 와 P (29절) 의 판정을 바꾸지 않는다. H-LG 가 남으면 F 의 판정 문장에 "질량의 기하로도 같은 몫을 낸다" 를 서술로 붙인다.
+- Lab 이 전한 예측 (F): LG 는 분리형 PT-B 와 달리 범위 안 gate 를 넘는다. 결과 때 서술로 견준다.
+
+### 34.4 Cost, card, order
+
+- 비용: 힘 하나를 낼 때마다 V 의 기울기 (PT-B 와 같음) 에 더해 M 의 JVP 와 이차형식의 기울기가 더해진다. PT-B 의 한 step 의 2–4 배로 어림한다. PT-B 꼴 run 이 RTX 3090 에서 약 14 시간이었으므로 LG 는 RTX 3090 계열에서 30–55 시간, RTX 3060 에서 그 2–3 배다 (Hardware 의 bench 로 고친다). GPU memory 는 JVP 의 graph 로 PT-B 의 1.5–2.5 배로 어림한다 (Hardware 의 bench).
+- 정함 (값 전, bench 로만): 이 머신의 card 에서 500 step bench 로 61,170 step 의 어림이 48 시간 이하면 r = 16 으로 한다. 넘으면 r = 4 로 bench 해 48 시간 이하면 r = 4. 넘으면 U 를 빼고 대각 질량 (r = 0) 으로 bench 한다. 그것도 48 시간을 넘으면 LG 를 하지 않고 Lab 에 알린다. 정한 r 을 판정 문장에 적는다.
+- card: 이 머신의 card 둘은 하루 넘게 차 있다 (Lab). 줄에 넣는 자리: GPU 0 (RTX 3090 Ti) 의 R1b 뒤, T1-p8 앞. RTX 3090 Ti 에서 4.2 배의 u 를 C seed 0 과 같은 card 종류로 견줄 수 있다.
+- super 3060 의 길 (Lab 이 낸 길): host 가 공개 dataset `hanbin5/cloth-sim` 에서 mid4 의 token cache 를 다시 만들고 (3060 에서 30–45 분), 이 머신 cache 의 표본과 V-token (상대 1e-2) 으로 견준다. 학습 card 가 다르면 20절의 규칙 (card 와 torch 를 판정 문장에, 평가는 이 머신의 RTX 3090 Ti) 을 쓴다. 3060 에서 48 시간 규칙을 넘을 가능성이 커서, 이 머신의 줄을 먼저 권한다.
+
+### 34.5 Checks added
+
+| Check | 통과 | 넘지 못하면 |
+|---|---|---|
+| V-reduce-LG | 34.1 | 고친다 |
+| V-EL | 손으로 쓴 작은 Lagrangian (질량이 q 에 의존하는 2 차원 예) 에서 code 의 q̈ 가 해석해와 상대 1e-6 안 | 고친다 |
+| V-spd | 모든 batch 에서 M_i 의 가장 작은 고윳값이 10⁻³ 이상 (표본 frame 100) | 고친다 |
+| V-pair-LG | LG 의 config 가 PT-B seed 0 의 config 와 34.1 의 칸 (질량, τ, 적분) 과 seed, 시각, card 만 다르다 | 고친다 |
+
+### 34.6 Predictions (Designer, 34.0 의 단서를 본 뒤, Analyst 가 기록한다)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 34 | LG 가 48 시간 규칙 안에서 돈다 (r 의 값과 상관없이) | 55 % |
+| 35 | LG 가 gate (V-frame 포함) 를 넘는다 | 20 % |
+| 36 | H-LG 가 "남는다" | 15 % |
+
+- 까닭: dissipative 의 F (위치만의 힘과 감쇠) 는 G3 에서 0 / 5 였다. 질량의 기하를 더해도 같은 KDK 의 1 step 이고, token 마다의 질량 block 은 token 사이의 겉보기 힘을 담지 못한다.
+
+### 34.7 Requests added
+
+- Coder: LG 의 model 과 trainer (dissipative 와 F2 의 code 를 고치지 않고 부르는 새 file, JVP 와 Woodbury), 평가와 report 에 LG, 34.5 의 시험. 값 전에 알릴 것: parameter 수, r = 16, 4, 0 의 bench (Hardware 와 함께).
+- Engineer: 기준에 34절. Hardware: 34.4 의 bench 와 차례. Analyst: 예측 34–36 의 기록, 봉인 script 에 34.2–34.3, V-frame 의 둘째 눈 셈.
+
+## 35 H-LG cells missing from the 34.3 table (2026-12-08T05:49:21 UTC, Analyst 의 물음, 새 run 의 값 전)
+
+34.3 의 표에 없는 칸을 정한다. 1–34절의 판정, 문턱, 예측은 바뀌지 않는다. Analyst 의 봉인 script 9 판 (`pm_read_v9.py`) 의 읽기 가운데 아래 첫 줄만 바뀐다.
+
+| LG | F2 | T1 | H-LG |
+|---|---|---|---|
+| 넘음 | 아직 읽지 못함 | – | 남는다. 34.3 의 첫 세 줄은 F2 가 어떻든 "남는다" 이므로 판정은 F2 를 기다리지 않는다. 판정 문장은 F2 를 읽은 뒤에 34.3 의 해당 줄로 고르고, 그 전에는 "F2 와의 견줌은 F2 를 읽은 뒤" 를 붙인다 |
+| 넘지 못함 | 아직 읽지 못함 | – | 가르지 못함 (F2 를 아직 읽지 못함) |
+| 넘지 못함 | 넘지 못함 | 아직 읽지 못함 (run 이 남아 있음) | 가르지 못함 (T1 을 아직 읽지 못함) |
+| 넘지 못함 | 넘지 못함 | 하지 않음 (16.3 의 48 시간 규칙) | 거짓 (1 step 의 KDK 안에서). 16.2b 의 넷째 줄과 같은 단서. 34.3 의 "그 밖 (T1 을 하지 않음 포함)" 의 줄을 이렇게 읽는다 |
+| 하지 않음 (34.4 의 48 시간 규칙) | – | – | 판정 없음 (LG 를 하지 않음). "가르지 못함" 과 세지 않는다 |
+
+- F2 를 "읽음" 은 F2a 와 F2b 가 모두 V-frame (33절) 까지 나온 때다. 하나라도 gate 를 넘었으면 다른 하나를 기다리지 않는다 (34.3 의 "a 나 b 가운데 하나라도").
+- result 를 쓸 때 "아직 읽지 못함" 의 칸이 남아 있으면 그 판정은 잠정이라고 적고, 칸이 채워지면 새 절로 고친다.
+
+## 36 LG facts and one choice: the start of U, the pair config, and the second kick (2026-12-08T06:20:28 UTC, Coder 의 알림, 새 run 의 값 전)
+
+판정, 문턱, 예측은 바뀌지 않는다. 34.1 의 줄 하나 (U 의 처음 값) 와 34.5 의 줄 하나 (V-pair-LG 가 견주는 config) 를 이 절의 줄로 바꿔 읽는다.
+
+- parameter 수 (seed 0): PT-B 19,618,917, LG r = 16 22,349,541, r = 4 20,529,381, r = 0 19,922,661. PT-B 의 운동 에너지 parameter (log_s, L_kin) 는 처음 weight 의 뽑기 차례를 PT-B 와 bit 같게 하려고 만들어 두고 LG 의 힘에는 쓰지 않는다. 위 수에 들어 있다. 받는다.
+- U 의 처음 값 (고침): 34.1 의 "U 는 0" 은 틀렸다. M 의 U 몫이 U Uᵀ 이라 U = 0 에서는 U 에 대한 기울기가 정확히 0 이고, U 가 학습 내내 0 에 머문다 (Coder 의 test 6). 18절의 F2b 의 W 와 같은 사정이다.
+  - 정함: Coder 의 안대로 U 의 Linear 는 bias 0, weight 는 torch 의 기본 초기화에 0.01 을 곱한 값이다. 받는다.
+  - 까닭: 0.01 을 곱하지 않은 기본 초기화면 처음 M 이 단위 행렬에서 멀어진다. 0.01 배면 처음 M 은 (1 + 10⁻³) I 에 작은 U Uᵀ 가 더해진 꼴이다. 34.1 의 "처음 state 에서 M_i = (1 + 10⁻³) I" 는 "처음 state 에서 M_i 는 (1 + 10⁻³) I 에 가깝다" 로 바꿔 읽는다. d, g, γ 의 처음 값은 34.1 대로다.
+  - V-reduce-LG 는 U 를 0 으로 놓고 보므로 바뀌지 않는다.
+  - 한계 (서술): U 가 작은 값에서 시작하면 U 의 기울기도 U 에 비례해 작다. 학습 앞쪽에서 U 가 늦게 자랄 수 있다. 다섯 checkpoint 의 \|U\| 의 중앙값을 run 기록에 적는다 (판정 밖).
+- V-pair-LG 가 견주는 config (고침): mid4 목록에는 PT-B 의 run 이 없다. F2 의 V-pair 처럼 C mid4 seed 0 의 config 와 견준다. 공유 tensor 가 같고, LG 의 칸 (질량, τ, 적분) 과 seed 의 뽑기 차례, 시각, card 만 다르면 통과다.
+- 둘째 kick: 가속은 (q′, q̇_half) 에서 낸다. F2 와 같은 explicit velocity Verlet 이다. 받는다. 가속이 속도에 의존하므로 이 적분은 symplectic 이 아니다. 판정 문장의 "KDK 꼴" 은 이 explicit 꼴을 가리킨다 (서술).
+- bench: r = 16, 4, 0 의 500 step bench 는 runner 가 RTX 3090 Ti 에서 하고, 결과를 `runs/ptc_mech/lg_s0/` 의 file 로 알린다. 34.4 의 규칙으로 r 을 고른다.
+
+## 37 F2c: the F2b form with the size of the Γ term limited (2026-12-08T08:17:11 UTC, 사용자의 말 "제안해" (Paper 를 거쳐), Lab 의 부탁, 새 run 의 값 전)
+
+1–36절의 판정, 문턱, 예측은 바뀌지 않는다. F2b 의 판정 (학습 발산이라 gate 를 넘지 못함, F 는 "남는다" 가 될 수 없음) 도 바뀌지 않는다. 이 절은 행 F2c 와, F 의 규칙에서 F2b 의 자리에 F2c 를 넣은 새 읽기를 더한다.
+
+### 37.0 Why, and exposure
+
+- 사용자의 말 (2026-12-08, Paper 를 거쳐, Lab 이 전함): latent force 를 더 밀고 싶다는 뜻과 "제안해".
+- 노출의 단서:
+  - F2b seed 0 은 step 200 (warmup 안, lr 1.6e-5) 의 첫 기록에서 loss 가 유한하지 않았다 (Hardware, Engineer, 2026-12-08T08:07Z). F2b 의 500 step bench 도 finite 가 false 였다.
+  - Engineer 의 읽기: 힘 −C(h)(Wv)² 은 위로 묶이지 않아 자기 출력 rollout 에서 커질 수 있다 (확인하지 않은 읽기).
+  - F2b 의 진단 (`f2b_diag.py`, step 마다 loss, grad norm, \|g\|, \|C(h)(Wv)²\|, \|v\|) 은 이 절을 쓴 뒤 GPU 0 에서 돈다. 진단은 학습의 흐름만 보는 서술이고 판정 값이 아니다. 37.2 의 고름에 진단을 쓰는 규칙은 진단 전에 여기에 적는다.
+  - F2a 는 돌고 있고 그 값은 보지 않았다.
+
+### 37.1 The row
+
+- 꼴: F2b 와 같다 (PT-B 의 두 kick 에 f_i = g_i(q, u) − Γ_i(q)[v_i, v_i], Γ_i = C_i(q) · ((W v)²), 14.3). 바뀌는 것은 Γ 항의 크기를 제한하는 장치뿐이고, 37.2 에서 고른다.
+- 나머지는 F2b 와 같다: recipe (mid4 목록, clip 13, 자기 출력 7 step, q 와 p 의 loss 항, lr 5e-5 warmup 611 뒤 cosine, 61,170 step, batch 8, fp32, gradient clip, checkpoint 다섯), data, token, KDK 의 차례 (둘째 kick 은 (q′, p_half), 18절), 처음 weight (g 와 C 는 0, W 는 기본 초기화, 나머지는 PT-B 의 seed 0 규칙), 평가. seed 0. card 는 RTX 3090 Ti (GPU 0, F2b 와 같음).
+
+장치 셋:
+
+| # | 장치 | 정의 (값 전) |
+|---|---|---|
+| 1 | 출력 제한 | Γ 대신 c · tanh(Γ ÷ c) 를 쓴다 (성분마다). c 는 data 칸이다: 학습 split 의 범위 안 clip 에서 `default_rng(0)` 으로 고른 2,000 개의 실제 p (`p_interp_series`, 표준화 token 공간) 의 한 model step 의 변화 \|p_{t+1} − p_t\| 를 모든 성분, token, t 에 걸쳐 모은 분포의 99.9 번째 분위수. 평가 file 과 범위 밖 값은 쓰지 않는다. c 와 목록의 sha 를 학습 전에 `runs/ptc_mech/f2c_s0/c.json` 에 적고 Engineer 가 V 한다 |
+| 2 | 무게를 천천히 올림 | Γ 항에 무게 λ(t) 를 곱한다: step 611 (warmup 끝) 까지 0, step 12,234 (전체의 20 %) 까지 직선으로 1, 그 뒤 1. checkpoint 다섯 (53,014 이후) 에서는 λ = 1 이라 평가하는 꼴은 F2b 와 같은 꼴이다. C 의 처음 weight 는 F2b 와 같이 0 이다 |
+| 3 | 속도 표준화와 spectral norm | Γ 에 넣는 v 를 ṽ = v ÷ σ_v 로 바꾼다. σ_v 는 장치 1 과 같은 2,000 clip 의 실제 p 의 성분마다 표준편차 (처음 state 에서 quadratic T 의 v 는 p 와 같다). W 와 C 의 Linear 에 spectral norm 을 넣는다 (`torch.nn.utils.parametrizations.spectral_norm`, power iteration 1) |
+
+### 37.2 Which devices (값 전, 진단의 결과로 고르는 규칙)
+
+- 기본: 장치 1 과 2 를 함께 쓴다. 까닭: 발산이 warmup 안의 step 200 에서 났고 (학습 처음의 흐름), Engineer 의 읽기는 위로 묶이지 않은 힘이다. 장치 1 은 힘의 크기를, 장치 2 는 처음의 흐름을 막고, 둘 다 평가하는 꼴을 F2b 의 함수 꼴에서 벗어나게 하지 않는다 (장치 1 은 \|Γ\| < c 에서 거의 같은 값이다).
+- 진단으로 장치 3 을 더하는 규칙: 진단의 기록에서 처음 유한하지 않은 step 의 앞 50 step 동안
+  - \|v\| 가 처음 값 (step 1–10 의 평균) 의 10 배를 넘은 step 이 \|C(h)(Wv)²\| 가 처음 값의 10 배를 넘은 step 보다 이르면 (속도가 먼저 커짐), 장치 3 을 더한다.
+  - 그렇지 않으면 (Γ 항이 먼저 커짐, grad norm 이 먼저 커짐, 둘이 같은 step) 기본으로 간다.
+  - 진단이 F2c 의 학습 시작 전에 끝나지 않거나, 200 step 안에서 유한하지 않은 값이 다시 나오지 않으면 기본으로 간다.
+- V-bench-F2c (학습 전): 고른 장치로 500 step bench 를 λ = 1 로 고정해서 (장치 2 를 끄고) 한다. loss 가 유한하지 않으면 장치 3 을 더해 bench 를 한 번 더 한다. 그것도 유한하지 않으면 F2c 를 하지 않고 Lab 에 알린다 (F2c 는 "하지 않음 (bench 발산)").
+- 학습 발산: F2c 의 학습이 유한하지 않으면 5.2 의 법으로 gate 를 넘지 못한 것으로 센다. 다시 하지 않는다.
+- 고른 장치와 그 까닭 (진단의 어느 줄인지) 을 run 기록과 판정 문장에 적는다.
+
+### 37.3 What is recorded about the limit
+
+checkpoint 다섯마다, 평가의 one step 과 rollout 에서 Γ 항이 낸 값 (장치 1 의 tanh 전의 값 Γ_raw) 을 모은다.
+
+| 양 | 정의 |
+|---|---|
+| 크기 | \|Γ_raw\| ÷ c 의 중앙값과 99 번째 분위수. 범위 안 (1.00, 0.60, 1.60 배) 과 4.2 배를 따로 |
+| 제한에 닿은 비율 s | \|Γ_raw\| > 2c 인 성분의 비율 (tanh(2) = 0.96, 출력이 제한에 거의 붙은 칸). 범위 안 s_in, 4.2 배 s_out. checkpoint 다섯의 중앙값 |
+| 힘에서 Γ 항의 비 | 같은 kick 에서 \|λ c tanh(Γ_raw ÷ c)\| ÷ (\|∇V\| + \|g\| + \|λ c tanh(Γ_raw ÷ c)\|) 의 중앙값 (서술, Γ 항이 힘에서 얼마나 큰지) |
+
+- 장치 1 을 쓰지 않으면 크기만 c 에 견주어 적고, s 는 "제한 없음" 이다.
+- 문턱 (값 전):
+  - s_in ≤ 0.01: 범위 안에서 제한에 거의 닿지 않았다. F2c 를 F 의 엄격한 꼴 (이차 형식) 의 시험으로 읽는다.
+  - s_in > 0.01: 범위 안에서 제한에 자주 닿았다. F2c 는 "크기를 자른 꼴" 의 시험이고 엄격한 꼴의 시험으로 읽지 않는다 (37.4 의 "가르지 못함 (제한에 닿음)").
+  - s_out > 0.05: 4.2 배에서 제한이 힘을 잘랐을 수 있다. 14.3 의 덧붙이는 말 ("범위 밖의 이득까지 맞음" 등) 을 F2c 로 내지 않고 "범위 밖은 제한에 닿음" 으로 적는다.
+
+### 37.4 The new F reading with F2c in the strict-form slot
+
+14.3 의 F 판정은 F2b 로 낸 값을 바꾸지 않는다. 같은 표를 F2b 대신 F2c 로 한 번 더 읽어 나란히 적는다 ("F (F2c 의 읽기)").
+
+| F (F2c 의 읽기) | 조건 |
+|---|---|
+| 남는다 (크기를 제한한 이차 형식) | F1 의 cloth mid4 가 "크게 더한다", F2c 가 gate (mid4 6.1 과 32–33절의 V-frame, 다섯 가운데 넷) 를 넘음, s_in ≤ 0.01, 14.4 의 예측이 있는 실험 가운데 읽은 것이 모두 맞음 |
+| 넓은 꼴만 남는다 | F2a 는 gate 를 넘고 F2c 는 넘지 못함. 나머지는 "남는다" 와 같음 |
+| 거짓 | F1 의 cloth mid4 가 "속도 항이 작다", 또는 F2a 와 F2c 가 모두 gate 를 넘지 못함, 또는 14.4 의 예측과 반대 쪽인 표시가 남 |
+| 가르지 못함 (제한에 닿음) | F2c 가 gate 를 넘었지만 s_in > 0.01 |
+| 가르지 못함 | 그 밖. F2c 를 하지 않음 (bench 발산) 도 여기 |
+
+- "남는다" 의 문장: "속도의 이차 형식으로 쓴 힘이, 크기를 범위 안 실제 변화의 99.9 번째 분위수로 묶고 무게를 천천히 올리면 범위 안을 맞춘다 (seed 하나, 예비, 장치 <고른 것>)". 장치 3 을 썼으면 "속도를 표준화하고 spectral norm 을 넣은 꼴" 을 붙인다.
+- 4.2 배의 덧붙이는 말 (14.3) 은 F2c 가 gate 를 넘고 s_out ≤ 0.05 일 때만 F2c 로 낸다.
+- 16.2b (F2 와 T1 을 함께 읽음) 와 34절 (LG 와 F2 의 견줌) 은 F2a 와 F2b 로 쓴 규칙이다. F2c 는 그 두 표에 넣지 않고, F2c 의 결과는 그 옆에 서술로 적는다.
+
+### 37.5 Checks
+
+| Check | 통과 | 넘지 못하면 |
+|---|---|---|
+| V-reduce-F2c | (가) λ = 0 이거나 C = 0 이면 F2c 의 한 step 이 같은 weight 의 F2b 의 C = 0 판과 bit 같다. (나) 장치 3 이 없고 c 를 10⁶ 으로 놓으면 F2c 의 한 step 이 F2b 와 상대 1e-6 안 | 고친다 |
+| V-c | c.json 의 c 가 학습 split 의 범위 안 clip 에서만 나왔다 (목록 sha, 평가 file 과 겹침 없음) | 고친다 |
+| V-ramp | λ(t) 가 step 0, 611, 6,422, 12,234, 61,170 에서 0, 0, 0.5 (상대 1e-3 안), 1, 1 이다 | 고친다 |
+| V-pair-F2c | F2c 의 config 가 F2b seed 0 의 config 와 37.1 의 장치 칸과 시각만 다르다. 처음 weight 가 bit 같다 (spectral norm 의 parameter 를 빼고) | 고친다 |
+| V-bench-F2c | 37.2 | 37.2 대로 |
+| V-frame | 32–33절 | 그 절대로 |
+
+### 37.6 Cost and order
+
+- 학습 시간은 F2b 의 어림과 같다 (RTX 3090 Ti 에서 12–17 시간, 14.5). tanh 와 무게는 비용이 작다. spectral norm 은 Linear 마다 power iteration 한 번이 더해진다. GPU memory 는 F2b 의 어림 (6–16 GiB) 안이다.
+- 줄: GPU 0 의 R1, R1b 뒤, R2 와 LG 앞 (Lab 의 권고를 받는다). 까닭: F2c 는 F 의 판정에 들어가는 행이고 R2 (recipe split 의 서술) 와 LG (H-LG) 보다 이 설계의 핵심 판정에 가깝다. F2b 의 진단은 E6 뒤 (10:45–11:00Z) 에 GPU 0 에서 돌아, F2c 의 장치 고름 전에 끝난다.
+- c 의 계산은 CPU 일이다 (2,000 clip 의 p, `CUDA_VISIBLE_DEVICES=` 로).
+
+### 37.7 Limits added
+
+19. 크기의 제한이 결과를 바꿨을 수 있다. 특히 c 는 범위 밖에서 힘을 자를 수 있다 (s_out 으로 본다).
+20. c 는 p 의 변화로 정했다. PT-B 는 s 와 L 을 배워 학습 뒤의 v 와 p 의 단위가 처음 state 와 다르다. c 의 뜻 (범위 안 실제 변화의 99.9 %) 은 처음 state 의 단위에서만 맞다.
+21. 장치 2 의 무게 0 구간 (step 611 까지) 에서 F2c 는 Γ 가 없는 판 (g 만) 으로 배운다. 처음의 흐름이 F2b 와 다르다.
+22. 장치 3 을 쓰면 Γ 의 함수 꼴이 F2b 보다 좁다 (Lipschitz 의 제한). 그때 판정 문장에 그 꼴을 적는다.
+
+### 37.8 Predictions (Designer, 37.0 의 단서를 본 뒤, Analyst 가 기록한다)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 37 | F2c 가 발산하지 않고 끝난다 | 75 % |
+| 38 | F2c 가 gate (V-frame 포함) 를 넘는다 | 20 % |
+| 39 | gate 를 넘었다면 s_in ≤ 0.01 | 60 % |
+| 40 | F (F2c 의 읽기) 가 "남는다" | 8 % |
+
+- 까닭: 크기를 묶으면 발산은 대개 막힌다. 그러나 dissipative 의 F (위치만의 힘과 감쇠) 는 G3 에서 0 / 5 였고, 이 꼴도 같은 KDK 의 1 step 이다. F1 의 cloth mid4 표시는 모른다.
+
+### 37.9 Requests added
+
+- Coder: F2c (F2b 의 code 를 고치지 않고 부르는 새 file, 장치 셋을 설정으로 켜고 끔), c.json 의 계산 (CPU), 37.3 의 양을 평가에 더함, 37.5 의 시험. 값 전에 알릴 것: parameter 수, 장치 3 의 parameter 의 수와 처음 weight 의 뽑기 차례.
+- Engineer: 기준에 37절, 진단의 기록에서 37.2 의 세 줄 가운데 어느 줄인지를 읽어 Coder 와 Hardware 에 알림 (진단의 값은 서술).
+- Hardware: 37.2 의 V-bench-F2c, 37.6 의 줄.
+- Analyst: 예측 37–40 의 기록, 봉인 script 에 37.3 의 문턱과 37.4 의 읽기, F2c 의 V-frame 의 둘째 눈 셈.
+
+## 38 The diagnostic rule of 37.2, fixed (2026-12-08T08:19:25 UTC, Engineer 의 물음 셋, F2b 진단 전, 새 run 의 값 전)
+
+1–37절의 판정, 문턱, 예측은 바뀌지 않는다. 37.2 의 진단 규칙 (장치 3 을 더하는 조건) 을 이 절의 줄로 바꿔 읽는다.
+
+- 고치는 까닭 (Engineer 의 지적): F2b 는 C 가 0 에서 시작해 step 1 의 Γ 가 정확히 0 이고, step 2–10 의 Γ 도 warmup 의 작은 lr 로 움직인 아주 작은 값이다. 37.2 의 "처음 값 (step 1–10 평균) 의 10 배" 는 학습이 안정해도 몇 step 안에 넘어, 규칙이 거의 늘 "Γ 가 먼저" 로 간다. 37.2 를 쓸 때 이것을 보지 못했다.
+- 두 사건 (진단의 step 마다 기록, 모든 force 호출 (kick 둘 × rollout) 의 최대):
+  - 속도의 사건 k_v: max\|v\| 가 step 1 의 max\|v\| 의 10 배를 처음 넘은 step. step 1 의 v 는 실제 data 의 p 에서 나와 0 이 아니다.
+  - Γ 의 사건 k_Γ: max\|C(h)(Wv)²\| 가 1 (표준화 token 의 단위) 을 처음 넘은 step. 고정 값 1 은 C 의 처음 값 0 과 상관없고, c.json 이 진단 전에 없어도 쓸 수 있다.
+- 규칙: 처음 유한하지 않은 step k 보다 앞에서 (step 1 … k − 1)
+  - k_v 가 있고 k_v < k_Γ 이면 (k_Γ 가 없을 때 포함) 장치 3 을 더한다.
+  - 그 밖 (k_Γ ≤ k_v, k_Γ 만 있음, 둘 다 없음) 이면 기본 (장치 1 과 2) 이다.
+  - 진단이 F2c 의 장치를 정할 때까지 끝나지 않거나, 진단이 유한하지 않은 값을 다시 내지 않으면 기본이다 (37.2 와 같음).
+- 창: 37.2 의 "앞 50 step" 은 쓰지 않는다. step 1 … k − 1 의 전체를 본다. k 가 작아도 (60 이하 포함) 같은 법이다 (Engineer 의 물음 3).
+- 최대와 rms: 최대를 쓴다 (Engineer 의 물음 2). 발산은 최대에서 먼저 보인다. rms 는 서술로 적는다.
+- \|∇V\|: 규칙에 쓰지 않는다. 진단의 새 판은 필요 없다.
+- k_v, k_Γ, k 와 고른 장치를 run 기록과 판정 문장에 적는다.
+
+## 39 Device 3: the spectral norm as a cap at 1 (2026-12-08T08:21:50 UTC, Coder 의 물음, 새 run 의 값 전)
+
+1–38절의 판정, 문턱, 예측은 바뀌지 않는다. 37.1 의 장치 3 의 "spectral norm 을 넣는다" 를 이 절의 줄로 바꿔 읽는다.
+
+- 문제 (Coder): `torch.nn.utils.parametrizations.spectral_norm` 은 weight 를 power iteration 의 σ 로 나눈다. C 의 처음 weight 는 0 이라 σ = 0 이고, 첫 step 부터 0 ÷ 0 이 된다.
+- 정함: W 와 C 모두 weight ÷ max(σ, 1) 로 쓴다 (Coder 의 안 (가) 를 W 에도 쓴다). σ 는 같은 power iteration (한 번, u 의 처음 값은 무작위, 학습하지 않는 buffer) 으로 낸다. 0 벡터의 정규화는 F.normalize 의 eps 로 0 을 낸다 (나눗셈이 유한하다).
+  - 뜻: spectral norm 을 1 이하로 묶는다 (Lipschitz 의 위 끝). σ ≤ 1 인 weight 는 바뀌지 않는다.
+  - W 에도 같은 꼴을 쓰는 까닭: torch 의 spectral_norm 은 σ 를 정확히 1 로 맞춰 처음의 W 의 크기를 바꾼다. 같은 꼴을 쓰면 두 행렬이 같은 제한을 받고, σ ≤ 1 이면 처음의 W 가 F2b 와 같다.
+- 처음 weight 와 뽑기 차례 (Coder): PT-B 의 parameter → F2b 의 head (g, C, W) → 장치 3 의 u (W 먼저, 그다음 C). 장치 3 이 없으면 u 를 뽑지 않아 F2b 와 같은 weight 다. 장치 3 의 학습하는 parameter 는 0 개다.
+- V-cap (37.5 에 더함): (가) C = 0 에서 장치 3 의 출력이 유한하고 0 이다. (나) σ > 1 인 작은 무작위 행렬에서 출력의 spectral norm 이 1 과 상대 1e-3 안 (power iteration 한 번의 오차를 넘는 차는 test 에서 iteration 을 늘려 본다). (다) σ < 1 이면 출력이 입력과 bit 같다.
+- 한계 22 (37.7) 에 붙임: 장치 3 은 spectral norm 의 정규화가 못 되고 위 끝의 제한이다.
+
+## 40 Device 3: keep u when the iteration gives a zero vector (2026-12-08T08:24:56 UTC, Engineer 의 지적, 새 run 의 값 전)
+
+1–39절의 판정, 문턱, 예측은 바뀌지 않는다. 39절의 power iteration 의 줄을 이 절로 고친다.
+
+- 문제 (Engineer): power iteration 이 forward 마다 u buffer 를 갱신하면, C = 0 인 첫 forward 에서 v = normalize(Cᵀu) = 0, u = normalize(Cv) = 0 이 되어 u 가 0 벡터로 바뀐다. 그 뒤 C 가 0 이 아니게 되어도 iteration 은 0 을 낸다. σ 어림이 늘 0 이라 C 는 학습 내내 제한을 받지 않는다. 39절의 "0 벡터의 정규화는 eps 로 0 을 낸다" 가 이 문제를 만들었다.
+- 정함: 한 iteration 에서 정규화 전의 \|Cᵀu\| 나 \|Cv\| 가 1e-12 이하이면 그 forward 에서는 u (와 v) 를 갱신하지 않고 앞의 값을 쓴다. 다시 뽑지 않는다 (뽑기 차례가 바뀌지 않는다). σ 는 그 forward 에서 0 으로 놓고 weight ÷ max(σ, 1) = weight 다 (C = 0 이면 출력 0). W 에도 같은 규칙을 쓴다.
+- V-cap 에 (라) 를 더한다: C = 0 에서 forward 를 다섯 번 한 뒤 C 를 σ > 1 인 무작위 행렬로 바꾸면, u 가 0 벡터가 못 되고 (norm 1), 열 번의 forward 안에 출력의 spectral norm 이 1 과 상대 1e-2 안이다.
+
+## 41 The test matrices of V-cap (2026-12-08T08:26:47 UTC, Engineer 의 계산, 새 run 의 값 전)
+
+1–40절의 판정, 문턱, 예측은 바뀌지 않는다. 39절의 V-cap (나) 와 40절의 (라) 의 시험 행렬을 정한다.
+
+- 까닭 (Engineer 의 계산): 무작위 u 에서 power iteration 열 번 뒤의 출력 spectral norm 이 Gaussian 24,576 × 394 에서 1.034, 1.037, 384 × 394 에서 1.021, 1.024 였다. 큰 무작위 행렬은 위의 특이값이 서로 가까워서, code 가 맞아도 1e-2 안에 들지 못한다. 39–40절의 시험은 code 의 잘못과 iteration 의 느림을 가르지 못했다.
+- 시험 행렬: M = U diag(3, 1, 0.5, 0.25, …) Vᵀ (특이값은 3 다음부터 반씩 줄임). U, V 는 `default_rng(0)` 의 Gaussian 행렬을 QR 로 낸 직교 행렬이다. 크기는 64 × 48 (특이값 48 개) 이다. 첫 특이값과 둘째의 비가 3 이라 iteration 이 빨리 모인다.
+- (나): M 에서 출력의 spectral norm 이 1 과 상대 1e-3 안 (forward 를 열 번 하며 iteration 을 열 번 한 뒤).
+- (라): C = 0 에서 forward 를 다섯 번 한 뒤 C 를 M 으로 바꾸면 u 의 norm 이 1 이고, 열 번의 forward 안에 출력의 spectral norm 이 1 과 상대 1e-2 안.
+- 실제 꼴 (C 는 24,576 × 394, W 는 64 × 384) 의 무작위 행렬에서 낸 값은 문턱 없이 서술로 적는다.
+- 한계 22 (37.7) 에 붙임: 학습에서 u 는 step 사이에 갱신되어 몇백 step 뒤에는 첫 특이값을 따라가지만, 처음 수백 step 은 어림 σ̂ 가 실제 σ₁ 보다 작아 실제 spectral norm 이 1 을 조금 넘을 수 있다 (Engineer 의 계산에서 열 번 뒤 1.02–1.04).
+
+## 42 Exposure before values: E1 test output (2026-12-08T09:06:06 UTC, Lab 의 알림, E1 의 판정 run 의 값 전)
+
+1–41절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절은 노출을 기록하고 E1 의 규칙을 고정한다.
+
+- 무엇: Coder 가 E1 의 code 를 CPU 에서 episode 하나로 시험하면서, C seed 0 과 B seed 1 의 LS 와 P 값을 화면에 찍었다. set 셋마다 row 0 하나의 값이다. 판정에 쓰는 전체 run 의 값이 아니다.
+- 누가 보았나: Coder 와 Lab. Designer 는 보지 않았고, 이 절에도 값을 적지 않는다. Analyst 와 Engineer 가 보았는지는 Lab 의 알림에 없다.
+- 언제: 2026-12-08, 이 절을 쓰기 전 (Lab 의 알림을 2026-12-08T09:06:06 UTC 에 받음. 본 시각은 Coder 의 기록을 따른다).
+- E1 의 규칙 고정: E1 의 판정 규칙은 이 시각의 판 (4.2 와 13.3, 그리고 그 뒤 절의 E1 에 관한 줄) 으로 고정한다. 앞으로 E1 의 규칙을 바꾸면 "값 뒤의 변경" 으로 적고, 바꾼 까닭과 바꾸기 전의 규칙으로 낸 판정을 함께 적는다.
+- result 에 붙이는 단서: E1 의 판정 문장에 "Coder 와 Lab 이 판정 run 전에 C seed 0, B seed 1 의 episode 하나 값을 보았다 (규칙은 그 전에 고정됨)" 를 붙인다.
+
+## 43 Who saw the E1 test output (2026-12-08T09:08:00 UTC, Lab 의 알림, E1 의 판정 run 의 값 전)
+
+1–42절의 판정, 문턱, 예측은 바뀌지 않는다. 42절의 "Analyst 와 Engineer 가 보았는지는 Lab 의 알림에 없다" 를 이 줄로 바꿔 읽는다.
+
+- Analyst 는 E1 의 시험 값을 보지 않았고, 묻지 않으며, 다른 세션의 기록도 열지 않는다고 Lab 에 알렸다.
+- Engineer 는 Coder 의 E1 시험 출력을 보지 않았다고 Lab 에 알렸다 (Engineer 의 기록 54절).
+- Designer 도 보지 않았다 (42절).
+- 값을 본 세션은 Coder 와 Lab 둘이다. 판정을 쓰는 Designer 와 봉인 읽기를 쓰는 Analyst, 기준을 쓰는 Engineer 는 보지 않았다.
+
+## 44 More rows on the outside RTX PRO 6000, and card differences ignored (2026-12-08T09:13:26 UTC, 사용자의 말 둘 (Lab 이 전함), Lab 의 부탁, 새 run 의 값 전)
+
+1–43절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절은 바깥 card 로 보낼 행과 차례를 정하고, 사용자의 결정으로 바뀌는 card 의 줄을 적는다.
+
+### 44.0 The user's decisions
+
+- "pro 6000 계속 쓸 수 있으니까 실험 더 던지자": E5 를 돌려 준 팀원의 RTX PRO 6000 (96 GB, Blackwell, torch 2.7.1+cu128) 을 앞으로도 쓴다.
+- "card 차이는 그냥 무시해": 바깥 card 에서 학습한 행은 이 머신의 행과 똑같이 판정에 넣는다. card 와 torch 의 판은 20.2 대로 run 기록에만 남긴다. card 대조 행과 섞인 card 의 견줌 규칙은 두지 않는다.
+
+### 44.1 Card lines that this decision changes (그 절은 고치지 않고 이 줄로 바꿔 읽는다)
+
+| 절 | 바뀌는 줄 | 바꿔 읽기 |
+|---|---|---|
+| 16.4 (차례) | "card 종류가 칸 사이에서 다를 수 있다 (한계)" | 한계로 세지 않는다. card 는 run 기록에만 |
+| 20.3 V-out-init | 처음 weight 가 다르면 판정에 "처음 weight 가 이 머신의 seed 0 과 다름" 을 붙임 | 붙이지 않는다. 처음 weight 의 sha 의 같음과 다름은 run 기록에만 |
+| 20.4 | 판정 문장에 "E5 는 <card> 에서 학습했다 (torch <판>)" 를 붙임 | 붙이지 않는다. run 기록에만 |
+| 20.4 | 한계 17 (바깥 card 의 행은 card, torch, 난수 차례가 다름) | 한계에서 뺀다 |
+| 20.5 | 두 판의 표시가 다르면 "다른 card 판은 X" 를 판정 문장에 붙임 | "같은 recipe 의 다른 run 은 X" 로 적는다 (card 라는 말을 쓰지 않는다). 판정에 쓰는 판을 고르는 법 (먼저 끝나 확인을 넘은 판, 값 전에 file 시각으로) 은 바뀌지 않는다 |
+| 28 | R2 seed 0 의 단서 "A100 에서 학습하고 RTX 3090 Ti 에서 평가" | 붙이지 않는다. run 기록에만 |
+| 34.4 | super 3060 의 길에서 "card 와 torch 를 판정 문장에" | run 기록에만 |
+
+- 바뀌지 않는 것: 20.1 (recipe 의 칸: seed, batch, 정밀도, step, 학습 목록, code 의 sha), 20.3 의 V-out-recipe, V-out-token, V-out-ckpt. 이 셋은 card 와 상관없이 recipe 와 data 의 같음을 보는 확인이다. 평가는 6.1 대로 이 머신의 RTX 3090 Ti 에서 한다 (측정 도구를 하나로 한다).
+- 정밀도: fp32 행 (PT 류, E3, E6, R 행, LG, F2, F2c, T1) 을 바깥 card 에서 돌릴 때는 TF32 를 끈 fp32 다 (`torch.backends.cuda.matmul.allow_tf32 = False`, `torch.backends.cudnn.allow_tf32 = False`). 이것은 20.1 의 정밀도 칸이다. B 류 (E5, E4) 는 B 와 같은 TF32 와 bf16 이다.
+
+### 44.2 Rows to send outside, in order
+
+근거: Hardware 의 행별 어림 (2026-12-08, 로컬 queue 의 시각과 bench 의 memory) 과 Lab 의 제안. 바깥 card 는 한 번에 한 행을 학습하고, 한 행이 끝나야 다음 행을 받는다.
+
+| 차례 | 행 | 까닭 | 시작 조건 |
+|---|---|---|---|
+| 1 | F2c | 12–17 시간, F2b 의 bench 가 200 step 에 17.36 GiB. 로컬이면 GPU 0 을 12-09 오전까지 차지해, 3090 Ti 에서만 하는 F2a 와 E4 의 평가가 그 뒤로 밀린다. 밖으로 가면 그 평가가 F2a 가 끝난 뒤 (어림 19:15Z) 곧 돈다 | 38절로 장치가 정해지고 (F2b 진단 뒤) V-bench-F2c 를 넘은 때 |
+| 2 | LG | 로컬 어림 30–55 시간 (48 시간 규칙 안), memory 가 PT-B 의 1.5–2.5 배라 24 GB 를 넘을 수 있다 | 34.4 의 r 의 bench 를 바깥 card 에서 한다 |
+| 3 | T1-q8 | 24–48 시간, 22 GiB 까지 | 16.3 의 m 의 bench 를 바깥 card 에서 한다. T1 code 의 통과 |
+| 4 | T1-p8 | 24–48 시간, 22 GiB 까지 | T1-q8 과 같은 m (16.3) |
+| 5 | E3 seed 1 | V 의 핵심 행의 둘째 seed (44.3) | 1–4 뒤 |
+| 6 | E6 seed 1 | R 의 핵심 행의 둘째 seed (44.3) | 5 뒤 |
+
+- 로컬에 남는 행: R1, R1b, R2 (seed 0 평가와 seed 3 의 두 arm), E4, T1-q1, 그리고 모든 평가와 V-frame 의 frame. 평가는 6.1 대로 이 머신의 RTX 3090 Ti 다.
+- 차례 1 의 F2c 가 장치의 고름이나 V-bench 에서 늦어지면, 바깥 card 는 기다리지 않고 LG 를 먼저 받는다. 그때 F2c 는 LG 다음이다. 고른 차례와 그 까닭을 run 기록에 적는다.
+- 로컬 GPU 가 바깥 card 보다 먼저 비면, 5–6 의 seed 행을 로컬에서 먼저 시작해도 된다 (한 행을 두 곳에서 함께 실행하지 않는다).
+- bench 의 card: 16.3 (m) 과 34.4 (r) 의 "이 머신의 card 에서 500 step bench" 는 "그 행을 학습하는 card 에서" 로 바꿔 읽는다. 48 시간 규칙은 바뀌지 않는다. 고른 m 과 r 을 판정 문장에 적는다 (16.3, 34.4 대로).
+- T1 의 m: T1-q1 은 m 이 1 이라 bench 가 없다. T1-q8 과 T1-p8 은 같은 m 을 쓴다 (16.3). 바깥 card 의 bench 로 m 을 정하면 두 칸에 같게 쓴다.
+- 바깥 run 이 host 의 사고로 멈추면 같은 seed 로 한 번 다시 한다 (5.2). 그 자리는 바깥과 로컬 가운데 먼저 비는 쪽이다. 학습 발산은 다시 하지 않는다.
+- 돌려받는 것, 확인, 공개 issue 의 쓰기는 20.2–20.3 과 Coder 의 `OUTSIDE_RUNS.md` 대로다. Coder 가 runner 를 행마다의 recipe 칸 (20.1) 을 읽는 꼴로 넓힌다.
+
+### 44.3 Extra seeds (E3 seed 1, E6 seed 1)
+
+- 판정은 seed 0 으로 낸다 (4.1, 5.2 를 바꾸지 않는다). seed 1 은 같은 표시를 같은 법 (ref 는 같은 세 seed) 으로 내어 seed 0 옆에 적는다.
+- 두 seed 의 표시가 같으면 판정 문장의 "(seed 하나)" 를 "(seed 둘, 같은 표시)" 로 쓴다. 다르면 seed 0 으로 판정하고 "seed 1 은 X" 를 붙인다.
+- 처음 weight 와 batch 차례는 같은 code 의 seed 1 규칙이다 (E3 은 C seed 1 과, E6 은 M seed 1 과 공통 부분이 같다).
+
+## 45 Where the card is recorded, the outside E5, and one correction (2026-12-08T09:15:36 UTC, Lab 의 알림, 새 run 의 값 전)
+
+1–44절의 판정, 문턱, 예측은 바뀌지 않는다.
+
+- card 를 적는 곳: 44.1 의 "run 기록" 은 그 run 의 `run.json`, `env.txt` 와 Engineer 의 기록 (기준 file 55절) 이다. 판정 문장과 result 의 판정 표에는 card 와 torch 의 판을 적지 않는다 (Lab 의 해석과 같다).
+- 바깥 E5: Engineer 가 20.3 의 확인 넷을 모두 통과시켰다 (기준 file 55절). 처음 weight 도 이 머신의 seed 0 과 bit 같다. 판정에는 20.5 로 고른 판을 쓴다.
+- 고침: 44.1 의 표 첫 줄의 "16.4 (차례)" 는 "16.3 (차례)" 다 (그 줄은 16.3 의 차례 줄에 있다).
+
+## 46 How the seed-1 rows enter the verdict sentences (2026-12-08T09:21:04 UTC, Analyst 의 물음, 새 run 의 값 전)
+
+1–45절의 판정, 문턱, 예측은 바뀌지 않는다. 44.3 의 "(seed 둘, 같은 표시)" 를 이 절로 바꿔 읽는다.
+
+- 까닭: 후보의 판정은 여러 행의 표시로 낸다. E4, E5 처럼 seed 가 하나인 행이 같은 후보의 예측에 들어 있으면, 그 후보의 문장 전체를 "(seed 둘)" 로 쓰면 틀린다.
+- 정함: seed 1 의 행 (E3, E6) 은 행마다 붙인다. 그 행이 예측에 들어가는 후보의 문장에 "(E3 seed 1 도 같은 표시)", "(E3 seed 1 은 X)", "(E3 seed 1 은 읽지 않음 (<까닭>))" 꼴로 적는다. F (F2b 의 읽기와 F2c 의 읽기) 도 같다.
+- "(seed 둘, 같은 표시)" 는 그 후보의 예측에 드는 모든 행이 seed 둘이고 두 seed 의 표시가 모두 같을 때만 쓴다. 지금의 행으로는 어느 후보도 이 조건에 맞지 않아 쓰지 않는다.
+- 판정은 seed 0 으로 낸다 (44.3 과 같다).
+
+## 47 F2c devices: the diagnostic choice and the V-bench step (2026-12-08T09:28:46 UTC, Engineer 의 지적 (기록 60절), Lab 의 제안, 새 run 의 값 전)
+
+1–46절의 판정, 문턱, 예측은 바뀌지 않는다. 37.2 와 38절의 장치 고름이 두 단계 (진단, V-bench) 라는 것을 봉인 읽기에 맞춘다.
+
+- 부딪침 (Engineer): 진단 (38절) 이 장치 1, 2 를 고르고 V-bench-F2c 가 유한하지 않아 장치 3 을 더하면, run 의 장치는 진단의 장치와 다르다. 37.2 의 규칙대로 돈 run 이다. 봉인 읽기가 이 다름을 기록 문제로 읽으면 그 run 이 읽히지 않는다.
+- 정함: run 의 장치는 `devices.json` 의 값이다. 진단의 장치 (`f2b_diag_rule.json`) 와 다른 것은 아래 둘이 모두 맞을 때만 허용한다.
+  1. run 의 장치가 진단의 장치에 장치 3 하나를 더한 묶음이다.
+  2. `devices.json` 의 까닭이 37.2 의 V-bench 규칙이고, 진단의 장치로 한 V-bench (λ = 1, 500 step) 의 기록이 있으며 그 loss 가 유한하지 않다.
+- 허용하는 묶음의 기록 (Lab 의 제안): V-bench 단계가 장치 3 을 더하면 규칙 file (`f2b_diag_rule.json` 옆의 bench 기록, Coder 가 이름을 정함) 에 더한 장치, 진단 장치의 bench 의 loss 값과 유한 여부, 37.2 의 규칙 줄을 쓴다. 허용하는 묶음은 "진단의 장치 + 이 기록이 더한 장치" 다. 봉인 읽기는 `devices.json` 을 이 묶음과 견준다. 로컬 run 과 바깥 run 이 같다.
+- 그 밖의 다름 (장치가 빠짐, 장치 3 말고 다른 것이 더해짐, V-bench 의 기록이 없거나 유한함) 은 기록 문제이고, F 의 F2c 읽기는 "읽지 못함 (기록: 장치)" 이다.
+- 판정 문장에 적는 말: "진단은 장치 <진단의 장치>, V-bench 로 장치 3 을 더함". 다름이 없으면 "장치 <장치> (진단)" 이다.
+
 ## Record
 
 - 2026-12-08T02:32:35 UTC: 썼다 (사용자의 말 "Lab에 실험 넘겨", Paper 의 제안, Lab 의 부탁. mid4 후속의 값을 본 뒤, 새 run 의 값 전).
@@ -726,3 +1415,30 @@ Manifold 세션이 보낸 사실 셋 (`notes/manifold_discussion.md` 14절) 에 
 - 2026-12-08T03:28:14 UTC: 18절을 더했다 (Coder 의 F2 알림: parameter 수, F2b 의 W 는 기본 초기화 (Coder 의 안을 받음), 둘째 kick 은 (q′, p_half), collision D-F 와 다른 곳. 새 run 의 값 전). 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `e9d4740ea790529b` 다.
 - 2026-12-08T03:31:26 UTC: 19절을 더했다 (E5 가 GPU 1 에서 CUDA OOM, token 을 memmap 에서 읽는 새 판, GPU 1 의 차례 F2a → E5 → E4 → T1. Lab 의 알림, 새 run 의 값 전). 판정은 바뀌지 않았다. 앞 판은 sha256 `3af0f56eab397ca0` 다.
 - 2026-12-08T03:37:22 UTC: 20절을 더했다 (바깥 card 에서 학습한 행: 바꾸면 안 되는 recipe 칸, 돌려받을 것, 판정에 들기 전의 확인 넷, card 가 다른 행의 단서, 바깥 판과 이 머신의 memmap 판 가운데 판정에 쓰는 것 (먼저 끝나 확인을 넘은 판, 값 전에 file 시각으로 고름). 사용자의 말과 Lab 의 부탁, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `7a94ebcd678c062d` 다.
+- 2026-12-08T03:59:44 UTC: 21절을 더했다 (Coder 의 E4 알림: op conv 꼴, receptive field 13×13, parameter 0.55 배, 자리 embedding 없음. E4 의 결과에 붙일 단서와 E4 의 LS 서술. 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `827daea4b1ea04c9` 다.
+- 2026-12-08T04:04:28 UTC: 22절을 더했다 (V-frame 확인의 조건: 실제 천의 분홍이 두 조각인 frame 이 있어 "모두 1" 을 "code 의 수가 눈으로 센 조각 수와 같음" 으로 바꿈, Coder 의 안 (가). 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `319a4884a5debb91` 다.
+- 2026-12-08T04:09:35 UTC: 23절을 더했다 (22절의 사실 고침: 천 mask 는 주황과 분홍을 함께 잡고 row 9 step 12 의 틈은 두 색의 경계, Engineer 의 눈 세기 20 frame 모두 한 조각. 성분 세기 앞에만 3 × 3 closing 두 번, u 의 측정은 그대로. 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `3d80ef5f033f6493` 다.
+- 2026-12-08T04:11:47 UTC: 24절을 더했다 (V-frame 의 code 확인에 조각난 천의 표본 B 를 더함: LC6-patch PT-B seed 0 e30 의 rollout frame 20 장, Engineer 의 눈 세기, 두 표본을 함께 넘어야 통과, closing 크기를 고치는 법과 자동 부분을 버리는 조건. Lab 의 부탁, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `9e0f2649b69555ff` 다.
+- 2026-12-08T04:20:52 UTC: 25절을 더했다 (표본 B 의 조각난 frame 이 한 장뿐이라 다섯 장까지 더 찾음, Engineer 의 알림, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `bcb767f3f8982e24` 다.
+- 2026-12-08T04:21:55 UTC: 26절을 더했다 (V-frame code 확인에 표본 C: 결과가 나온 PT-B, PT-A run 의 조각난 frame 열 장 안팎, 눈 세기 먼저, A, B, C 모두 통과. 25절의 찾기를 바꿈. Lab 의 결정, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `041245752533d91a` 다.
+- 2026-12-08T04:42:33 UTC: 27절을 더했다 (R1: mid4 의 R-TF, R1b: mid4 의 R-TF-q 로 입력 × 학습 방식의 2 × 2 를 채움, 표시, 후보의 예측 (V, F 는 R1b 대 R1, R 은 R1 대 C 와 R1b 대 E3), V-frame, R2: 아홉 크기 R-TF-q seed 0 의 남은 평가와 새 seed 3 (seed 2 는 다시 하지 않음), card 와 차례 (GPU 0 의 E6 뒤), 예측 24–28. 사용자의 말과 Lab 의 부탁, 새 run 의 값 전). 1–26절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `9532e4466b5ae51e` 다.
+- 2026-12-08T04:52:36 UTC: 28절을 더했다 (R2 seed 0: R-TF-q 와 R-TF 의 다섯씩을 모두 RTX 3090 Ti 에서 평가, A100 의 평가 file 은 V-env 에 씀, Coder 의 안. 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `93670f55380f5fb7` 다.
+- 2026-12-08T05:02:05 UTC: 29절을 더했다 (후보 P, 가짜 복원력: 범위 안으로만 맞춘 크기 probe 의 방향 w 와 V-probe, M1 의 가짜 힘의 w 성분 φ̃ 와 용수철 꼴, M2 의 누적과 u, M3 의 oracle 바꿈과 무작위 대조, 판정 P1–P5, 예측 29–33. 모두 CPU, 저장 checkpoint. 사용자의 말과 Lab 의 부탁, 새 run 의 값 전). 1–28절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `32acc0c5765bdab0` 다.
+- 2026-12-08T05:10:46 UTC: 30절을 더했다 (CPU 의 일은 학습 중 하나씩 8 GB 상한 안에서, 05:05Z 의 E3 와 F2a 의 멈춤은 host 의 사고로 last.pt 에서 다시 시작하거나 처음부터 한 번. Engineer 의 알림, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `6b12eada080a0bf4` 다.
+- 2026-12-08T05:12:41 UTC: 31절을 더했다 (E3 와 F2a 는 같은 seed 로 처음부터 다시 학습 (05:11:00Z, 멈춘 step E3 40,800, F2a 6,200, 실수로 뜬 E3 의 resume run 은 쓰지 않음), 판정 문장의 단서, 앞으로 resume 은 Engineer 의 같음 확인을 넘은 때만. Lab 의 결정과 Hardware 의 기록, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `2c3a3963ac3522cc` 다.
+- 2026-12-08T05:38:02 UTC: 32절을 더했다 (표본 C 에서 자동 성분 세기가 어느 closing 으로도 눈과 맞지 않아 24절대로 자동 부분을 버림. V-frame 은 눈 확인만으로, checkpoint 다섯 모두의 범위 안 세 episode 의 step 6, 9, 12. 한계 18. Engineer 의 기록, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `514601be5739bbed` 다.
+- 2026-12-08T05:39:45 UTC: 33절을 더했다 (V-frame 의 눈 확인을 Engineer 가 먼저, Analyst 가 따로, 둘 다 지표 전에. checkpoint 마다의 통과가 같으면 쓰고 다르면 그 행은 읽지 못함. Lab 의 결정, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `f4e6cdf9d9489b08` 다.
+- 2026-12-08T05:43:45 UTC: 34절을 더했다 (DeLaN 꼴 행 LG: token 마다의 질량 M_i(q) = 대각 + rank 16 + 10⁻³ I, V 는 PT-B 꼴, τ = 위치와 action 의 힘 − 선형 감쇠, Euler–Lagrange 의 가속을 1 step 의 velocity Verlet 로, substep 없음. 판정 H-LG, 예측 34–36, r 의 bench 규칙. 사용자의 말 (Paper 를 거쳐), Lab 의 부탁, 새 run 의 값 전). 1–33절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `68d9e436d489126d` 다.
+- 2026-12-08T05:49:21 UTC: 35절을 더했다 (34.3 의 표에 없는 H-LG 칸: LG 가 넘으면 F2 를 기다리지 않고 남는다, F2 나 T1 을 아직 읽지 못하면 가르지 못함, T1 을 하지 않으면 거짓 (1 step 의 KDK 안에서), LG 를 하지 않으면 판정 없음. Analyst 의 물음, 새 run 의 값 전). 1–34절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `852c5338d7252a16` 다.
+- 2026-12-08T06:20:28 UTC: 36절을 더했다 (LG 의 parameter 수, U 의 처음 값을 0 에서 기본 초기화 × 0.01 로 고침 (U = 0 은 기울기가 0), V-pair-LG 는 C mid4 seed 0 의 config 와 견줌, 둘째 kick 은 (q′, q̇_half) 의 explicit velocity Verlet. Coder 의 알림, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `bb6d5d05cb2f6985` 다.
+- 2026-12-08T08:17:11 UTC: 37절을 더했다 (F2c: F2b 의 꼴에 Γ 항의 크기 제한. 기본은 출력 제한 c·tanh(Γ/c) (c = 범위 안 실제 p 변화의 99.9 번째 분위수) 와 무게 0 → 1 (step 611–12,234), 진단에서 속도가 먼저 커지면 속도 표준화와 spectral norm 을 더함. 제한에 닿은 비율 s_in ≤ 0.01 이면 엄격한 꼴의 시험, s_out > 0.05 이면 범위 밖 덧붙임을 내지 않음. F2b 자리에 F2c 를 넣은 F 의 새 읽기, 예측 37–40, 한계 19–22. 사용자의 말 (Paper 를 거쳐), Lab 의 부탁, 새 run 의 값 전). 1–36절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `3444c3fccf60df4a` 다.
+- 2026-12-08T08:19:25 UTC: 38절을 더했다 (37.2 의 진단 규칙을 고침: 속도의 사건은 max|v| 가 step 1 의 10 배, Γ 의 사건은 max|C(Wv)²| > 1, 유한하지 않은 step 앞의 전체를 보고 k_v < k_Γ 이면 장치 3, 최대를 씀. Engineer 의 물음, F2b 진단 전, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `de14bab1dfa6e292` 다.
+- 2026-12-08T08:21:50 UTC: 39절을 더했다 (장치 3 의 spectral norm 을 W 와 C 모두 weight ÷ max(σ, 1) 의 위 끝 제한으로. C 의 처음 weight 0 에서 0 ÷ 0 을 피함. 뽑기 차례, V-cap. Coder 의 물음, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `8f28a752ab23b998` 다.
+- 2026-12-08T08:24:56 UTC: 40절을 더했다 (장치 3 의 power iteration: 정규화 전 norm 이 1e-12 이하이면 u 를 갱신하지 않음, V-cap (라). Engineer 의 지적, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `55e60c3a188a4452` 다.
+- 2026-12-08T08:26:47 UTC: 41절을 더했다 (V-cap 의 시험 행렬: 64 × 48, 특이값 3, 1, 0.5, …, rng 0 의 직교 U, V. 실제 꼴의 무작위 행렬은 서술. 한계 22 에 처음 수백 step 의 σ̂ < σ₁. Engineer 의 계산, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `1a01b571cc1ceb60` 다.
+- 2026-12-08T09:06:06 UTC: 42절을 더했다 (E1 의 값 전 노출: Coder 의 CPU 시험에서 C s0, B s1 의 LS, P 값, set 마다 row 0 하나를 Coder 와 Lab 이 봄. E1 규칙을 이 판으로 고정, 바꾸면 값 뒤의 변경. Lab 의 알림). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `dc23ffa95b002c90` 다.
+- 2026-12-08T09:08:00 UTC: 43절을 더했다 (E1 시험 값을 본 세션은 Coder 와 Lab 둘, Analyst, Engineer, Designer 는 보지 않음. Lab 의 알림). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `020724dd78b96baa` 다.
+- 2026-12-08T09:13:26 UTC: 44절을 더했다 (사용자의 말 둘: 바깥 RTX PRO 6000 을 계속 씀, card 차이는 무시. card 의 줄 (16.3, 20.3–20.5, 28, 34.4) 을 run 기록에만 남기는 것으로 바꿔 읽음. 바깥 차례 F2c → LG → T1-q8 → T1-p8 → E3 s1 → E6 s1, 한 번에 한 행. bench 는 학습하는 card 에서. 더할 seed 의 읽기. Lab 의 부탁과 Hardware 의 어림, 새 run 의 값 전). 1–43절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `bb0c928600d63e41` 다.
+- 2026-12-08T09:15:36 UTC: 45절을 더했다 (card 는 run.json, env.txt, Engineer 기록 55절에만. 바깥 E5 는 20.3 을 모두 통과, 처음 weight 가 bit 같음. 44.1 의 절 번호 고침 16.4 → 16.3. Lab 의 알림, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `b913a6bf01bba443` 다.
+- 2026-12-08T09:21:04 UTC: 46절을 더했다 (seed 1 의 행은 그 행이 드는 후보의 문장에 행마다 붙임, "(seed 둘, 같은 표시)" 는 후보의 모든 예측 행이 seed 둘일 때만이라 지금은 쓰지 않음. Analyst 의 물음, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `9848362be8d34d9e` 다.
+- 2026-12-08T09:28:46 UTC: 47절을 더했다 (F2c 의 run 장치는 devices.json. 허용하는 묶음 = 진단의 장치 + V-bench 가 더한 장치 3, V-bench 단계가 더한 장치와 bench 값과 규칙 줄을 기록. 그 밖의 다름은 읽지 못함. 판정 문장의 말. Engineer 의 지적, Lab 의 제안, 새 run 의 값 전). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `1923b15b04ef3d11` 다.
