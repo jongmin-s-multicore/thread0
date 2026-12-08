@@ -80,7 +80,7 @@ CUDA_VISIBLE_DEVICES= $DINO_WORK/le-wm/.venv/bin/python -I $DINO_WORK/results/k6
 CUDA_VISIBLE_DEVICES= $DINO_WORK/le-wm/.venv/bin/python -I $DINO_WORK/results/k6_projector/kp_report.py
 ```
 
-K6 weights and evaluations are on Hugging Face ([hanbin5/lehami-phyworld](https://huggingface.co/hanbin5/lehami-phyworld), Part 4). The K6 projector weights and evaluations (`checkpoints/k6_projector/`, `eval/k6_projector/`) are uploading.
+K6 weights and evaluations are on Hugging Face ([hanbin5/lehami-phyworld](https://huggingface.co/hanbin5/lehami-phyworld), Part 4). Uploading: the K6 projector weights, evaluations and tables (`checkpoints/k6_projector/`, `eval/k6_projector/`, `reports/k6_projector/`), and seed 2 of CLS-B, mean-A and mean-B (`checkpoints/lehami/k6_*_s2/`, `eval/k6_*_s2/`, `eval/k6_k0/`; a later check, the verdicts above use seeds 0 and 1).
 
 ## thread0: DINO-WM reproduction (main)
 

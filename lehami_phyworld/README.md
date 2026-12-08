@@ -121,7 +121,8 @@ Each chain runs a start check, a speed bench, the training, the evaluation of bo
 | `reports/`, `videos/` | the reports and the five-panel rollout videos (also at half speed) |
 | Part 2 (uploaded later) | the step-30,000 evaluations and the K0 readout arrays (3.81 GB) |
 | `data/` (Part 3) | the 1,056 evaluation videos converted from PhyWorld (`parabola_eval.h5`, `.npz`, 118 MB), with `data/README.md` (source, CC BY 4.0, changes, hashes) |
-| K6 projector (uploading) | `checkpoints/k6_projector/kp_<arm>_s<seed>/`, `eval/k6_projector/kp_<arm>_s<seed>/` |
+| K6 projector (uploading) | `checkpoints/k6_projector/kp_<arm>_s<seed>/` (config, log, `stats.npz`, `kp_done.json`, weights at 30,000 and 61,170), `eval/k6_projector/kp_<arm>_s<seed>/eval_step61170/` (json), `reports/k6_projector/` |
+| K6 seed 2 (uploading) | `checkpoints/lehami/k6_{cls_armB,mean_armA,mean_armB}_s2/`, `eval/k6_*_s2/eval_step{30000,61170}/`, `eval/k6_k0/` (seed-2 K0 json) |
 | K6 (Part 4) | `checkpoints/lehami/k6_{cls,mean}_arm{A,B}_s{0,1}/` (config, log, `stats.npz`, weights at 30,000 and 61,170), `eval/k6_*/eval_step{30000,61170}/`, `eval/k6_k0/` (K0 readouts, json), `reports/k6_report/`, `videos_7panel/` (the seven-panel rollout videos, also at half speed), `checkpoints/frozen_dinov2/` and `eval/frozen_dinov2/` (the LeWM predictor on frozen DINOv2 CLS, three seeds) |
 
 Paths inside the json files read `$DINO_WORK/...`.
