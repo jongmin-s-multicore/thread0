@@ -39,13 +39,15 @@ In the reports and in `docs/`, the machine's working folder is written as `$DINO
 | `work/results/ptc_split/` | recipe split: teacher-forcing arms R-TF and R-TF-q (`rs_models.py`, `rs_train.py`, `rs_eval.py`, `rs_report_v4.py`), videos code |
 | `work/results/cloth_mid4/` | mid4: inputs (`m4_prep.py`), PT-C training on the mid4 list (`m4_train.py`, seed argument `m4_train_v2.py`), DINO-WM mid4 read again (`m4_dino_eval.py`), the row M (`m4_mmodel_v2.py`, `m4_mtrain_v2.py`, `m4_meval.py`), reports, videos, run scripts |
 | `work/results/cloth_mid2/` | Part 3: the mid2 inputs chosen from the mid4 cache (`m2_prep.py`), the B-mid2 command and checks (`m2_checks.py`), B-mid2 merge and evaluation (`m2_dino_eval.py`), the report (`m2_report_v2.py`; `m2_report.py` is version 1), videos, run scripts (`run_m2_c.sh`, `run_m2_b.sh`, `run_m2_eval_v2.sh`) |
-| `work/results/…` (other folders) | files the code above imports: `lehami_cloth/` (sets, evaluation, analysis), `lehami_lcfs/`, `lehami_phyworld/lh_common.py` (the loss), `video_tools/`, `size_dynamics/videos_onestep/`, `lab/size_law/`, `lab/fixed_token/`, `colab_seeds/`, `rollout_quality/`, `uwm_jepa_phyworld/common.py`, `phyworld/` |
+| `work/results/ptc_mech/` | PT-C mechanism (design `20261208_ptc_mechanism`), training code of the rows so far: E5 (DINO-WM with history 4, `pm_e5.py`; tokens from a disk file, `pm_e5_mm.py`; on a larger outside card, `pm_e5_out.py` and `run_pm_e5_outside.sh`, see [OUTSIDE_RUNS.md](OUTSIDE_RUNS.md)), E3 (PT-C without p, `pm_e3.py`), F2a and F2b (PT-B with a velocity-dependent force, `pm_f2.py`); the inputs E5 reads are in `work/runs/` (the slim checkpoint and the mid4 training list); the design is [docs/20261208_ptc_mechanism/design.md](docs/20261208_ptc_mechanism/design.md) |
+| `work/results/…` (other folders) | files the code above imports: `lehami_cloth/` (sets, evaluation, analysis), `lehami_lcfs/`, `lehami_phyworld/lh_common.py` (the loss), `video_tools/`, `size_dynamics/videos_onestep/`, `lehami_diss/dh_models.py` (the base of F2), `lab/size_law/`, `lab/fixed_token/`, `colab_seeds/`, `rollout_quality/`, `uwm_jepa_phyworld/common.py`, `phyworld/` |
 | `work/thread0-clothsize/` | the DINO-WM files the code needs that differ from `main` or are not on it (branch `hanbin5/cloth-size-exp`, not pushed: commit `c082eb6` plus its uncommitted changes to `repro/colab/predictor_long.py` and `predictor_multi.py`, and `repro/eval/cloth_size_eval2.py`; `repro/colab/ckpt_tools.py` merges the trained DINO-WM states into evaluation checkpoints) |
 
 Notes on the copied files:
 
 - `SHA256SUMS_stage3` and `SHA256SUMS_stage3_v2` in `lc6_patch/` list older versions of `lc6p_report.py`, its test and its README; `SHA256SUMS_stage3_v3` is the version that made the report.
 - Some files have the machine's working folder written in them; see [Paths](#paths).
+- `lehami_diss/` holds only `dh_models.py` (the base of F2). Its `SHA256SUMS` also lists the other files of that folder; check the copy with `SHA256SUMS_branch` (or `sha256sum -c --ignore-missing SHA256SUMS`).
 - `lehami_phyworld/lh_common.py` imports LeWM modules (`jepa`, `module`, `stable_pretraining`) only in functions the cloth code does not call.
 
 ## Setup
@@ -67,8 +69,9 @@ Notes on the copied files:
   - `results/lehami_cloth/lc_eval.py` line 34
   - `results/lehami_cloth/videos/make_cloth_videos.py` line 33
   - `results/uwm_jepa_phyworld/common.py` line 13
-- Data paths written in the code: `results/lehami_cloth/lc_common.py` line 21 (`DATA`, the cloth data root), `results/cloth_mid4/m4_prep.py` line 53 (`CLOTH`), `results/lab/size_law/large_42/ls_common.py` line 30 (`OLD_PAIRS_ROOT`). `ls_common.py` line 31 reads `LS_PAIRS_ROOT`, `lab/fixed_token/ft_common.py` reads `FT_DATA` and `FT_ROOT`.
+- Data paths written in the code: `results/lehami_cloth/lc_common.py` line 21 (`DATA`, the cloth data root), `results/cloth_mid4/m4_prep.py` line 53 (`CLOTH`), `results/lab/size_law/large_42/ls_common.py` line 30 (`OLD_PAIRS_ROOT`). `ls_common.py` line 31 reads `LS_PAIRS_ROOT`, `lab/fixed_token/ft_common.py` reads `FT_DATA` and `FT_ROOT`. `results/ptc_mech/pm_e5.py` line 39 (`DATA`, the data root) reads `PM_DATA`; `run_pm_e5_outside.sh` sets it from `DATASET_DIR`.
 - `results/ptc_split/README_v4.md` line 92 shows the path only in an example command.
+- The slim checkpoint `work/runs/cloth_size/slim/cloth_sim_slim.pt` keeps two paths of the machine in its config: `ckpt_base_path` (`/home/hanbin5/Research/machine/train_runs`) and the data path (`/data/dinowm/data/cloth_sim`). The trainer does not use them: the data root comes from the command (`predictor_long.remap`).
 - The files were not changed, so that their sha256 stays the one the reports record.
 
 ## Runs

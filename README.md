@@ -2,6 +2,8 @@
 
 This branch adds one line of experiments, in [`ptc_cloth/`](ptc_cloth/). Code, the design and result documents, the reports, setup and runs are in [ptc_cloth/README.md](ptc_cloth/README.md).
 
+Some rows of the PT-C mechanism experiment need a GPU with more than 24 GB. [ptc_cloth/OUTSIDE_RUNS.md](ptc_cloth/OUTSIDE_RUNS.md) says how to train one of them on another card and send the result back.
+
 A cloth is moved by an arm, and the world models are trained on four cloth sizes (0.60, 0.80, 1.25 and 1.60 times the base size). Given a cloth of a size outside that range, DINO-WM's predictor tends to move the predicted cloth size back toward the training range. PT-C is a predictor on the same frozen DINOv2 patch tokens: each of the 196 tokens is a state with a momentum, and a transformer predicts their change. The question is whether PT-C keeps the out-of-range size better than DINO-WM trained on the same four sizes, and whether the gain comes from PT-C's training recipe or from its form. For the second part a row M was trained: DINO-WM's own ViT predictor with PT-C's training recipe (standardised tokens, a self-fed 7-step loss, 61,170 steps, lr 5e-5 with cosine decay, batch 8, fp32, dropout 0).
 
 ![Rollout at 4.2x, step 12](assets/ptc_cloth_a420_step12.png)

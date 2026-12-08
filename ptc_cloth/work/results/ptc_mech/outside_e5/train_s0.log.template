@@ -1,0 +1,1 @@
+train: 3800 episodes, 209000 slices, tokens 17.3 GB on cuda:0, 17.3 GB on cpu
