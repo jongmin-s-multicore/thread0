@@ -1,0 +1,16 @@
+{
+ "file": "/home/hanbin5/Research/machine/data_ssd/cloth_mid4/token_stats.npz",
+ "sha256": "29ad454f6fe6a6ec7ba8e8e0793211546fe869bc17b3c237245673d34b798ef7",
+ "frames": 247000,
+ "token_rows": 48412000,
+ "accumulation": "float64 sums of float16 values, population std",
+ "mean_token": "float16 -> float32, mean over 196 positions, then float64",
+ "cache_index_sha256": "af8deff4a9dc4dfad25fcc28c44a52331ea0722582d4ea3b49e5797453c29f2b",
+ "cache_tokens_shape": [
+  247000,
+  196,
+  384
+ ],
+ "seconds": 981.6,
+ "code_sha256": "f6ce52168723a56acc58d85679f6f4e0b1442d783bf9b3a052b8ec8ce32dfe7d"
+}

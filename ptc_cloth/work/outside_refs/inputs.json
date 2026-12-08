@@ -1,0 +1,18 @@
+{
+ "sha256": {
+  "index.json": "af8deff4a9dc4dfad25fcc28c44a52331ea0722582d4ea3b49e5797453c29f2b",
+  "train_actions.npy": "9c21bd6776e7c7052bcefdbbb01b32f95534476a50a79528c89b4783b5ad0589",
+  "mid4_actions.h5": "f14c3f49cc30681dd39f255a53395c3b9551c3b647edbca0bb4fd80abdaf0af9",
+  "mid4_actions.json": "487cbeda531e1e372a7009317a3e15cf3f965b473ff69828c1f759202f14521d",
+  "token_stats.npz": "29ad454f6fe6a6ec7ba8e8e0793211546fe869bc17b3c237245673d34b798ef7",
+  "token_stats.npz.json": "0960c49edb67d1c7152376ea0604ee92829e8fda3826f0e6dc085d9f86af4695",
+  "f2c_c.json": "e4ac24abaa2bb2afbf5c28ef80ebae5775f8b646888cf86b6cdbb64a80456090",
+  "F2c_s0_ref_config.json": "04503caa97054ed0a666ad76d850e9f9be0f6e966b0c6821114783c6107a5cf6",
+  "LG_s0_ref_config.json": "8a3fd94e1f265f9bd69c614957bf8ba0e0b9c95a39503552af57631411a9c553",
+  "T1p8_s0_ref_config.json": "16fe4f8ea58ff0ae4e6eac813ad564fa7bd86a208a4ce33a8aec0bbf4440a4b7",
+  "E3_s1_ref_config.json": "951ba44df22da012782d185f3e0f36afcdcc96a616243e22cdfd08f14bc9aca7",
+  "E6_s1_ref_config.json": "0838a8664c8b061ed5608140587c4ad8d19f3ea6b65fe7a8eebdcfdab0aca0ac"
+ },
+ "from": "this machine",
+ "utc": "2026-12-08T09:28:14Z"
+}

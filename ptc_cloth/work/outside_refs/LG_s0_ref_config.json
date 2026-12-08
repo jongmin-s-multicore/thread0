@@ -1,0 +1,92 @@
+{
+ "kind": "PT",
+ "arm": "C",
+ "seed": 0,
+ "batch": 8,
+ "clip": 13,
+ "self_fed": 7,
+ "steps": 61170,
+ "ckpt_steps": [
+  53014,
+  55053,
+  57092,
+  59131,
+  61170
+ ],
+ "lr": 5e-05,
+ "wd": 0.001,
+ "clip_norm": 1.0,
+ "sched": "step (lh_common.lr_at)",
+ "precision": "fp32",
+ "sigreg_weight": 0,
+ "momentum_weight": 1.0,
+ "clips": 19000,
+ "train_clips": 17100,
+ "val_clips": 1900,
+ "starts": 5,
+ "frameskip": 5,
+ "max_clips": 0,
+ "action_pairing": {
+  "episodes": 3800,
+  "rows": 243200,
+  "max_abs_per_dim": [
+   2.43648018427578e-10,
+   2.0210300100131917e-10,
+   2.9315591620893144e-10,
+   1.9550744356777727e-10,
+   2.5012594773166086e-10,
+   2.143213106986508e-10
+  ],
+  "bound_per_dim": [
+   6.602660869248212e-08,
+   6.29068585112691e-08,
+   8.184511098079384e-08,
+   6.606626557186246e-08,
+   6.355230580084026e-08,
+   8.190502994693816e-08
+  ],
+  "shifted_min_over_episodes_per_dim": [
+   0.0006329025696979549,
+   0.0005941019048786855,
+   0.0007865460460324165,
+   0.0006197112079411454,
+   0.0006045509132467791,
+   0.0008032959590641084
+  ],
+  "passed": true,
+  "rule": "max |cache raw - h5 raw| <= 0.0001 x std per dimension; shifted by one frame >= 100.0 x that bound (Engineer, addition 3)"
+ },
+ "parameters": 20080968,
+ "shared_tensors_sha256": "fba1e4afa30657752bea20a26d5698e2a8780e7909cae72bfe89927bbdc614f8",
+ "action": {
+  "mean": [
+   -0.00044895909377373755,
+   2.1643627405865118e-05,
+   0.00011166236799908802,
+   -0.00045786521513946354,
+   2.2928408725420013e-05,
+   -0.00012284961121622473
+  ],
+  "std": [
+   0.0006620626663789153,
+   0.0006308999145403504,
+   0.0008172245579771698,
+   0.0006640534847974777,
+   0.0006297026993706822,
+   0.0008184349862858653
+  ],
+  "rows": 243200,
+  "file_sha256": "f14c3f49cc30681dd39f255a53395c3b9551c3b647edbca0bb4fd80abdaf0af9"
+ },
+ "stats_sha256": "29ad454f6fe6a6ec7ba8e8e0793211546fe869bc17b3c237245673d34b798ef7",
+ "cache_index_sha256": "af8deff4a9dc4dfad25fcc28c44a52331ea0722582d4ea3b49e5797453c29f2b",
+ "code_sha256": {
+  "lc6p_train.py": "50eb647ea736c2f2f8dc8eac62f43571f1185de4328f8aedead053aa536ae53e",
+  "lc6p_models.py": "44f08bb8e1c16040903b5c6cf9d809d900cd30dc40d7d6e4b9e78919fa95d5d0",
+  "lc6p_common.py": "c75c5f5f60370018394683ec37e9c80094405acda6055a7b1e80870123e4c569",
+  "lh_common.py": "1f23258fb88bdfb1588eb5990895f28251bc4a5c27f5359c66b5b37e87679fc6",
+  "ham_flow.py": "1be2998476ca009013e3cf3f875492d0f8827e73b84c88ea7a2243b85792d903",
+  "vit.py": "5a33e36f8101f9c74edfa8ee949d2a09df18838aefde4b8ca2da925f0ac7789e"
+ },
+ "started_utc": "2026-12-06T14:42:56Z"
+}
