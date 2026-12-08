@@ -1,9 +1,9 @@
 """cloth mid4 follow-up, Part 1: PT-C mid4 with the seed as an argument (design results/lab/design/20261207_cloth_mid4_followup/design.md, 3, 8, 13.2;
 Lab 2026-12-07; Coder). dino_wm env, GPU (CPU for tests).
 
-The passed m4_train.py (SHA256SUMS_m4_stage1 bf51f619) and lc6p_train.py are not changed. This file only builds their command lines and adds three tools:
-  train     m4_train.main with exactly run_m4_stage1.sh's command line, the seed and the folder changed:
-            train --kind PT --arm C --seed S --batch 8 --clip 13 --out train_runs/cloth_mid4/PTC_s<S> [--resume]
+Native train builds the original m4_train.py command line. Explicit --c4 opts into the isolated C4 adapter in lc6p_train.py:
+  train     m4_train.main with run_m4_stage1.sh's native command, seed/folder changed; C4 uses the same input swap, a PTC_C4_s<S> default folder and
+            forwards --c4 [--stop_after N] without changing the total --steps schedule.
   bench     lc6p_train.bench (the passed function) with the arm and kind of the training (the passed bench command has no --arm and ran arm A: Lab
             2026-12-07). AGENTS.md 3.4's three speeds and the peak memory, throwaway weights (lc6p_train's seed 12345).
   vseed     V-seed (design 8, 13.2): a run's config.json against seed 0's (train_runs/cloth_mid4/PTC_s0/config.json): only the keys that follow from the
@@ -38,20 +38,49 @@ SEED_KEYS = {"seed", "shared_tensors_sha256", "started_utc", "device", "host"}
 VOLATILE = {"sec_per_step", "mem_available_gib", "shmem_gib", "rss_shmem_gib", "gpu_peak_gib"}
 
 
-def run_dir(seed):
-    return TRAIN_ROOT / f"PTC_s{seed}"
+def run_dir(seed, c4=False):
+    return TRAIN_ROOT / f"PTC{'_C4' if c4 else ''}_s{seed}"
 
 
-def train_argv(seed, out, resume=False):
-    """run_m4_stage1.sh's line: m4_train.py train --kind PT --arm C --seed 0 --batch 8 --clip 13 --out $RUN [--resume]"""
-    return ["train", "--kind", "PT", "--arm", "C", "--seed", str(seed), "--batch", "8", "--clip", "13", "--out", str(out)] + (["--resume"] if resume else [])
+def train_argv(seed, out, resume=False, c4=False, stop_after=None):
+    """The native command is unchanged; C4 is an explicit opt-in, never inferred from arm C."""
+    argv = ["train", "--kind", "PT", "--arm", "C", "--seed", str(seed), "--batch", "8", "--clip", "13", "--out", str(out)]
+    if c4:
+        argv.append("--c4")
+    if stop_after is not None:
+        if not c4:
+            raise SystemExit("--stop_after requires --c4")
+        argv += ["--stop_after", str(stop_after)]
+    return argv + (["--resume"] if resume else [])
 
 
 def cmd_train(a):
-    out = Path(a.out) if a.out else run_dir(a.seed)
+    use_c4, stop_after = getattr(a, "c4", False), getattr(a, "stop_after", None)
+    out = Path(a.out) if a.out else run_dir(a.seed, use_c4)
     if not out.name.endswith(f"_s{a.seed}"):
         raise SystemExit(f"--out {out} must end with _s{a.seed}")
-    return MT.main(train_argv(a.seed, out, a.resume))
+    argv = train_argv(a.seed, out, a.resume, use_c4, stop_after)
+    if a.resume:
+        if not (out / "last.pt").is_file() or not (out / "config.json").is_file():
+            raise SystemExit("--resume requires config.json and last.pt")
+        cfg = _load(out / "config.json")
+        if cfg.get("c4", False) != use_c4:
+            raise SystemExit("--c4 differs from saved mode; historical C is not C4")
+    if not use_c4:
+        return MT.main(argv)
+    P, LT = MT.swap()
+    # Persist the input receipt after admission and before the first update.
+    rec = out / "mid4_inputs.json"
+    inputs = MT.inputs_record()
+    if rec.exists():
+        _, bad = config_diff(_load(rec), inputs, {"utc"})
+        if bad:
+            raise SystemExit(f"mid4 input mismatch: {', '.join(bad)}")
+    def write_input_receipt():
+        if not rec.exists():
+            P.write_json(rec, inputs)
+
+    return LT.main(argv, on_admitted=write_input_receipt)
 
 
 def cmd_bench(a):
@@ -187,6 +216,8 @@ def main(argv=None):
     t.add_argument("--seed", type=int, required=True)
     t.add_argument("--out", default=None)
     t.add_argument("--resume", action="store_true")
+    t.add_argument("--c4", action="store_true", help="explicit C4 candidate, not historical native C")
+    t.add_argument("--stop_after", type=int, default=None, help="C4 only: stop/checkpoint at update N without changing the full schedule")
     b = sub.add_parser("bench")
     b.add_argument("--kind", required=True, choices=("PT", "PV"))
     b.add_argument("--arm", required=True, choices=("A", "B", "C"))

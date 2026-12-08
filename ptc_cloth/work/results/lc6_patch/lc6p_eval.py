@@ -1,8 +1,8 @@
 """LC6-patch Stage 3: evaluation of one arm run-checkpoint (design 5.1, 5.2, 5.5; Engineer E1, E2; Coder 2026-11-30). dino_wm env, cwd = thread0-clothsize, GPU (CPU for
 tests); counting on the CPU. Writes values to a file only; nothing is printed but progress and the path.
 
-Model: lc6p_models.build(kind, arm) with the strict weights of <run>/weights_step<N>.pt (kind, arm, seed from <run>/config.json). Label <kind><arm>_s<seed>_e<k>,
-  k = 26..30 for the steps 53,014 .. 61,170 (k / 30 of 61,170; lc_analyze's KS).
+Model: native lc6p_models.build(kind, arm), or lc6p_c4 only when <run>/config.json explicitly saves c4=true. C4 restores and checks the saved source/bank
+  identities and requires marked endpoint checkpoints; its labels include _C4. Native endpoints/labels remain the original e26..e30.
 Frames: every lc_common.SETS key, the evaluation tokens of Stage 0 (lc6p_evaltok: the counts.npz episodes in order, float16), model frames raw 5k (k = 0..12),
   standardized as in training (lc6p_train.Standardize: PT per dimension, PV the mean token with the mean statistics) and flattened to (episodes, 13, n x 384).
 Actions: the set's raw 6-d actions of eval_sets.h5 (names checked equal to counts.npz), z-scored with the training statistics (lc6p_train.action_table: all9_train.h5,
@@ -38,14 +38,48 @@ import lc6p_train as TR  # noqa: E402  (lc6p_common, lc6p_models, lh_common, tor
 
 P, M, C, torch = TR.P, TR.M, TR.C, TR.torch
 sys.path.insert(0, str(P.ROOT / "results" / "lehami_cloth"))
-import lc_eval as LE  # noqa: E402  (forward, unchanged)
 
 C4, T13 = 4, 13
 VIDEO = {"nine/ind": (0, 50), "ln1/a010": (0, 50), "pr420/a420": (0, 50)}
 KS = {round(s * 30 / TR.STEPS): s for s in TR.CKPTS}
 
 
+def __getattr__(name):
+    if name == "LE":
+        # Existing native video consumers use EV.LE; importing this module for C4 must not import LeWM evaluation.
+        import lc_eval
+        globals()["LE"] = lc_eval
+        return lc_eval
+    raise AttributeError(name)
+
+
+def restore_model(cfg, wpath, step, dev="cpu"):
+    """Restore a saved endpoint without evaluation tokens, decoder assets, or future labels; return (model, bank-or-None)."""
+    use_c4 = TR.c4_mode(cfg)
+    if (use_c4 and step not in cfg["ckpt_steps"]) or (not use_c4 and step not in TR.CKPTS):
+        raise SystemExit("evaluation step is not a configured endpoint")
+    bank = TR.open_saved_c4_bank(cfg) if use_c4 else None
+    weights = torch.load(wpath, map_location="cpu", weights_only=True)
+    if use_c4:
+        TR.check_c4_checkpoint(weights, cfg, step)
+        import lc6p_c4
+        model = lc6p_c4.build(TR, cfg["seed"])
+        weights = weights["model"]
+    else:
+        if isinstance(weights, dict) and weights.get("c4") is True:
+            raise SystemExit("native config cannot evaluate a C4 checkpoint")
+        model = M.build(cfg["kind"], cfg["arm"], None)
+    model.load_state_dict(weights, strict=True)
+    return model.to(dev).eval(), bank
+
+
 def label_of(cfg, step):
+    if TR.c4_mode(cfg):
+        if step not in cfg["ckpt_steps"]:
+            raise SystemExit("C4 evaluation step is not a saved configured endpoint")
+        epochs = {v: k for k, v in KS.items()}
+        suffix = f"e{epochs[step]}" if step in epochs else f"step{step}"
+        return f"{cfg['kind']}{cfg['arm']}_C4_s{cfg['seed']}_{suffix}"
     k = {v: k for k, v in KS.items()}[step]
     return f"{cfg['kind']}{cfg['arm']}_s{cfg['seed']}_e{k}"
 
@@ -57,27 +91,54 @@ def fs_actions(raw, mean, std):
 
 
 @torch.no_grad()
-def run_batch(model, Z, A):
-    """Z (b, 13, D) standardized real latents, A (b, 13, E) action embeddings -> rollout (b, 9, D) of frames 4..12 and one step (b, 9, D) of frames 4..12"""
+def run_batch(model, Z, A, bank=None):
+    """Dimensionless Z (b,13,D); native A is embedded, explicit C4 bank requires raw normalized (b,13,30) commands.
+
+    Both routes return (b,9,D) q for model frames 4..12 (raw 5k). No world/camera coordinates or future targets enter the C4 predictor.
+    """
+    if bank is not None:
+        import lc6p_c4
+        if A.shape[-1] != M.ACT_IN:
+            raise ValueError("C4 run_batch requires raw normalized packed commands, not action embeddings")
+        return lc6p_c4.predict(model, Z, A, bank)
+    import lc_eval as LE
     roll = LE.forward("lehami", model, Z[:, :C4], A, C4 - 1, T13 - C4)
     one = torch.stack([LE.forward("lehami", model, Z[:, k - C4:k], A, k - 1, 1)[:, -1] for k in range(C4, T13)], 1)
     return roll, one
 
 
+def comparison_recipe(run, cfg, action_record):
+    """Use the original acquisition evidence, not an evaluator-time assertion of provenance."""
+    from lc6p_c4_compare import TRAIN_KEYS
+    mapping = cfg.get("train_action_mapping_sha256")
+    if mapping is None:
+        receipt = run / "mid4_inputs.json"
+        if not receipt.is_file():
+            raise SystemExit("matched latent comparison requires the original native mid4_inputs.json receipt")
+        mapping = json.loads(receipt.read_text())["actions_json_sha256"]
+    if mapping != P.sha256(P.TRAIN_JSON) or cfg["stats_sha256"] != P.sha256(P.STATS) or action_record != cfg["action"]:
+        raise SystemExit("comparison inputs differ from the recorded training mapping, action table, or token stats")
+    return {key: cfg[key] for key in TRAIN_KEYS} | {"action_episode_mapping_sha256": mapping}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True)
-    ap.add_argument("--step", type=int, required=True, choices=TR.CKPTS)
+    ap.add_argument("--step", type=int, required=True, help="native: original full endpoints; C4: an endpoint recorded in saved config")
     ap.add_argument("--out", default=None)
     ap.add_argument("--dec_dir", default=str(P.DEC))
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--bs", type=int, default=20)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max_eps", type=int, default=0)
+    ap.add_argument("--latent-mse", action="store_true", help="also save latent rollout MSE as zroll/<set> (always enabled for C4)")
     a = ap.parse_args(argv)
     import h5py
     run = Path(a.run)
     cfg = json.load(open(run / "config.json"))
+    use_c4 = TR.c4_mode(cfg)
+    if not use_c4 and a.step not in TR.CKPTS:
+        ap.error(f"native --step must be one of {TR.CKPTS}")
     label = label_of(cfg, a.step)
     out = Path(a.out or P.RUNS / "eval" / f"{label}.npz")
     if out.exists():
@@ -85,9 +146,7 @@ def main(argv=None):
     t0 = time.time()
     dev = torch.device(a.device)
     wpath = run / f"weights_step{a.step}.pt"
-    model = M.build(cfg["kind"], cfg["arm"], None)
-    model.load_state_dict(torch.load(wpath, map_location="cpu", weights_only=True), strict=True)
-    model = model.to(dev).eval()
+    model, bank = restore_model(cfg, wpath, a.step, dev)
     PT = cfg["kind"] == "PT"
     n_tok = P.N_PATCH if PT else 1
     _, _, rec = TR.action_table()
@@ -95,6 +154,7 @@ def main(argv=None):
     act_equal = rec["mean"] == cfg["action"]["mean"] and rec["std"] == cfg["action"]["std"]
     if not act_equal:
         raise SystemExit("the action statistics differ from the run's config.json record")
+    comparison_training = comparison_recipe(run, cfg, rec) if use_c4 or a.latent_mse else None
     st = TR.Standardize(cfg["kind"], dev)
     ev = json.load(open(P.EVTOK / "index.json"))
     counts = np.load(P.COUNTS, allow_pickle=False)
@@ -121,6 +181,7 @@ def main(argv=None):
                 raw_act = g["action"][: n * P.T_RAW].reshape(n, P.T_RAW, -1)
                 z1, zc = np.full((n, T13), np.nan), np.full((n, T13), np.nan)
                 rmean, omean = np.full((n, T13, M.VIS), np.nan, np.float32), np.full((n, T13, M.VIS), np.nan, np.float32)
+                zroll = np.full((n, T13), np.nan) if use_c4 or a.latent_mse else None
                 px = {"roll": np.full((n, T13), np.nan), "one": np.full((n, T13), np.nan)}
                 for s in range(0, n, a.bs):
                     e = min(n, s + a.bs)
@@ -128,8 +189,11 @@ def main(argv=None):
                     x = st(tok)                                                                         # (b, 13, n_tok, 384)
                     b = x.shape[0]
                     Z = x.reshape(b, T13, -1)
-                    A = model.action_encoder(fs_actions(raw_act[s:e], mean, std).to(dev))
-                    roll, one = run_batch(model, Z, A)
+                    raw_A = fs_actions(raw_act[s:e], mean, std).to(dev)
+                    A = raw_A if use_c4 else model.action_encoder(raw_A)
+                    roll, one = run_batch(model, Z, A, bank)
+                    if zroll is not None:
+                        zroll[s:e, C4:] = ((roll - Z[:, C4:]) ** 2).mean(-1).float().cpu().numpy()
                     z1[s:e, C4:] = ((one - Z[:, C4:]) ** 2).mean(-1).float().cpu().numpy()
                     zc[s:e, 1:] = ((Z[:, :-1] - Z[:, 1:]) ** 2).mean(-1).float().cpu().numpy()
                     back = lambda q: q.reshape(b, -1, n_tok, M.VIS) * st.sd + st.mu                     # token values (PT) or the mean token (PV)
@@ -148,6 +212,8 @@ def main(argv=None):
                                     v = torch.cat([tok[r - s, :C4].float(), rb[r - s]], 0)
                                     arr[f"video_tokens/{key}/{r}"] = v.half().cpu().numpy()
                 arr[f"z1/{key}"], arr[f"z1/copy/{key}"] = z1, zc
+                if zroll is not None:
+                    arr[f"zroll/{key}"] = zroll
                 arr[f"roll_mean/{key}"], arr[f"one_mean/{key}"] = rmean, omean
                 if PT:
                     arr[f"px/roll/{key}"], arr[f"px/one/{key}"] = px["roll"], px["one"]
@@ -161,7 +227,11 @@ def main(argv=None):
             "inputs_sha256": {"stats": P.sha256(P.STATS), "evaltok_index": P.sha256(P.EVTOK / "index.json"), "counts": P.sha256(P.COUNTS), "eval_h5": P.sha256(P.EVAL_H5)},
             "device": P.FC.device_record(a.device), "host": os.uname().nodename, "max_eps": a.max_eps, "torch": torch.__version__,
             "code_sha256": {f: P.sha256(Path(__file__).parent / f) for f in ("lc6p_eval.py", "lc6p_train.py", "lc6p_models.py", "lc6p_common.py", "lc6p_vread.py")}
-            | {"lc_eval.py": P.sha256(LE.__file__)}, "seconds": round(time.time() - t0, 1)}
+            | ({"lc_eval.py": P.sha256(P.ROOT / "results" / "lehami_cloth" / "lc_eval.py")} if not use_c4 else {}), "seconds": round(time.time() - t0, 1)}
+    if comparison_training is not None:
+        meta["comparison_training"] = comparison_training
+    if use_c4:
+        meta |= {"c4": True, "c4_source": cfg["c4_source"], "c4_bank": cfg["c4_bank"]}
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = str(out) + ".tmp.npz"
     np.savez(tmp, meta=np.array(json.dumps(meta, default=str)), **arr)

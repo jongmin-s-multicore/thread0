@@ -15,9 +15,10 @@ Data: the token cache (all9-lr training list, lc6p_common.CACHE): clips of T mod
 Bench (design 9, A8): N steps of PT-A on this card: (1) real step/s with the loader, (2) step/s of one batch kept on the device, (3) loader-only batch/s; the peak GPU
   memory; the projected hours of 61,170 steps. tier: the tiers (batch 24, 12, 8 with clips of 13; batch 8 with clips of 10) in order, the first with peak <= 22 GiB and
   projected hours <= the limit (24, Lab) is chosen and written to tier.json; none -> exit 3 (Lab is told). Throwaway weights; nothing else is written.
-Outputs of train (never overwritten; --resume continues from last.pt): <out>/config.json (arm, kind, seed, tier, recipe, the sha256 of the stats, cache index, h5 and
-  code, the shared weights' sha256, GPU, host), log.jsonl (every train record also has the host's free memory, Shmem, the RssShmem of the process and its
-  workers (Engineer A9) and the GPU peak), weights_step<N>.pt, last.pt every 5,000 steps, TRAIN_DONE; NONFINITE and an exit on a non-finite loss.
+Outputs of train (never overwritten; --resume requires compatible config.json and last.pt): <out>/config.json, log.jsonl, weights_step<N>.pt, last.pt,
+  TRAIN_DONE only after all target updates; NONFINITE and an exit on a non-finite loss. --c4 selects only PT-C with 13-frame clips, lazy-loads lc6p_c4,
+  records its source/bank identities, and uses a separate PTC_C4_s<seed> default directory. C4-only --stop_after N checkpoints at completed update N without
+  changing --steps, the total learning-rate schedule. Native mode retains the original model, loss, sampler, optimizer, FP32 and checkpoint weight format.
 usage (cwd thread0-clothsize, env sourced):
   python results/lc6_patch/lc6p_train.py train --kind PT --arm A --seed 0 --batch 24 --clip 13 [--out DIR] [--resume]
   python results/lc6_patch/lc6p_train.py bench --batch 24 --clip 13 [--steps 100] --out bench.json
@@ -28,6 +29,7 @@ import argparse
 import json
 import math
 import os
+import random
 import socket
 import sys
 import time
@@ -181,8 +183,85 @@ def make_loader(ds, idx, batch, seed, start=0, steps=None, workers=6, dev=None):
     return torch.utils.data.DataLoader(ds, **kw)
 
 
-def step_fn(model, opt, x, act):
-    out = C.lehami_loss(model, zero_sigreg, x, act, encode=lambda f: f)
+def c4_mode(cfg):
+    """C4 is explicit, never inferred from arm C, filenames, or checkpoint keys."""
+    mode = cfg.get("c4", False)
+    if not isinstance(mode, bool):
+        raise SystemExit("config c4 must be a boolean")
+    if mode and (cfg.get("kind"), cfg.get("arm"), cfg.get("clip")) != ("PT", "C", 13):
+        raise SystemExit("C4 requires kind=PT, arm=C, clip=13")
+    if not mode and any(k in cfg for k in ("c4_source", "c4_bank")):
+        raise SystemExit("C4 metadata requires explicit c4=true")
+    return mode
+
+
+def training_data(cfg):
+    """Native clip/split order; the bank sees full validation before smoke truncation."""
+    ds = Clips(cfg["clip"])
+    tr, full_va = C.split_clips(len(ds), cfg["seed"])
+    va = full_va
+    if cfg["max_clips"]:
+        tr = tr[: cfg["max_clips"]]
+        va = va[: max(2 * cfg["batch"], cfg["max_clips"] // 9)]
+    return ds, tr, va, full_va
+
+
+def training_inputs(ds, *, include_episode_mapping=False):
+    inputs = {"action": ds.act_rec, "stats_sha256": P.sha256(P.STATS), "cache_index_sha256": P.sha256(P.CACHE / "index.json")}
+    if include_episode_mapping:
+        inputs["train_action_mapping_sha256"] = P.sha256(P.TRAIN_JSON)
+    return inputs
+
+
+def training_code():
+    return {f: P.sha256(Path(__file__).parent / f) for f in ("lc6p_train.py", "lc6p_models.py", "lc6p_common.py")} | {
+        "lh_common.py": P.sha256(LHP / "lh_common.py"), "ham_flow.py": P.sha256(M.LEHAMI / "lehami" / "ham_flow.py"),
+        "vit.py": P.sha256(M.REPO / "models" / "vit.py")}
+
+
+def require_config(saved, current, keys):
+    bad = [k for k in keys if k not in saved or json.dumps(saved[k], sort_keys=True, default=str) != json.dumps(current[k], sort_keys=True, default=str)]
+    if bad:
+        raise SystemExit(f"run config mismatch: {', '.join(sorted(bad))}")
+
+
+def open_saved_c4_bank(cfg):
+    """Reconstruct only from saved training inputs, including the untruncated val split."""
+    if not c4_mode(cfg):
+        raise SystemExit("a saved C4 config is required")
+    import lc6p_c4
+    require_config(cfg, {"c4_source": lc6p_c4.source_identity(), "code_sha256": training_code()}, ("c4_source", "code_sha256"))
+    ds, tr, va, full_va = training_data(cfg)
+    current = training_inputs(ds, include_episode_mapping=True) | {"clips": len(ds), "train_clips": len(tr), "val_clips": len(va)}
+    require_config(cfg, current, current)
+    bank = lc6p_c4.open_bank(sys.modules[__name__], ds, tr, full_va)
+    require_config(cfg, {"c4_bank": bank.identity}, ("c4_bank",))
+    return bank
+
+
+def check_c4_checkpoint(ck, cfg, step=None):
+    """Authenticate explicit mode, exact saved config, bank/source and completed update before restoring tensors."""
+    if not isinstance(ck, dict) or ck.get("c4") is not True:
+        raise SystemExit("C4 requires an explicitly marked C4 checkpoint, not historical native C weights")
+    require_config(ck, {"config": cfg, "c4_source": cfg["c4_source"], "c4_bank": cfg["c4_bank"]}, ("config", "c4_source", "c4_bank"))
+    done = ck.get("step")
+    if not isinstance(done, int) or not 0 <= done <= cfg["steps"] or (step is not None and done != step):
+        raise SystemExit("C4 checkpoint completed step mismatch")
+
+
+def loss_fn(model, x, act, bank=None):
+    """Dimensionless standardized q/p targets, model frame t = raw frame 5t; commands are normalized packed raw rows.
+
+    C4 owns its chart equations. This dispatch adds no world-frame m/m/s/N/s or OpenCV camera inputs and exposes no future labels to inference.
+    """
+    if bank is not None:
+        import lc6p_c4
+        return lc6p_c4.loss(sys.modules[__name__], model, x, act, bank)
+    return C.lehami_loss(model, zero_sigreg, x, act, encode=lambda f: f)
+
+
+def step_fn(model, opt, x, act, bank=None):
+    out = loss_fn(model, x, act, bank)
     opt.zero_grad(set_to_none=True)
     out["loss"].backward()
     gn = torch.nn.utils.clip_grad_norm_(model.parameters(), CLIP_NORM)
@@ -279,63 +358,137 @@ def cmd_tier(a):
     return 0 if chosen else 3
 
 
-def cmd_train(a):
+def cmd_train(a, *, on_admitted=None):
+    use_c4 = getattr(a, "c4", False)
+    stop_after = getattr(a, "stop_after", None)
+    c4_mode({"c4": use_c4, "kind": a.kind, "arm": a.arm, "clip": a.clip})
+    if stop_after is not None and (not use_c4 or not 0 < stop_after < a.steps):
+        raise SystemExit("--stop_after requires --c4 and 0 < N < --steps (an absolute completed-update boundary)")
     dev = torch.device(a.device)
-    out = Path(a.out or P.ROOT / "train_runs" / "lc6_patch" / f"{a.kind}{a.arm}_s{a.seed}")
+    name = f"{a.kind}{a.arm}{'_C4' if use_c4 else ''}_s{a.seed}"
+    out = Path(a.out or P.ROOT / "train_runs" / "lc6_patch" / name)
+    last = out / "last.pt"
     if (out / "TRAIN_DONE").exists():
         raise SystemExit(f"{out} is done")
-    if (out / "config.json").exists() and not a.resume:
+    saved_cfg = None
+    steps = a.steps
+    ckpts = sorted({int(x) for x in a.ckpt_steps.split(",") if x} | {steps})
+    requested = {"kind": a.kind, "arm": a.arm, "seed": a.seed, "batch": a.batch, "clip": a.clip, "steps": steps,
+                 "ckpt_steps": ckpts, "max_clips": a.max_clips}
+    if use_c4:
+        requested |= {"c4": True, "loop": {k: getattr(a, k) for k in ("log_every", "val_every", "val_batches", "save_every", "workers")}}
+    if a.resume:
+        if not last.is_file() or not (out / "config.json").is_file():
+            raise SystemExit("--resume requires both config.json and last.pt; weights-only is not a resume")
+        saved_cfg = json.load(open(out / "config.json"))
+        if c4_mode(saved_cfg) != use_c4:
+            raise SystemExit("--c4 mode differs from saved config (historical native C is not a C4 candidate)")
+        require_config(saved_cfg, requested, requested)
+    elif (out / "config.json").exists():
         raise SystemExit(f"{out} has a config.json: use --resume or another --out")
-    ds = Clips(a.clip)
-    tr, va = C.split_clips(len(ds), a.seed)
-    if a.max_clips:
-        tr, va = tr[: a.max_clips], va[: max(2 * a.batch, a.max_clips // 9)]
+    ds, tr, va, full_va = training_data(requested)
+    inputs = training_inputs(ds, include_episode_mapping=use_c4)
+    code = training_code()
+    if saved_cfg is not None:
+        require_config(saved_cfg, inputs, inputs)
+    bank = None
+    if use_c4:
+        import lc6p_c4
+        random.seed(a.seed)
+        np.random.seed(a.seed % (2 ** 32))
+        source = lc6p_c4.source_identity()
+        if saved_cfg is not None:
+            require_config(saved_cfg, {"c4_source": source, "code_sha256": code}, ("c4_source", "code_sha256"))
+        bank = lc6p_c4.open_bank(sys.modules[__name__], ds, tr, full_va)
+        requested |= {"c4_source": source, "c4_bank": bank.identity}
+        if saved_cfg is not None:
+            require_config(saved_cfg, requested, ("c4_source", "c4_bank"))
     std = Standardize(a.kind, dev)
-    model = M.build(a.kind, a.arm, a.seed)
+    model = lc6p_c4.build(sys.modules[__name__], a.seed) if use_c4 else M.build(a.kind, a.arm, a.seed)
     shared_sha = C.tensors_sha256({k: v.reshape(-1) for k, v in model.shared_state().items()})
+    cfg = requested | {
+        "self_fed": a.clip - 6, "lr": LR, "wd": WD, "clip_norm": CLIP_NORM, "sched": "step (lh_common.lr_at)", "precision": "fp32",
+        "sigreg_weight": 0, "momentum_weight": C.MOMENTUM_WEIGHT, "clips": len(ds), "train_clips": len(tr), "val_clips": len(va),
+        "starts": STARTS[a.clip], "frameskip": FS,
+        "action_pairing": check_action_pairing(ds) if (P.CACHE / "train_actions.npy").exists() else None,
+        "parameters": sum(p.numel() for p in model.parameters()), "shared_tensors_sha256": shared_sha,
+        **inputs, "code_sha256": code, "device": P.FC.device_record(a.device), "host": socket.gethostname(),
+        "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    # Match config.json's JSON types, including torch.__version__ (a str subclass unsafe for weights_only loading).
+    cfg = json.loads(json.dumps(cfg, default=str))
+    if saved_cfg is not None:
+        ignored = {"device", "host", "started_utc"} | (set() if use_c4 else {"code_sha256"})
+        require_config(saved_cfg, cfg, set(cfg) - ignored)
+        cfg = saved_cfg
     model = model.to(dev)
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WD)
-    steps = a.steps
-    ckpts = sorted({int(x) for x in a.ckpt_steps.split(",") if x} | {steps})
-    start = 0
-    last = out / "last.pt"
-    if a.resume and last.exists():
+    start, ck = 0, None
+    if a.resume:
         ck = torch.load(last, map_location="cpu", weights_only=False)
+        if use_c4:
+            check_c4_checkpoint(ck, cfg)
+        elif ck.get("c4", False):
+            raise SystemExit("native training cannot restore a C4 checkpoint")
+        elif "config" in ck and ck["config"] != cfg:
+            raise SystemExit("last.pt config differs from config.json")
+        start = int(ck["step"])
+        if not 0 <= start < steps or (stop_after is not None and stop_after <= start):
+            raise SystemExit("resume step must precede target/stop_after")
+        if use_c4 and not all(k in ck for k in ("rng", "log_buffer", "action_nan_in_loss_steps")):
+            raise SystemExit("C4 last.pt lacks deterministic continuation state")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
-        start = int(ck["step"])
     out.mkdir(parents=True, exist_ok=True)
-    if start == 0:
-        cfg = {"kind": a.kind, "arm": a.arm, "seed": a.seed, "batch": a.batch, "clip": a.clip, "self_fed": a.clip - 6, "steps": steps, "ckpt_steps": ckpts,
-               "lr": LR, "wd": WD, "clip_norm": CLIP_NORM, "sched": "step (lh_common.lr_at)", "precision": "fp32", "sigreg_weight": 0, "momentum_weight": C.MOMENTUM_WEIGHT,
-               "clips": len(ds), "train_clips": len(tr), "val_clips": len(va), "starts": STARTS[a.clip], "frameskip": FS, "max_clips": a.max_clips,
-               "action_pairing": check_action_pairing(ds) if (P.CACHE / "train_actions.npy").exists() else None,
-               "parameters": sum(p.numel() for p in model.parameters()), "shared_tensors_sha256": shared_sha, "action": ds.act_rec,
-               "stats_sha256": P.sha256(P.STATS), "cache_index_sha256": P.sha256(P.CACHE / "index.json"),
-               "code_sha256": {f: P.sha256(Path(__file__).parent / f) for f in ("lc6p_train.py", "lc6p_models.py", "lc6p_common.py")}
-               | {"lh_common.py": P.sha256(LHP / "lh_common.py"), "ham_flow.py": P.sha256(M.LEHAMI / "lehami" / "ham_flow.py"),
-                  "vit.py": P.sha256(M.REPO / "models" / "vit.py")},
-               "device": P.FC.device_record(a.device), "host": socket.gethostname(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if saved_cfg is None:
         P.write_json(out / "config.json", cfg)
+    if on_admitted is not None:
+        on_admitted()
     loader = make_loader(ds, tr, a.batch, a.seed, start, steps, a.workers, dev)
     it = iter(loader)
     buf, t_log = [], time.time()
+    if use_c4 and ck is not None:
+        # Iterator creation consumes a loader base seed; restore afterwards for workers=0 exact CPU continuation.
+        rng = ck["rng"]
+        random.setstate(rng["python"])
+        np.random.set_state(rng["numpy"])
+        torch.set_rng_state(rng["torch"])
+        if dev.type == "cuda" and rng["cuda"] is not None:
+            torch.cuda.set_rng_state_all(rng["cuda"])
+        buf = [v.to(dev) for v in ck["log_buffer"]]
 
     def emit(rec):
         with open(out / "log.jsonl", "a") as f:
             f.write(json.dumps(rec) + "\n")
 
     def save(path, obj):
-        torch.save(obj, str(path) + ".tmp")
-        os.replace(str(path) + ".tmp", path)
+        tmp = str(path) + ".tmp"
+        with open(tmp, "wb") as f:
+            torch.save(obj, f)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
 
-    nan_acc = torch.zeros((), device=dev, dtype=torch.long)
+    def endpoint(done):
+        if not use_c4:
+            return model.state_dict()
+        return {"model": model.state_dict(), "step": done, "c4": True, "c4_source": cfg["c4_source"], "c4_bank": cfg["c4_bank"], "config": cfg}
+
+    def continuation(done):
+        state = {"model": model.state_dict(), "opt": opt.state_dict(), "step": done, "config": cfg, "c4": use_c4}
+        if use_c4:
+            state |= {"c4_source": cfg["c4_source"], "c4_bank": cfg["c4_bank"],
+                      "rng": {"python": random.getstate(), "numpy": np.random.get_state(), "torch": torch.get_rng_state(),
+                              "cuda": torch.cuda.get_rng_state_all() if dev.type == "cuda" else None},
+                      "log_buffer": [v.cpu() for v in buf], "action_nan_in_loss_steps": int(nan_acc)}
+        return state
+
+    nan_acc = torch.tensor(ck["action_nan_in_loss_steps"] if use_c4 and ck is not None else 0, device=dev, dtype=torch.long)
     for step in range(start, steps):
         for g in opt.param_groups:
             g["lr"] = C.lr_at("step", step, steps, LR)
         x, act = prepare(next(it), dev, std, nan_acc)
-        buf.append(step_fn(model, opt, x, act))
+        buf.append(step_fn(model, opt, x, act, bank))
         done = step + 1
         if done % a.log_every == 0 or done == steps:
             v = torch.stack(buf).mean(0).tolist()
@@ -353,32 +506,37 @@ def cmd_train(a):
                 (out / "NONFINITE").write_text(f"non-finite loss in the {a.log_every} steps ending at step {done}\n")
                 raise SystemExit(f"non-finite loss at step {done}")
         if a.val_every and done % a.val_every == 0 and done != steps:
-            emit({"kind": "val", "step": done, **validate(model, ds, va, a, dev, std)})
+            emit({"kind": "val", "step": done, **validate(model, ds, va, a, dev, std, bank)})
         if done in ckpts:
-            save(out / f"weights_step{done}.pt", model.state_dict())
-        if a.save_every and done % a.save_every == 0 and done != steps:
-            save(last, {"model": model.state_dict(), "opt": opt.state_dict(), "step": done})
-    emit({"kind": "val", "step": steps, **validate(model, ds, va, a, dev, std)})
+            save(out / f"weights_step{done}.pt", endpoint(done))
+        if (a.save_every and done % a.save_every == 0 and done != steps) or done == stop_after:
+            save(last, continuation(done))
+        if done == stop_after:
+            print(f"TRAIN_STOPPED step={done} target={steps}", flush=True)
+            return 0
+    emit({"kind": "val", "step": steps, **validate(model, ds, va, a, dev, std, bank)})
+    if use_c4:
+        save(last, continuation(steps))
     (out / "TRAIN_DONE").write_text(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
     print("TRAIN_DONE", flush=True)
     return 0
 
 
 @torch.no_grad()
-def validate(model, ds, va, a, dev, std):
+def validate(model, ds, va, a, dev, std, bank=None):
     model.eval()
     loader = torch.utils.data.DataLoader(torch.utils.data.Subset(ds, va[: a.val_batches * a.batch]), batch_size=a.batch, shuffle=False, drop_last=True,
                                          num_workers=min(4, a.workers))
     acc = []
     for batch in loader:
         x, act = prepare(batch, dev, std)
-        out = C.lehami_loss(model, zero_sigreg, x, act, encode=lambda f: f)   # under no_grad, as LH-P's validate; the flow enables grad for dV/dq itself
+        out = loss_fn(model, x, act, bank)   # the native flow enables grad for dV/dq itself
         acc.append(torch.stack([out[k].detach().float() for k in C.LOG_KEYS]))
     model.train()
     return dict(zip(C.LOG_KEYS, torch.stack(acc).mean(0).tolist())) if acc else {"batches": 0}
 
 
-def main(argv=None):
+def main(argv=None, *, on_admitted=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("train")
@@ -391,6 +549,8 @@ def main(argv=None):
     t.add_argument("--ckpt_steps", default=",".join(map(str, CKPTS)))
     t.add_argument("--out", default=None)
     t.add_argument("--resume", action="store_true")
+    t.add_argument("--c4", action="store_true", help="explicit C4 candidate (only PT-C, clip 13); native mode stays unchanged")
+    t.add_argument("--stop_after", type=int, default=None, help="C4 only: checkpoint and stop at update N < --steps without marking TRAIN_DONE")
     t.add_argument("--device", default="cuda")
     t.add_argument("--workers", type=int, default=6)
     t.add_argument("--log_every", type=int, default=200)
@@ -415,7 +575,9 @@ def main(argv=None):
     m.add_argument("--tiers", nargs="+", required=True)
     m.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    return {"train": cmd_train, "bench": cmd_bench, "tier": cmd_tier, "combine": cmd_combine}[a.cmd](a)
+    if a.cmd == "train":
+        return cmd_train(a, on_admitted=on_admitted)
+    return {"bench": cmd_bench, "tier": cmd_tier, "combine": cmd_combine}[a.cmd](a)
 
 
 if __name__ == "__main__":
