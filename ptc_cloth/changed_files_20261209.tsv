@@ -49,7 +49,6 @@ analysis/ldr_dinov2/reading_l0.md	abfe921e35e485fa	530b50528c5a746c
 analysis/ldr_dinov2/reading_pw_d1d2.md	f48204326461f2ee	81394ca05bcac1a2
 analysis/ldr_dinov2/reading_pw_d2tf.md	5f1ca7d0135332f5	58ef8df464f48883
 analysis/ldr_dinov2/result_compare_pw_d1d2.md	c3ffbc6bbf0e4532	6a8d569549249301
-docs/20261208_ptc_other_datasets/design.md	7159cb797884e135	8355ce5a8f48510a
 analysis/ptc_other_datasets/reading_pour.md	1be37a08a6004b2d	8cfec3d9181394ac
 analysis/ptc_other_datasets/reading_sand.md	d3e2b35c1778d975	aa98bbde805b31a3
 analysis/ptc_other_datasets/sand_rollout_err.md	7d879905dd6dd7c1	ffc4ef9311de8793
@@ -61,7 +60,6 @@ analysis/ptc_other_datasets/zroll_values_81da2b6c.json	81da2b6c72175f06	f8d5182e
 docs/20261206_pusht_planning_ptc/design.md	99f7c3d893a1b17a	4e9c1b95f0020d67
 docs/20261206_pusht_planning_ptc/result.md	f48f8f610c24b526	b265b3208c2630c1
 analysis/pusht_planning_ptc/reading_pp.md	09c7b8ad9d278431	e2a06421cf7c9c72
-docs/20261209_multi_amount/design.md	df01ac099b7cbedc	0118fa8c78c35e68
 analysis/multi_amount/ma_read_tf_v1_test.sh	97e01950a3e8d34c	7e3c4a551edbf4ec
 analysis/multi_amount/ma_read_v1_test.sh	807cb3146bb4c796	e0b260c7a5b5fa0c
 analysis/multi_amount/ma_read_v2_test.sh	53e76b00aa045996	30b0dfc72e4229e9
@@ -181,3 +179,6 @@ figures/mid4/fig_u_k_long.json	f36fa0cbe48e04c0	e4daf33cc9110c1e
 figures/mid4/fig_u_k_v2.json	0e360112d916afac	ef7f42c62e354c0f
 docs/20261208_ptc_other_datasets/result.md	3ae42bf55ec640f7	d848209869a6cb0a
 docs/20261209_multi_amount/result.md	9f25ea2f36fd2f0b	e89000c88bb97306
+docs/20261208_ptc_other_datasets/design.md	fdcbe6437ef6b2f7	c52afe92470897aa
+docs/20261209_multi_amount/design.md	1a66212717b5441a	0706924885ca168e
+docs/20261209_water_acwm_match/design.md	84b71ff258db3350	c8c24f50bc81fe59

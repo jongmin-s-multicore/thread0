@@ -327,6 +327,207 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 - 예측 12 ("마감 안에 판정이 나온다", 20 %) 는 숫자를 바꾸지 않고, "마감" 을 04:00Z 로 읽는다. 예측은 02:00Z 를 전제로 했으므로, 결과 칸에 "04:00Z 로 읽음 (22절)" 을 함께 적는다.
 - 노출: Designer 는 Pour Water 의 평가 값 (PT-C (pour) 와 DINO-WM 의 R̄, gate) 을 보지 않았다. Lab 의 message 에서 "평가는 host4 에서 끝났고 아직 이 머신으로 가져오지 않았다" 는 사실만 보았다.
 
+## 23 Narrative caveats on the original ACWM tests: contact and early overflow (2026-12-09T06:26:54 UTC, sand_acwm_match 33절과 water_acwm_match 12절의 원본 사실, Lab 의 부탁)
+
+- 1–22절의 판정, 문턱은 바뀌지 않는다. 결과 (result 1–5절) 도 바뀌지 않는다. 서술의 단서 둘을 더한다.
+- Push Sand (result 1–2절, 판정은 읽지 않음 (PT-C 의 gate), 서술 값 R̄ PT-C 0.383, DINO-WM 0.392): 원본에서 밀대가 모래에 닿는 episode 의 비가 ind 0.81, ood (2 배) 0.99 다 (sand_acwm_match 31–32절의 법, Coder0). 범위 밖 시험에서는 양과 함께 접촉도 늘어, R̄ (ood 대 ind) 에는 양의 차와 접촉의 차가 함께 섞인다. 서술 값을 쓰는 곳에 "원본의 범위 밖 시험은 접촉도 많다 (0.99 대 0.81)" 를 붙인다.
+- Pour Water (result 4–5절, 물의 양: 가르지 못함): 원본 물 많음 group 은 frame 0 에 컵 밖 물방울이 화면 물 pixel 의 5.6 % (중앙값) 다 (ind 0–0.3 %, water_acwm_match 12절). 범위 밖 시험에서 양과 함께 처음 넘침도 바뀐다. 판정 문장에 "원본의 물 많음 시험은 처음부터 컵 밖 물이 있다 (5.6 %)" 를 붙인다.
+- 이 단서들은 값을 본 뒤에 적는 서술이고 판정을 바꾸지 않는다.
+
+## 24 Pour Water early-fill descriptive check (영상을 본 뒤 세운 물음, 서술) (2026-12-09T09:27:42 UTC, 사용자의 관찰 (Paper 와 Lab 을 거쳐), 판정 밖)
+
+1–23절의 판정 (물 많음 R̄ 가르지 못함, 물 적음 PT-C 가 더 지킨다) 과 문턱은 바뀌지 않는다. 이 절은 이미 저장된 평가 출력 (`runs/ptc_other/pour/eval/`) 에서 사용자의 영상 관찰을 숫자로 적는 서술 항목이다 (사후 분석이라 판정으로 쓰지 않는다).
+
+### 24.0 Motivation and exposure
+
+- 사용자의 관찰 (Paper 와 Lab 을 거쳐): (사용자 요청). Paper 는 `high_episode_1` 에서 DINO-WM 이 step 5 부터 상자 아래에 물 층을 그리고 step 15 (물줄기가 닿기 전) 에 상자가 차는 반면, PT-C 는 물줄기가 닿은 뒤에 찬다고 확인했다.
+- 지금 판정 양 R̄ (step 50–59) 은 붓기가 끝난 뒤의 물 양만 보므로, 붓기 전에 상자가 미리 차는 현상을 잡지 못한다. 이 절은 그 현상을 모든 평가 episode 에서 숫자로 확인한다.
+
+### 24.1 Definitions (CPU, 저장 평가 npz 만 사용)
+
+- 입력: `runs/ptc_other/pour/eval/DINOWM_pour.npz` 와 `PTC_pour_s0_e26..30.npz` 의 상자 띠 물 pixel `px/band/<real|encdec|roll>/<ind|low|high>` (model step k = 4–59).
+- episode 마다 붓기 시작 step `t_pour`:
+  - 기준 끝 물 양 `B_end` = 그 episode 의 Real 상자 띠 물 pixel 의 step 50–59 평균.
+  - 문턱 `θ_ep = max(100, 0.10 × B_end)` (224 화면 상자 띠 pixel, 100 px 는 빈 상자의 작은 잡음을 거르는 하한, 0.10 × B_end 는 17절의 붓기 시작 기준). 같은 episode 의 Real, Enc-Dec, 두 model 모두에 같은 `θ_ep` 를 쓴다.
+  - `t_pour(X)` = step 4–59 가운데 `B_X(k) ≥ θ_ep` 인 가장 이른 step k. 끝까지 넘지 못하면 "문턱 미도달" 으로 따로 센다.
+- 양 1 (이른 채움 `P_early` 와 정규화 비 `r_early`):
+  - `t_pour(Real) ≥ 5` 인 episode 마다 (붓기 전 창 `k = 4 .. t_pour(Real) − 1` 이 비지 않음; 제외된 episode 수를 group 마다 적음),
+  - `P_early(X)` = `k = 4 .. t_pour(Real) − 1` 의 상자 띠 물 pixel 평균, `r_early(X) = P_early(X) ÷ B_end`.
+  - PT-C 는 episode 마다 다섯 checkpoint 의 평균을 먼저 낸다.
+  - group 마다 (InD, 물 적음, 물 많음) Real, Enc-Dec, DINO-WM, PT-C 의 평균을 적고, 짝 차 `Δ_early = P_early(PT-C) − P_early(DINO-WM)` 와 `Δ_r = r_early(PT-C) − r_early(DINO-WM)` 의 95 % 구간을 episode 짝 bootstrap (`default_rng(0)`, 10,000 번) 으로 낸다 (음수면 PT-C 가 미리 차는 양이 적음).
+- 양 2 (채움 시점 차 `Δt_pour` 와 이른 채움 episode 비 `S_early`):
+  - `t_pour(Real)` 과 `t_pour(X)` 가 모두 유한한 episode 에서 `Δt_pour(X) = t_pour(X) − t_pour(Real)` 의 group 평균과 중앙값 (음수면 Real 보다 일찍 참). "문턱 미도달" episode 수는 따로 적는다.
+  - `S_early(X)`: `t_pour(Real) ≥ 5` 인 episode 가운데 `t_pour(X) ≤ t_pour(Real) − 3` (원본 15 frame 이상 먼저 참) 인 비 (PT-C 는 다섯 checkpoint 의 평균). `t_pour(X) < t_pour(Real)` (1 step 이상 먼저) 의 비도 함께 적는다.
+- 도구 확인 (`V-early-read`): group 마다 Enc-Dec 의 `P_early` 평균이 100 px 아래이고 `|t_pour(Enc-Dec) − t_pour(Real)|` 의 중앙값이 1 step 이하인지 함께 적는다 (decoder 자체가 물을 미리 그리지 않음을 확인).
+- 서술이므로 판정 문장은 바꾸지 않고, 결과는 `result.md` 의 새 절로 덧붙인다. 같은 두 양의 값 전 검증은 `20261209_water_acwm_match` 22절에 등록한다.
+
+## 25 Pour Water R-TF seed 0: testing teacher forcing on long-horizon water pouring (2026-12-09T10:23:33 UTC, 사용자의 말 (Paper 와 Lab 을 거쳐), Lab 의 부탁, 새 run 의 값 전)
+
+1–24절의 판정, 문턱, 예측은 바뀌지 않는다. 4.3절과 16.4절의 PT-C 판정 문장도 바뀌지 않는다. 이 절은 우리 model 을 PT-C 에서 R-TF (같은 PT-C 꼴, teacher forcing) 로 바꿀지 정하기 위한 ACWM Pour Water 시험 (`R-TF (pour)`, seed 0) 의 조건, 값 전 판정 규칙 (`R̄` 와 이른 채움), 범위 안 치우침 단서, 예측을 더한다.
+
+### 25.0 Why, and exposure
+
+- 사용자의 말 (Paper 와 Lab 을 거쳐, 2026-12-09): `(사용자 요청)` (높은 우선순위).
+- 노출 (이미 기록된 결과):
+  - ACWM Pour Water (`result.md` 4–5절): PT-C (pour) 와 DINO-WM (`train_pw_h1f5` epoch 6) 모두 gate 를 넘었고, 물 많음 (`high`, step 50–59) `R̄` 는 PT-C 0.055 대 DINO-WM 0.094 (D −0.039, 가르지 못함), 물 적음 (`low`) 은 PT-C 0.343 대 DINO-WM 0.207 (D +0.136, PT-C 가 더 지킨다) 이었다.
+  - 24절의 이른 채움 서술 수치 (`P_early`, `r_early`, `S_early`) 와 `R-TF (pour)` 의 값은 아직 보지 않았다.
+  - cloth 긴 rollout (`../20261208_long_rollout/result.md` 6–8절): R1 (R-TF, 세 seed) 은 9 step (W1) 은 통과했으나 10–25 step (W2) 에서 세 seed 모두 범위 안 gate (G-long, e ≤ 0.20) 를 넘지 못했다.
+- 핵심 물음: 56 step 긴 rollout (step 50–59 평가) 과 붓기 전 빈 상자 유지 (이른 채움 억제) 가 동시에 요구되는 ACWM Pour Water 에서, teacher forcing (`R-TF`) 이 PT-C 만큼 범위 안 gate, 끝 물 양 유지 (`R̄`), 이른 채움 억제를 지켜내는가.
+
+### 25.1 The row (단일 독립 변수: 학습 방식)
+
+- 행 이름: `R-TF (pour)` (seed 0, 예비).
+- 독립 변수 (`PT-C (pour)` seed 0 과 다른 단 하나): 학습 때 clip 13 안의 frame k = 4–10 을 예측하는 방식만 자기 출력 7 step rollout 에서 teacher forcing 으로 바꾼다 (step k 마다 실제 frame k − 1 의 (q, p) 를 입력으로 넣어 frame k 의 (q, p) 를 맞춤, 기전 설계 27.1절의 R1 과 동일).
+- 고정 조건 (`PT-C (pour)` seed 0 과 동일, 16–19절): 같은 `valid_episodes.json` 학습 목록, 같은 clip 시작 범위 (원본 0–239), 같은 표준화 통계, 같은 network 꼴과 (q, p) loss 무게, 같은 61,170 step, batch 8, lr 5e-5 warmup 611 뒤 cosine, fp32, checkpoint `e26..e30` 다섯. 처음 weight 와 batch 차례가 `PT-C (pour)` seed 0 과 bit 같다 (`V-pair-pour-tf`).
+- 평가 도구와 창 (17절, 19절과 동일): 기준 DINO-WM (`train_pw_h1f5` epoch 6) 의 decoder, 10월 `eval_pour_water.py` 의 HSV 물 mask 와 상자 띠, 실제 frame 0–3 뒤 step 4–59 rollout (56 step), `R̄` 창 step 50–59, `V-read ≥ 0.70`, 작은 차 256 px 규칙.
+- gate (17절과 동일): InD 에서 G1 (step 50–59 Enc-Dec 0.90–1.10 배), G2 (step 50–59 rollout 오차 e ≤ 0.20), G3 (step 4–59 one step E1 ≤ 0.80), checkpoint 다섯 가운데 넷 이상.
+- card 규칙: 14절, 20절 (card 차이 무시) 을 따라 비는 GPU 에서 학습과 평가를 실행하고 card 와 host 는 run 기록에만 적는다.
+
+### 25.2 Pre-value verdict rules (seed 하나, 예비)
+
+두 판정을 따로 낸다. 하나는 끝 물 양 유지 (`R̄`), 다른 하나는 붓기 전 이른 채움 억제다.
+
+1. 끝 물 양 유지 `H-tf-pour-R` (step 50–59, 상자 띠 `R̄`, 물 많음 `high` 판정, 물 적음 `low` 둘째):
+   - 양: `D = R̄(R-TF) − R̄(PT-C)` (짝 bootstrap, 12.1절과 동일). 같은 표에 `R-TF 대 DINO-WM` 도 적는다.
+   - 표시 (4.1절 문턱: 0.10, 0.05): "R-TF 가 더 지킨다" (`D ≥ +0.10`, 아래 끝 > 0), "다르지 않다" (`|D| < 0.05`, 구간 `−0.10 … +0.10` 안), "R-TF 가 덜 지킨다" (`D ≤ −0.10`, 위 끝 < 0), 그 밖은 "가르지 못함". gate 를 못 넘으면 `"읽지 않음 (R-TF 의 gate)"`.
+   - `H-tf-pour-R` 참: `high` 표시가 "R-TF 가 더 지킨다". 거짓: "다르지 않다" 또는 "R-TF 가 덜 지킨다". 가르지 못함: 그 밖.
+   - 교체 유지 관점 (`H-tf-pour-R-hold`, `high` 와 `low` 각각): "R-TF 가 더 지킨다" 또는 "다르지 않다" 이면 유지, "R-TF 가 덜 지킨다" 또는 gate 실패면 못 미침, 그 밖은 가르지 못함.
+   - 23절 단서: `high` 문장에 `"원본의 물 많음 시험은 처음부터 컵 밖 물이 있다 (5.6 %)"` 를 붙인다.
+2. 이른 채움 억제 `H-tf-pour-early-hold` (값 전 사전 등록, 24.1절과 `water_acwm_match` 22절의 식):
+   - 양 (24.1절과 동일): episode 마다 `B_end = mean(Real[50..59])`, `θ_ep = max(100, 0.10 × B_end)`, `t_pour(X)`, 자격 episode (`t_pour(Real) ≥ 5`), 붓기 전 창 `k = 4 .. t_pour(Real) − 1` 의 평균 물 pixel `P_early(X)` 와 정규화 비 `r_early(X) = P_early(X) ÷ B_end`, 채움 시점 차 `Δt_pour(X)`, 3 step 이상 이른 채움 비 `S_early(X)` (1 step 이상 `S_early_1step` 함께).
+   - 도구 확인 (`V-early-read`): `Enc-Dec` 의 `P_early` 평균 < 100 px, `median(|t_pour(Enc-Dec) − t_pour(Real)|) ≤ 1` step, 자격 episode 비율 ≥ 0.80.
+   - 주 견줌 (`high` 판정, `ind`·`low` 와 `R-TF 대 DINO-WM` 은 서술): `Δ_r = r_early(R-TF) − r_early(PT-C)` (episode 짝 bootstrap, `default_rng(0)`, 10,000 번, 95 %).
+   - 표시 (두 행 모두 gate 와 `V-early-read` 통과 시):
+     - "R-TF 가 더 미리 그린다": `Δ_r ≥ +0.10`, 아래 끝 > 0.
+     - "R-TF 가 덜 미리 그린다": `Δ_r ≤ −0.10`, 위 끝 < 0.
+     - "다르지 않다": `|Δ_r| < 0.05`, 구간 `−0.10 … +0.10` 안.
+     - 그 밖은 "가르지 못함".
+   - `H-tf-pour-early-hold` ("R-TF 가 PT-C 만큼 이른 채움을 억제한다", `high`):
+     - 참: 표시가 "다르지 않다" 또는 "R-TF 가 덜 미리 그린다".
+     - 거짓: 표시가 "R-TF 가 더 미리 그린다".
+     - 가르지 못함: 그 밖 (또는 gate · `V-early-read` 실패).
+
+### 25.3 Companion clue: in-range water bias b and movement ratio m (서술, 단서 규칙)
+
+- 범위 안 치우침 `b_ind(W)` (기전 설계 60.4절, 여러 양 설계 38.3절의 꼴): `ind_test` 상자 띠에서 `b_ind(W) = 창 W 안 k 의 평균 ln(P_roll(k) ÷ P_EncDec(k))` (부호 있음, `exp(b)` 배 함께) 를 창 `20–29`, `35–44`, `50–59` 마다 `R-TF`, `PT-C`, `DINO-WM` 셋 모두에서 계산한다.
+- 움직임 비율 `m(W)` (여러 양 설계 38.3절의 식, 표준화 전 DINOv2 token 공간): 창 `4–12`, `20–29`, `35–44`, `50–59` 마다 `R-TF` 와 `PT-C` 의 `m(W)` 와 copy `R̄` 를 함께 적는다.
+- 단서 규칙 (값 전): `H-tf-pour-R` 에서 "R-TF 가 더 지킨다" 가 나오고 step 50–59 에서 `b_ind(R-TF) > 0` 이며 `b_ind(R-TF) > b_ind(PT-C)` 이면 `"범위 안에서 물을 크게 그리는 치우침과 가르지 않음"` 을, `m(50–59) < 0.5` 이면 `"덜 움직여 양이 남는 것과 가르지 않음"` 을 판정 문장에 붙인다.
+
+### 25.4 Checks and predictions added
+
+- 시험: `V-tf` (frame 4 loss 가 `PT-C (pour)` 와 bit 같고 frame 5 부터 실제 입력), `V-pair-pour-tf` (`PT-C (pour)` seed 0 과 학습 방식·시각·card 만 다르고 처음 weight 와 batch 차례 bit 같음), `V-early-read` (25.2).
+- 예측 (Designer, 25.0 을 본 뒤, Analyst 가 기록; 1–7, 10–12 다음 번호 13–17):
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 13 | `R-TF (pour)` 가 gate (step 50–59 G2 ≤ 0.20 포함) 를 넘는다 | 30 % |
+| 14 | `H-tf-pour-R` (`high` `R̄`) 참 ("R-TF 가 더 지킨다") | 10 % |
+| 15 | `H-tf-pour-early-hold` 참 (gate 와 `V-early-read` 통과 + `R-TF` 가 `high` 에서 `PT-C` 만큼 이른 채움 억제) | 15 % |
+| 16 | gate 통과 조건부로, `R-TF (pour)` 의 `ind_test` step 50–59 `b_ind` 가 양수이고 `PT-C` 보다 크다 | 65 % |
+| 17 | `R-TF (pour)` 의 `high` `S_early` 가 `PT-C` 보다 크다 (서술 포함) | 60 % |
+
+- Designer 의 까닭: Pour Water 는 56 step 긴 rollout 이다. cloth 긴 rollout 에서 R1 세 seed 모두 10–25 step (W2) 의 G-long (0.20) 을 넘지 못했으므로 50–59 step 의 G2 통과 확률을 낮게 본다 (예측 13–15). teacher forcing 은 1 step 학습이라 긴 rollout 에서 양수 치우침과 이른 채움 증가가 나타날 가능성이 높다 (예측 16–17).
+- 비용 어림: 학습 3–5 시간 (RTX 3060 / 3090, teacher forcing 이라 PT-C 의 절반 안팎, 3–4 GiB), 평가 0.5 시간 (0 CU).
+- 요청: Coder 는 `R-TF (pour)` 학습·평가 (`early_fill` 과 `b_ind`, `m` 포함, 기존 통과 file 수정 금지), Engineer 는 code V 와 값 V, Hardware 는 실행, Analyst 는 예측 13–17 기록과 봉인 읽기 및 영상 비교 (`GT | PT-C | R-TF`, InD 3 + high 5 + low 3).
+
+## 26 Three gaps in 25: which group the m note reads, a PT-C gate failure, and the low-group values (2026-12-09T12:11:45 UTC, Engineer 의 code V (기록 44절, 8a4c6a2a) 와 Lab 의 물음, R-TF (pour) 의 값 전)
+
+1–25절의 판정, 문턱, 예측 13–17 은 바뀌지 않는다. 25절에서 정하지 않은 두 곳을 정하고, 25.0 의 글 하나를 고친다. R-TF (pour) 의 값은 아무도 보지 않았다.
+
+### 26.1 The m note reads the group of the mark (25.3)
+
+- 정함: `m(50–59) < 0.5` 의 단서를 붙일지는 "R-TF 가 더 지킨다" 가 나온 group 의 `m(50–59)` 로 본다. `high` 의 `H-tf-pour-R` 문장에는 `high` 의 m, `low` (둘째) 의 문장에는 `low` 의 m 을 쓴다.
+- `ind` 의 m 과 다른 창 (4–12, 20–29, 35–44) 의 m 은 서술로 같은 표에 적고, 단서를 붙이는 데 쓰지 않는다.
+- 까닭: 단서가 막으려는 것은 "그 group 에서 R-TF 가 덜 움직여 끝 물 양이 남아 보이는 것" 이다. 표시와 같은 group 의 움직임을 보아야 그 물음에 답한다.
+- b 의 단서도 25.3 대로 `ind` 의 `b_ind(50–59)` 를 쓴다 (범위 안 치우침이라 `ind` 다). 바뀌지 않는다.
+
+### 26.2 A PT-C gate failure (25.2)
+
+- 사실: PT-C (pour) seed 0 은 이미 gate 를 넘었다 (result 4–5절). 같은 평가 출력을 쓰므로 이 경우는 생기지 않는다고 본다. 평가를 다시 돌려 PT-C 가 gate 를 넘지 못하면 다음과 같이 적는다.
+- 정함: 짝인 PT-C 가 gate 를 넘지 못하면 `H-tf-pour-R`, `H-tf-pour-R-hold`, `H-tf-pour-early-hold` 를 모두 `"읽지 않음 (PT-C 의 gate)"` 로 적는다. "가르지 못함" 으로 적지 않는다.
+- 까닭: "가르지 못함" 은 두 행을 읽었으나 차가 문턱 사이에 있을 때의 표시다. 짝을 읽을 수 없으면 견줌 자체가 없다. R-TF 가 gate 를 넘지 못한 경우는 25.2 대로 hold 를 "못 미침" 으로 적는다 (교체할 행이 기준을 넘지 못함).
+- `V-early-read` 를 넘지 못한 group 은 25.2 대로 `H-tf-pour-early-hold` 를 `"읽지 않음 (V-early-read)"` 로 적는다 (water_acwm_match 22.1 과 같은 말).
+
+### 26.3 Correction to the exposure line of 25.0
+
+- 25.0 의 "물 적음 (`low`) 은 PT-C 0.343 대 DINO-WM 0.207 (D +0.136, PT-C 가 더 지킨다)" 의 두 값은 Designer 의 잘못이다. result 4.1 의 값은 PT-C 0.127, DINO-WM −0.009 다 (D +0.136 [+0.083, +0.190] 은 같다).
+- 이 줄은 노출 기록이고 규칙과 예측에 쓰지 않았다. 판정과 예측 13–17 은 바뀌지 않는다.
+
+## 27 Three more cells from the v2 report: R-TF gate and early-hold, V-read and hold, both gates (2026-12-09T12:14:35 UTC, Coder1 의 v2 보고 (`pour_rtf_report_v2.py` b888cfdd) 와 Lab 의 물음, R-TF (pour) 의 값 전)
+
+1–26절의 판정, 문턱, 예측 13–17 은 바뀌지 않는다. 25–26절이 정하지 않은 칸 셋을 정한다. R-TF (pour) 의 값은 아무도 보지 않았다.
+
+### 27.1 Rule
+
+- 읽지 못하는 까닭이 있으면 표시 대신 `"읽지 않음 (<까닭>)"` 을 적는다. "가르지 못함" 은 두 행을 모두 읽었는데 차가 문턱 사이에 있을 때만 쓴다 (26.2 와 같은 뜻).
+- 하나 다른 경우: R-TF 의 gate 실패는 교체할 행이 기준을 넘지 못한 결과라 `H-tf-pour-R-hold` 를 "못 미침" 으로 적는다 (25.2, 26.2 와 같다).
+
+### 27.2 The three cells
+
+| 경우 | H-tf-pour-R | H-tf-pour-R-hold | H-tf-pour-early-hold |
+|---|---|---|---|
+| (a) R-TF 만 gate 실패 | 읽지 않음 (R-TF 의 gate) | 못 미침 | 읽지 않음 (R-TF 의 gate) |
+| (b) 그 group 의 V-read 실패 (Enc-Dec ÷ 실제 < 0.70) | 읽지 않음 (V-read) | 읽지 않음 (V-read) | 그 group 의 이른 채움은 V-early-read 로 본다 (26.2) |
+| (b') 작은 차의 규칙으로 남는 step 이 넷 아래 | 읽지 않음 (작은 차) | 읽지 않음 (작은 차) | 같음 |
+| (c) 두 행 모두 gate 실패 | 읽지 않음 (두 행의 gate) | 읽지 않음 (두 행의 gate) | 읽지 않음 (두 행의 gate) |
+
+- (a) 의 까닭: 이른 채움 `r_early` 는 rollout 그림에서 낸다. gate 를 넘지 못한 행의 그림은 범위 안에서도 물 양이 맞지 않아 붓기 전 상자 pixel 의 뜻이 정해지지 않는다. 교체의 결론은 R-hold 의 "못 미침" 이 이미 낸다.
+- (b) 의 까닭: V-read 는 측정 도구가 그 group 의 물 양을 읽는지 보는 확인이다. 도구가 읽지 못하면 두 행의 차도 읽을 수 없다. V-read 는 행과 상관없이 group 마다 정해지므로 R-TF 와 PT-C 에 같다.
+- (c) 의 까닭: 기준 행 (PT-C) 이 gate 를 넘지 못하면 견줌이 없다 (26.2). R-TF 의 실패도 함께 적기 위해 까닭을 "두 행의 gate" 로 쓴다. PT-C (pour) seed 0 은 이미 gate 를 넘었으므로 (result 4–5절) (c) 와 PT-C 만의 실패는 생기지 않는다고 본다.
+- 차례: gate → V-read → 작은 차 → V-early-read. 앞의 까닭이 있으면 뒤의 확인은 적지 않는다.
+- 판정 문장에는 읽지 않은 까닭을 적고, 서술 표에는 읽은 값 (gate 를 넘지 못한 행의 R̄ 과 r_early 포함) 을 함께 적는다.
+
+## 28 "다르지 않다" when an interval end is exactly ±0.10 (2026-12-09T12:18:23 UTC, Engineer 의 기록 (50–51절) 과 Lab 의 물음, R-TF (pour) 의 값 전)
+
+- 1–27절의 판정, 문턱, 예측은 바뀌지 않는다.
+- 정함: "다르지 않다" 의 구간 조건 "−0.10 … +0.10 안" 은 끝을 넣지 않는다 (아래 끝 > −0.10 이고 위 끝 < +0.10). 구간 끝이 정확히 −0.10 이나 +0.10 이면 "다르지 않다" 가 아니다. `|D| < 0.05` 도 끝을 넣지 않는다. R̄ 의 표시 (25.2 의 1) 와 이른 채움 `Δ_r` 의 표시 (25.2 의 2) 에 같다.
+- 까닭: 이 설계의 앞 판독 (`po_read_v5`) 과 여러 양 설계의 계산이 같은 법 (끝 제외) 이다. 두 판독이 같은 법을 쓰게 한다.
+
+## 29 Pour Water seed 1: the PT-C and R-TF pair, and reading two seeds (2026-12-09T21:01:52 UTC, Lab 의 물음 (비는 RTX 3090 둘), seed 1 의 값 전)
+
+1–28절의 판정, 문턱, 예측은 바뀌지 않는다. 이 설계에는 Pour Water 의 seed 1 이 없었다. 이 절이 seed 1 의 짝과 두 seed 의 읽기를 정한다.
+
+- 노출: Designer 는 Pour Water 의 seed 0 판정 (result 4–7절: PT-C 대 DINO-WM, R-TF 대 PT-C) 을 보았다. seed 1 의 값은 없다.
+
+### 29.1 The pair (a)
+
+- 행: `PT-C (pour)` seed 1, `R-TF (pour)` seed 1. 두 행을 함께 학습한다.
+- recipe: 두 행 모두 seed 0 의 같은 행과 같다 (16–19절, 25.1). 바뀌는 칸은 seed 하나다 (처음 weight 와 batch 차례).
+- `V-pair-pour-tf` (25.4) 는 seed 1 끼리 본다. `R-TF (pour)` seed 1 의 config 가 `PT-C (pour)` seed 1 과 학습 방식 칸 하나만 다르고, 처음 weight 와 batch 차례가 bit 같으며, frame 4 의 loss 항이 bit 같다 (`V-tf`).
+- card 는 run 기록에 적는다 (RTX 3090).
+
+### 29.2 Two-seed reading (b)
+
+- 행의 값: seed 마다 R̄ (checkpoint 다섯의 평균) 을 내고, 행의 값은 gate 를 넘은 seed 의 평균이다. 구간은 12.1 의 짝 bootstrap 을 같은 뽑기로 모든 행, seed, checkpoint 에 쓰고 seed 평균을 뽑기마다 낸다. DINO-WM 은 기준 run 하나 (`train_pw_h1f5` epoch 6) 다.
+- 표시 (4.1 의 문턱과 28절의 끝 제외에 seed 조건을 더함, 여러 양 설계 36.2 와 같은 꼴):
+  - "R-TF 가 더 지킨다": D ≥ +0.10, 아래 끝 > 0, R-TF 의 작은 seed 값 > PT-C 의 큰 seed 값.
+  - "R-TF 가 덜 지킨다": D ≤ −0.10, 위 끝 < 0, R-TF 의 큰 seed 값 < PT-C 의 작은 seed 값.
+  - "다르지 않다": |D| < 0.05, 구간이 −0.10 … +0.10 안 (끝 제외), 같은 seed 번호끼리의 차가 모두 |·| < 0.10.
+  - 그 밖은 가르지 못함.
+- 다시 읽는 판정: `H-tf-pour-R` (물 많음), `H-tf-pour-R-hold` (물 많음, 물 적음), `H-tf-pour-early-hold` (물 많음). 문장에 "(두 seed)" 를 붙인다. seed 0 의 판정 (result 6–7절) 은 지우지 않고 새 절로 나란히 적는다.
+- 이른 채움: `r_early` 는 episode 마다 행의 seed 와 checkpoint 의 평균이고 Δ_r 은 episode 짝 bootstrap (25.2) 이다. 표시에 같은 seed 조건을 더한다 ("더 미리 그린다" 와 "덜 미리 그린다" 는 seed 값이 겹치지 않아야 하고, "다르지 않다" 는 같은 seed 끼리의 차가 0.10 안).
+- gate 는 seed 마다 본다 (17절). 한 행의 seed 1 만 gate 를 넘지 못하면 그 행의 값은 seed 0 이고 다른 행은 두 seed 의 평균이며, 판정에 "(seed 1 은 gate)" 를 붙인다 (여러 양 설계 44절과 같은 법). R-TF 가 두 seed 모두 gate 를 넘지 못하면 27.2 (a) 대로다. PT-C 가 두 seed 모두 넘지 못하면 26.2 대로다.
+- 25.3 의 단서 (b_ind, m) 는 seed 평균의 b 와 m 으로 보고, seed 마다의 값과 조건을 서술로 적는다 (여러 양 설계 44절과 같은 법).
+- V-read, 작은 차, `V-early-read` 는 Enc-Dec 와 실제에서 나오므로 seed 와 상관없다. seed 0 의 값을 쓴다.
+
+### 29.3 What stays on seed 0 (c)
+
+- 16.4 의 PT-C 대 DINO-WM 판정 ("물의 양", result 4–5절) 은 seed 0 으로 남는다. PT-C 두 seed 대 DINO-WM 의 값은 서술로 같은 표에 적는다.
+- 예측 10–17 은 seed 0 으로 읽은 대로 남는다. seed 1 로 다시 읽지 않는다.
+- 24절의 이른 채움 서술 (PT-C 대 DINO-WM) 은 seed 0 으로 남는다.
+
+### 29.4 GPU kind (d)
+
+- 학습 card 의 차이는 14, 20절대로 무시한다. RTX 3090 에서 학습해도 된다. 두 행을 같은 종류의 card 에서 학습하면 짝의 조건이 더 깨끗하다 (권함, 규칙은 아님).
+- 평가는 seed 0 과 같은 종류의 card (RTX 3060) 에서 한다. 까닭: 보고는 모든 행의 Enc-Dec 와 실제 pixel 이 DINO-WM 평가 file 의 것과 같은지 (차 0) 확인한다 (보고 v4 의 `encdec_max_abs_px_vs_DINOWM`). 다른 종류의 card 에서 decoder 를 실행하면 이 값이 0 이 아닐 수 있다. 3060 이 비지 않아 3090 에서 평가하면, Engineer 가 그 차를 먼저 계산해 Lab 에 알리고 Lab 이 정한다.
+
+## 30 Seed 1 also changes the clip split (2026-12-09T21:04:38 UTC, Coder1 의 사실 (Lab 이 전함), seed 1 의 값 전)
+
+- 사실 (Coder1): `lh_common.split_clips(n, seed)` 는 seed 를 따른다. seed 1 은 seed 0 과 다른 90 % 의 clip 으로 학습하고 다른 10 % 로 검증한다. cloth 의 seed 들도 그랬다. 시험 set (ind, low, high) 은 split 과 상관없다.
+- 정함: 29.1 의 "바뀌는 칸은 seed 하나다 (처음 weight 와 batch 차례)" 에 학습·검증 clip 의 나눔을 더한다. 이 나눔은 seed 의 한 부분으로 보고 seed 사이의 차에 포함된다. `valid_episodes.json` 의 episode 목록과 clip 시작 범위 (25.1) 는 seed 0 과 같다.
+- 짝의 조건: `PT-C (pour)` seed 1 과 `R-TF (pour)` seed 1 은 같은 seed 라 같은 나눔을 쓴다. `V-pair-pour-tf` 가 이것도 확인한다 (나눔의 clip 목록이 bit 같음). 나눔에서 나오는 다른 칸 (표준화 통계를 학습 clip 에서 내면 그 값) 도 짝의 두 행에 같아야 한다.
+- 1–29절의 판정, 문턱, 예측은 바뀌지 않는다.
+
 ## Record
 
 - 2026-12-08T04:59:11 UTC: 썼다 (사용자의 말 둘, Lab 의 부탁, Hardware 의 사실. 0절의 값을 본 뒤, 새 run 의 값 전).
@@ -341,3 +542,11 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 - 2026-12-08T12:57:36 UTC: 20절을 더했다 (마감 동안 평가는 비는 GPU 에서, card 는 run 기록에만, 같음 확인은 그대로, 한계에 card 섞임. 사용자의 말, Lab 의 결정). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `4e31f1d6353319a0` 다.
 - 2026-12-08T16:33:14 UTC: 21절을 더했다 (Push Sand R-TF 를 card 가 빌 때만 서술 행으로, gate 와 R̄ 와 범위 안 치우침. 사용자의 말 (Paper 와 Lab 을 거쳐), Lab 의 결정, 새 run 의 값 전). 1–20절의 판정, 문턱은 바뀌지 않았다. 앞 판은 sha256 `761470f64cbc6f6d` 다.
 - 2026-12-09T01:49:54 UTC: 22절을 더했다 (16.4 의 Pour Water 마감 02:00Z 를 04:00Z 로 읽음, 예측 12 는 숫자를 두고 04:00Z 로 읽음. 사용자의 말 (Lab 이 전함), Lab 의 결정, Pour Water 의 값 전). 1–21절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `c284aab29416d3b6` 다.
+- 2026-12-09T06:26:54 UTC: 23절을 더했다 (원본 ACWM 시험의 서술 단서: Push Sand 는 범위 밖에서 접촉도 많음 (0.99 대 0.81), Pour Water 물 많음은 frame 0 컵 밖 물 5.6 %. sand_acwm_match 33절과 water_acwm_match 12절의 사실, Lab 의 부탁). 1–22절의 판정, 문턱과 결과는 바뀌지 않았다. 앞 판은 sha256 `7159cb797884e135` 다.
+- 2026-12-09T09:27:42 UTC: 24절을 더했다 (Pour Water 이른 채움 서술 항목: 영상을 본 뒤 세운 물음으로 판정 밖, t_pour 문턱 max(100, 0.10 × B_end), 양 1 이른 채움 P_early 와 r_early 및 짝 bootstrap, 양 2 채움 시점 차와 이른 채움 비 S_early, V-early-read. 사용자의 관찰, Lab 의 부탁). 1–23절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `d03c64dedc3b9b64` 다.
+- 2026-12-09T10:23:33 UTC: 25절을 더했다 (ACWM Pour Water R-TF seed 0: PT-C 대 R-TF 단일 독립 변수, step 50–59 R̄ 판정 H-tf-pour-R 과 유지 관점, 값 전 이른 채움 판정 H-tf-pour-early-hold, 범위 안 치우침 b_ind 와 움직임 비 m 단서, 예측 13–17. 사용자의 말과 Lab 의 부탁, 새 run 값 전). 1–24절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `c0d199bc64840379` 다.
+- 2026-12-09T12:11:45 UTC: 26절을 더했다 (25절의 빈 곳: m 단서는 표시가 나온 group 의 m(50–59), PT-C 의 gate 실패는 세 판정 모두 읽지 않음 (PT-C 의 gate), V-early-read 실패의 말, 25.0 의 물 적음 값 고침 (0.127, −0.009). Engineer 의 code V 와 Lab 의 물음, R-TF (pour) 의 값 전). 1–25절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `31e05190774b282a` 다.
+- 2026-12-09T12:14:35 UTC: 27절을 더했다 (v2 보고에서 나온 칸 셋: R-TF 만 gate 실패면 early-hold 읽지 않음, V-read 와 작은 차 실패면 R 과 hold 읽지 않음, 두 행 모두 gate 실패면 세 판정 읽지 않음 (두 행의 gate), 확인의 차례. Coder1 의 v2 보고와 Lab 의 물음, R-TF (pour) 의 값 전). 1–26절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `9b209502df74f7e7` 다.
+- 2026-12-09T12:18:23 UTC: 28절을 더했다 ("다르지 않다" 의 구간 끝 ±0.10 은 넣지 않음, po_read_v5 와 같은 법. Engineer 의 기록과 Lab 의 물음, R-TF (pour) 의 값 전). 1–27절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `e66143c3b317d2e1` 다.
+- 2026-12-09T21:01:52 UTC: 29절을 더했다 (Pour Water seed 1: PT-C 와 R-TF 의 짝, V-pair-pour-tf 를 seed 1 끼리, 두 seed 읽기 (seed 조건, 끝 제외, H-tf-pour-R, hold, early-hold), gate 는 seed 마다, 단서는 seed 평균, PT-C 대 DINO-WM 판정과 예측 10–17 은 seed 0, 학습 card 는 무시하되 평가는 3060. Lab 의 물음, seed 1 의 값 전). 1–28절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `fc3f0fead59d8945` 다.
+- 2026-12-09T21:04:38 UTC: 30절을 더했다 (seed 1 은 학습·검증 clip 나눔도 바꾼다 (seed 의 한 부분), episode 목록과 시험 set 은 같음, 짝의 두 행은 같은 나눔과 그에서 나오는 칸을 쓰고 V-pair-pour-tf 가 확인. Coder1 의 사실, seed 1 의 값 전). 1–29절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `4fe87aa30f505d0c` 다.

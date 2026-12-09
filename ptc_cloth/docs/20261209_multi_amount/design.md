@@ -722,6 +722,82 @@ cloth_sim (`results/cloth_sim/README.md`) 을 본으로 쓴다. 양마다 split 
   1. b 단서: 그 창에서 PT-C-TF 의 b 가 학습 양 모두에서 0 보다 크고, 학습 양 모두에서 짝 PT-C 의 b 보다 클 때 붙는다. W2, W3 의 서술 표시에는 그 창의 b 를 쓴다.
   2. 두 단서가 붙는 곳은 TF − PT-C 의 견줌 둘 (H-TF-sand multi, single 과 그 서술 칸) 뿐이고, H-width-TF 에는 붙지 않는다. m 단서의 판단은 38.3 의 글대로 PT-C-TF 의 m(W1) 로 본다 (2.0 배와 학습 양 가운데 하나라도 0.5 아래). W2, W3 의 m(W) 는 서술로 함께 적는다.
 
+## 40 The scope of prediction 17 (2026-12-09T03:48:16 UTC, Engineer 의 물음, PT-C-TF 의 값 전)
+
+- 1–39절의 판정, 문턱, 단서 줄은 바뀌지 않는다.
+- 38.5 의 예측 17 ("TF 가 더 지킨다 가 나온 칸에 38.3 의 단서가 하나 이상 붙는다") 은 판정 칸 둘 (H-TF-sand multi 와 single 의 2.0 배 W1) 만 센다. 그 둘 가운데 "TF 가 더 지킨다" 인 칸이 없으면 예측 17 은 읽지 못함이다.
+- 까닭: 예측의 까닭 (38.5) 은 2.0 배 판정을 두고 썼다. 서술 칸에도 39절의 2 대로 단서를 붙이지만 이 예측에는 세지 않는다.
+
+## 41 Plate contact in the sand_sim test episodes (narrative caveat) (2026-12-09T06:13:34 UTC, 사용자의 말 (sand_acwm_match 30절), Lab 의 부탁, 접촉 값 전)
+
+- 1–40절의 판정, 문턱은 바뀌지 않는다. sand_sim 의 판정 (result 1–2절) 은 이미 나왔다. 이 절은 판정 뒤에 정하는 서술의 단서 규칙이고, 접촉의 값은 아무도 보지 않았다.
+- 양: sand_acwm_match 30.1 과 같은 법 (그 장면의 camera 와 판의 자세, 판 앞면 0.05 안의 모래, 접촉 frame 3 이상인 episode) 으로 sand_sim seed 0 의 시험 episode 에서 양마다 접촉 episode 비 E_c 와 접촉 frame 비 F_c 를 W1 (k 1–9 의 model frame 에 해당하는 원본 frame) 에서 낸다. 생성기가 적은 V-push 의 셈 (판에 닿은 알갱이) 도 함께 적는다.
+- 단서 규칙: 1.0 배나 2.0 배의 W1 에서 E_c 가 0.80 아래이면, result 의 H-width 와 H-model 문장에 "판이 모래에 닿지 않는 시험 episode 가 <1 − E_c> 이고, 그런 episode 는 copy 로도 양이 지켜진다" 를 붙인다. 서술로 접촉 episode 와 아닌 episode 의 R̄ 을 따로 적는다.
+- 0.80 은 V-push (5절, push 의 80 % 이상이 알갱이에 닿음) 와 같은 크기다.
+- 이 단서가 판정 (H-width 참, H-model 가르지 못함) 을 바꾸지는 않는다. 결과는 result 의 새 절로 쓴다.
+
+## 42 Connecting sand_sim PT-C-TF (38–40절) to the PT-C vs R-TF replacement decision (2026-12-09T10:23:33 UTC, 사용자의 말 (Paper 와 Lab 을 거쳐), Lab 의 부탁, PT-C-TF 의 값 전)
+
+1–41절의 판정 (`H-width`, `H-model`, `H-TF-sand`, `H-width-TF`), 문턱, 단서 규칙, 예측 1–17 은 바뀌지 않는다. 새 GPU run 은 없다. 이 절은 이미 진행 중인 `sand_sim` `PT-C-TF` (multi s0, single s0, 38–40절) 의 출력을 "우리 model 을 PT-C 에서 R-TF 로 바꿀지" 관점으로 읽는 값 전 규칙과 긴 창 (W2, W3) 치우침·안정성 연결 규칙을 더한다.
+
+### 42.0 Why, and exposure
+
+- 사용자의 말 (Paper 와 Lab 을 거쳐, 2026-12-09): `(사용자 요청)` (높은 우선순위).
+- 38–40절이 이미 갖춘 것: `PT-C-TF multi/single` (seed 0) 대 짝 `PT-C` 의 2.0 배 W1 `R̄` 견줌 (`H-TF-sand`), 범위 안 크기 치우침 `b_a(W)` (W1·W2·W3, 모든 행), 움직임 비율 `m(W)` (W1·W2·W3, `PT-C-TF` 와 짝 `PT-C`) 및 copy `R̄`, 긴 창 W2·W3 의 `G-long` (`1.0` 배 `|b(W)| ≤ 0.20`).
+- 보완할 지점 (값 전):
+  1. 38.4절의 `H-TF-sand` 는 "TF 가 PT-C 보다 더 지킨다" 를 묻는 판정이라 `"다르지 않다"` 가 거짓으로 분류된다. 교체 여부 ("R-TF 가 PT-C 만큼 버티는가") 에서는 `"다르지 않다"` 가 유지에 해당하므로, 교체 유지 읽기 (`H-TF-hold-sand`) 를 값 전에 따로 정한다.
+  2. cloth 긴 rollout 에서 R1 이 W1 은 넘기고 W2 에서 세 seed 모두 `G-long` 에 실패한 점과 연결해, `sand_sim` 에서도 W1 유지 판정 옆에 W2·W3 의 `G-long` 통과 여부와 `b_a(W)`, `m(W)` 를 반드시 붙이는 규칙을 값 전에 잠근다.
+- 노출: `PT-C-TF` 의 값은 아직 아무도 보지 않았다.
+
+### 42.1 Pre-value replacement reading (`H-TF-hold-sand`) and W2/W3 stability attachment
+
+- 대상: 38.4절과 같은 `2.0` 배 W1 의 `D = R̄_2.0(PT-C-TF) − R̄_2.0(PT-C)` (multi 와 single 각각, 4.3절 표시와 같은 뽑기).
+- `H-TF-hold-sand` (multi, single 각각, seed 하나, 예비):
+  - 참 (W1 유지): 표시가 "TF 가 더 지킨다" 또는 "다르지 않다".
+  - 거짓 (W1 못 미침): 표시가 "TF 가 덜 지킨다" (gate 실패 시 `"읽지 않음 (PT-C-TF 의 gate)"`).
+  - 가르지 못함: 그 밖.
+- 긴 창 W2·W3 안정성 및 치우침 연결 (값 전, 문장에 필수 부착):
+  - `H-TF-hold-sand` 와 `H-TF-sand` 의 판정 문장 옆에, `PT-C-TF` 와 짝 `PT-C` 의 학습 양 `b_a(W1, W2, W3)` (부호 있음, `exp(b)` 배), `m(W1, W2, W3)`, 그리고 1.0 배 `G-long` (W2, W3 통과 여부) 를 나란히 적는다.
+  - `PT-C-TF` 가 W1 에서 `H-TF-hold-sand` 참이지만 W2 의 `G-long` (`1.0` 배 `|b(W2)| ≤ 0.20`) 을 넘지 못하고 짝 `PT-C` 는 W2 의 `G-long` 을 넘으면, 문장에 `"짧은 창 W1 은 유지했으나 긴 창 W2 에서 범위 안 gate (G-long) 를 넘지 못해 교체 시 긴 rollout 안정성 손실이 확인됨"` 을 붙인다.
+  - 38.3절과 39절의 치우침 (`b`) 및 덜 움직임 (`m`) 단서 규칙은 바꾸지 않고 적용한다.
+- 38.4절의 서술 칸 (`PT-C-TF 대 DINO-WM` 같은 학습 양, 3.0 배, 0.5 배, W2·W3) 과 41절의 접촉 단서 (모든 양 `E_c = 1.000`, result 3–4절) 도 같은 표에 연결해 읽는다.
+
+### 42.2 Prediction added (Designer, 42.0 을 본 뒤, Analyst 가 기록; 13–17 다음 번호 18)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 18 | `PT-C-TF multi` 가 W2 의 `G-long` (1.0 배 `|b(W2)| ≤ 0.20`) 을 넘지 못한다 | 60 % |
+
+- Designer 의 까닭: cloth 긴 rollout 에서 R1 세 seed 모두 10–25 step (W2) 에서 `|b|` 가 0.226–0.337 로 커져 `G-long` 을 넘지 못했다. `sand_sim` W2 에서도 teacher forcing 의 누적 치우침이 같은 방향으로 나타날 가능성이 높다.
+- 구현: 38–40절의 평가·봉인 읽기 (`ma_read_tf_v1`) 가 이미 계산하는 `R̄`, 표시, `G-long`, `b_a(W)`, `m(W)` 만 쓰므로 새 학습·평가 run 이 필요 없고, Analyst 의 봉인 읽기 출력에 `H-TF-hold-sand` 와 W2 안정성 문구, 예측 18 만 추가하면 된다.
+
+## 43 PT-C-TF multi seed 1 (2026-12-09T19:54:31 UTC, Lab 의 물음 (비는 GPU 1), PT-C-TF multi 의 값 전)
+
+1–42절의 판정, 문턱, 단서 줄, 예측은 바뀌지 않는다. 38.4 의 "seed 1 을 더하면 36.2 의 두 seed 법을 쓴다" 에서 정하지 않은 행의 조건을 정한다.
+
+- 노출: Designer 는 sand_sim 두 seed 의 판정 (result 5–6절) 과 PT-C-TF single seed 0 의 판정 (result 7–8절) 을 보았다. PT-C-TF multi 의 값은 아무도 보지 않았다.
+- 행: PT-C-TF multi seed 1. 짝은 PT-C multi seed 1 (36.1, 학습과 평가가 이미 끝난 행) 이다.
+- 같은 것: 학습 split, recipe, 측정 decoder, 평가 code 는 PT-C-TF multi seed 0 (38.1) 과 같다. 바뀌는 칸은 seed 하나다.
+- V-pair-TF (38.2) 는 seed 1 끼리 본다. config 가 PT-C multi seed 1 과 학습 방식 칸 하나만 다르고, 처음 weight 와 batch 차례가 PT-C multi seed 1 과 bit 같으며, 첫 step 의 loss 항이 같은 weight 의 PT-C 첫 step 항과 bit 같다.
+- card: 다른 GPU 종류를 써도 된다 (6절의 "card 는 run 기록에만", 다른 dataset 설계 14, 20절). card 는 run 기록에 적는다.
+- 읽기 (36.2):
+  - H-TF-sand (multi) 와 H-TF-hold-sand (multi) 를 두 seed 의 표시로 다시 내고, 문장에 "(두 seed)" 를 붙인다. seed 0 의 판정은 지우지 않고 새 절로 나란히 적는다.
+  - 두 seed 의 표시에는 seed 조건이 더해진다. "TF 가 더 지킨다" 와 "TF 가 덜 지킨다" 는 두 seed 의 값이 겹치지 않아야 하고, "다르지 않다" 는 seed 마다의 차가 모두 0.10 안이어야 한다.
+  - gate 는 seed 마다 본다. seed 1 이 gate 를 넘지 못하면 seed 0 의 판정에 "(seed 1 은 gate)" 를 붙인다.
+  - 42.1 의 W2 G-long 줄은 seed 마다 보고, 두 seed 가 갈리면 둘 다 적는다.
+  - 38.3 의 단서 줄은 두 seed 의 표시에도 같은 조건으로 붙는다 (b 와 m 은 seed 마다와 평균).
+- 예측 13–18 은 seed 0 으로 읽는다. seed 1 로 다시 읽지 않는다.
+- H-width-TF (38.4) 는 PT-C-TF single seed 1 이 없으므로 seed 0 하나로 남는다.
+- 차례: PT-C-TF multi seed 0 의 판정이 먼저 나와도 되고 나중에 나와도 된다. 두 seed 의 절은 두 seed 가 모두 평가된 뒤에 쓴다.
+
+## 44 Two readings of 43 and 36.2 (2026-12-09T20:01:37 UTC, Coder1 의 물음, PT-C-TF multi 의 값 전)
+
+1–43절의 판정, 문턱, 단서 줄, 예측은 바뀌지 않는다. 43절과 36.2 의 글 두 곳을 이렇게 읽는다. Coder1 이 물은 기본값과 같다.
+
+- 두 seed 의 표시에 붙는 38.3 의 단서 줄 (b 가 양수이고 PT-C 의 b 보다 큼, m(W1) < 0.5) 은 seed 평균의 b 와 m 으로 본다. 평균은 행의 값에 든 seed (gate 를 넘은 seed) 로 낸다. 표시가 seed 평균의 값에서 나오므로 단서도 같은 값으로 본다. 기전 설계의 결과 27절 (Δu_bias_int 는 S 의 b 평균) 과 같은 법이다. seed 마다의 b, m 과 seed 마다 조건을 넘는지는 서술로 함께 적는다.
+- 36.2 에서 한 행의 seed 1 만 gate 를 넘지 못한 경우: 그 행의 값은 gate 를 넘은 seed (seed 0) 하나이고, 다른 행은 두 seed 의 평균이다. D 는 두 값의 차다. seed 조건은 행마다 남은 seed 로 보고, 같은 seed 번호끼리의 차는 두 행 모두에 있는 seed 로만 본다. 판정 문장에는 "(두 seed)" 대신 "(seed 1 은 gate)" 를 붙인다. 두 행을 모두 seed 0 으로 줄이지 않는다.
+- 까닭: 36.2 의 "그 행의 값은 seed 0 하나", "seed 조건은 남은 seed 로 쓴다" 는 이 법을 뜻했다. 같은 절의 "seed 0 의 판정에 … 붙인다" 는 Designer 가 느슨하게 썼다. sand_sim 두 seed 의 통과한 보고 (`ma_report_seeds.py`) 도 이 법이다.
+
 ## Record
 
 - 2026-12-08T15:27:53 UTC: 이 file 을 만들었다 (sand_sim, water_sim 의 양 셋 학습, H-width, H-model. 사용자의 말과 Lab 의 부탁, Coder0 과 Coder1 의 사실, 새 run 의 값 전).
@@ -755,3 +831,8 @@ cloth_sim (`results/cloth_sim/README.md`) 을 본으로 쓴다. 양마다 split 
 - 2026-12-09T02:56:06 UTC: 37절을 더했다 (water 의 V-decode 는 water/decoder/vdecode.json 의 passed 와 utc, 34절 문턱, 03:00Z 는 쓰지 않음, water decoder 는 sand 의 통과한 code, 물 pixel 정의. Coder1, Coder2 의 사실, Lab 의 결정, water_sim 의 값 전). 1–36절의 판정, 문턱, 읽기 규칙은 바뀌지 않았다. 앞 판은 sha256 `993d2e2f787c3b4e` 다.
 - 2026-12-09T03:02:19 UTC: 38절을 더했다 (sand PT-C-TF multi, single seed 0, 짝은 같은 학습 양의 PT-C seed 0, V-frame 은 쓰지 않고 범위 안 b 와 움직임 비 m 과 copy 의 R̄ 을 단서로, H-TF-sand 두 칸과 H-width-TF, 예측 13–17. 사용자의 말 (Lab 이 전함), Lab 의 부탁, 새 run 의 값 전). 1–37절의 판정, 문턱, 읽기 규칙은 바뀌지 않았다. 앞 판은 sha256 `98542218debe7a5a` 다.
 - 2026-12-09T03:04:04 UTC: 39절을 더했다 (짝 PT-C 두 행의 m(W) 를 다른 folder 의 rollout 으로 서술만, 판정 file 은 고치지 않음, 38.3 의 b 와 m 단서의 읽기 둘을 받음. Coder1 의 물음, 새 run 의 값 전). 1–38절의 판정, 문턱, 단서 줄은 바뀌지 않았다. 앞 판은 sha256 `afe88015e7751484` 다.
+- 2026-12-09T03:48:16 UTC: 40절을 더했다 (예측 17 은 판정 칸 둘 (H-TF-sand multi, single 의 2.0 배 W1) 만 셈. Engineer 의 물음, PT-C-TF 의 값 전). 1–39절의 판정, 문턱, 단서 줄은 바뀌지 않았다. 앞 판은 sha256 `df01ac099b7cbedc` 다.
+- 2026-12-09T06:13:34 UTC: 30절을 더했다 (밀대 접촉: 원본과 같은 법으로 센 접촉 episode 비와 접촉 frame 비, C1-contact (같은 action 과 생성 action 에서 원본 이상), C2-contact (양 사이 0.10 안, 못 넘으면 시작 반지름을 양에 맞춤), 알갱이와 층을 다시 고름 (r 0.035/0.05, L 1/2, 마찰 셋, 차례: 시간, V-settle, 접촉, frame 0 과 zoom V-look, C1), 예측 9–11. 사용자의 말, Lab 의 결정, model 의 값 전). 1–29절의 판정 꼴, 판정 양, 문턱은 바뀌지 않았다. 앞 판은 sha256 `b017472113120d35` 다.
+- 2026-12-09T10:23:33 UTC: 42절을 더했다 (진행 중인 sand_sim PT-C-TF 의 PT-C 대 R-TF 교체 관점 연결: H-TF-hold-sand, W1 유지 시에도 W2 G-long 실패·치우침 b·움직임 비 m 필수 부착 규칙, 예측 18; 새 run 없음. 사용자의 말과 Lab 의 부탁, PT-C-TF 값 전). 1–41절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `3558bde210fa36ca` 다.
+- 2026-12-09T19:54:31 UTC: 43절을 더했다 (PT-C-TF multi seed 1: 짝 PT-C multi seed 1, V-pair-TF 를 seed 1 끼리, card 는 기록만, H-TF-sand (multi) 와 H-TF-hold-sand (multi) 를 36.2 의 두 seed 법으로 다시 냄, W2 G-long 은 seed 마다, 예측은 seed 0 으로만, H-width-TF 는 seed 0. Lab 의 물음, PT-C-TF multi 의 값 전). 1–42절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `80d57ba074c412cd` 다.
+- 2026-12-09T20:01:37 UTC: 44절을 더했다 (두 seed 표시의 38.3 단서는 seed 평균의 b, m 으로; 한 행의 seed 1 만 gate 실패면 그 행은 seed 0, 다른 행은 두 seed 평균, 판정에 (seed 1 은 gate). Coder1 의 물음, 기본값과 같음, PT-C-TF multi 의 값 전). 1–43절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `028f595f9834f89c` 다.
