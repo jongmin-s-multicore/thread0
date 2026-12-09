@@ -523,6 +523,120 @@ Analyst 가 봉인 script (`results/lab/analysis/pusht_planning_ptc/pp_analyst_r
 - code, decoder 쌍 (나 측정 도구), episode, checkpoint 가 같은지의 확인은 바뀌지 않는다.
 - 한계에 더한다: 같은 견줌 안의 두 행이 다른 card 에서 평가될 수 있다. card 사이의 차는 token 의 상대 1e-3 안팎으로 표시의 문턱보다 훨씬 작다고 보지만, 이 시험 안에서 확인하지 않았다.
 
+## 21 R-TF on PushT planning: replacing rollout training with teacher forcing (2026-12-09T10:19:54 UTC, 사용자의 말 (Paper 와 Lab 을 거쳐), Lab 의 부탁, R-TF 의 값 전)
+
+1–20절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절은 우리 model 을 PT-C (자기 출력 7 step 학습) 에서 R-TF (같은 PT-C 꼴, teacher forcing) 로 바꿀지 정하기 위한 PushT planning 시험 (행 R-TF, seed 0) 의 조건, 판정 규칙, 범위 안 치우침 단서, 예측을 더한다.
+
+### 21.0 Why, and exposure
+
+- 사용자의 말 (Paper 와 Lab 을 거쳐, 2026-12-09): `(사용자 요청)` (높은 우선순위).
+- 노출 (이미 기록된 결과):
+  - PushT planning (`result.md` 1–2절): PT-C 는 D-eq 보다 칸 B (50 step) 에서 높았고 (0.40 대 0.17, Δ +0.23 [+0.03, +0.43], H-plan 참, H-clear 참), 칸 A (25 step) 는 가르지 못했으며 (0.84 대 0.72), 칸 C (75 step) 는 0.20 (4/20) 대 0.00 (0/20) 이었다. open-loop visual latent MSE 는 1 step 에서 PT-C 가 크고 (0.143 대 0.071) 10 step (50 env step) 에서 PT-C 가 작았다 (0.392 대 0.516).
+  - cloth mid4 (`../20261208_ptc_mechanism/result.md` 19–20절): R1 (R-TF, 세 seed) 은 gate 와 두 눈 셈 5 / 5 를 넘고 4.2 배 u 0.100 (PT-C 0.186, D −0.086, 가르지 못함; B 보다 덜 옮김) 을 냈으며, 범위 안 다섯 크기에서 천을 1.01–1.06 배 크게 그리는 치우침 (b +0.006 … +0.055) 이 있었다.
+  - cloth 긴 rollout (`../20261208_long_rollout/result.md` 6–8절): R1 은 9 step (W1) 은 세 seed 모두 넘겼으나 10–25 step (W2) 은 세 seed 모두 범위 안 gate (G-long, 1.00 배 e ≤ 0.20) 를 넘지 못했다 (b +0.226, +0.337, +0.332).
+- 핵심 물음: cloth 의 긴 rollout (W2) 에서 약했던 teacher forcing (R-TF) 이 PushT 의 먼 목표 planning (칸 B: horizon 10 / 50 env step, 칸 C: horizon 15 / 75 env step) 에서 PT-C 만큼 버티는가. 짧은 목표 (칸 A: horizon 5 / 25 env step) 에서도 뒤지지 않는가.
+
+### 21.1 The row (단일 독립 변수: 학습 방식)
+
+- 행 이름: `R-TF` (seed 0, 예비).
+- 독립 변수 (PT-C 와 다른 단 하나): 학습 때 clip 의 frame k = 4–10 을 예측하는 방식만 자기 출력 7 step rollout 에서 teacher forcing 으로 바꾼다 (step k 마다 직전 frame 의 예측 (q, p) 대신 실제 frame k − 1 의 (q, p) 를 입력으로 넣어 frame k 의 (q, p) 를 맞춘다. `../20261208_ptc_mechanism/design.md` 27.1절의 R1 과 같은 법).
+- PT-C 와 같게 고정하는 조건 (4절, 15절):
+  - network 꼴: [q_i, p_i] 와 action embedding 을 받아 (Δq_i, Δp_i) 를 내는 같은 PT-C 구조 (parameter 수 동일).
+  - data 와 학습량: 같은 18,382 궤적, 같은 clip 13 장 (model frame 13, raw 61), 같은 batch 8, 같은 61,170 optimizer step (본 frame 6,361,680, 예측한 frame 3,425,520 으로 PT-C 와 동일하고 D-eq 49,701 step 과 본 frame 수가 맞음), 같은 표준화 통계, 고정된 공개 proprio encoder.
+  - loss 와 optimizer: 같은 (q, p) 두 항의 MSE 와 무게, 같은 lr 5e-5, warmup 611 뒤 cosine, wd, fp32, dropout 0, compile 없음.
+  - 처음 weight 와 batch 차례: PT-C seed 0 과 bit 같게 맞춘다 (`V-pair-pp`).
+  - checkpoint: 마지막 step 61,170 하나를 planning 에 쓴다 (53,014 step 부터 다섯은 저장).
+- planning 조건 (5절, 15절): PT-C, D-eq 와 같은 목표 file (`targets_<칸>.pkl.json`), 같은 MPC-CEM 설정 (`seed 99`, sample 300, topk 30, opt step 30, alpha 1), 같은 4 frame history (anchor 0–3, env 가 그린 그림), 같은 세 칸:
+  - 칸 A (25 step, horizon 5, action 5, MPC 10 회까지, 50 episode)
+  - 칸 B (50 step, horizon 10, action 10, MPC 3 회까지, 30 episode)
+  - 칸 C (75 step, horizon 15, action 15, MPC 2 회까지, 20 episode). PT-C 가 이미 칸 B 에서 12/30 성공했으므로 7절의 Stage 3 조건 (한 행이라도 3 episode 이상 성공) 이 충족되어 R-TF 도 칸 A, B, C 를 모두 평가한다 (학습 발산 시 평가하지 않음).
+- card 규칙: 19–20절 (사용자의 지시: card 차이는 무시) 을 따르며 비는 GPU 에서 학습과 planning 을 실행하고 card 와 host 는 run 기록에만 적는다. 같은 code, 같은 목표 file, 같은 CEM seed 와 rollout 끊는 수의 확인은 유지한다.
+
+### 21.2 Pre-value verdict rules (seed 하나, 예비)
+
+두 견줌을 따로 낸다. 주 견줌은 교체 여부에 답하는 `R-TF 대 PT-C` 이고, 보조 기준 견줌은 DINO-WM 과의 우위가 남는지 보는 `R-TF 대 D-eq` 다.
+
+- 양과 구간 (6.1절, 16.3절과 동일):
+  - 주 견줌: `Δ_TF(칸) = s_{R-TF}(칸) − s_{PT-C}(칸)` (같은 episode 짝 차).
+  - 보조 기준 견줌: `Δ_D(칸) = s_{R-TF}(칸) − s_{D-eq}(칸)` (같은 episode 짝 차).
+  - 구간: val 궤적 21 개 (번호 0–20) 단위의 복원 추출 bootstrap (`default_rng(0)`, 10,000 번, episode 가 0 개인 뽑기는 버리고 다음 뽑기로 대체, 95 %).
+- 칸마다의 표시 (6.2절과 같은 문턱):
+
+| 칸 (episode 수) | "R-TF 가 높다" | "<비교 행> 이 높다" | "다르지 않다" |
+|---|---|---|---|
+| A (50) | Δ ≥ +0.10, 아래 끝 > 0 | Δ ≤ −0.10, 위 끝 < 0 | \|Δ\| < 0.10, 구간이 −0.15 … +0.15 안 |
+| B (30) | Δ ≥ +0.20, 아래 끝 > 0 | Δ ≤ −0.20, 위 끝 < 0 | \|Δ\| < 0.10, 구간이 −0.20 … +0.20 안 |
+| C (20) | 표시를 내지 않음. 값, Δ, 95 % 구간만 적음 | | |
+
+- 그 밖은 "가르지 못함" 이다. 붙임말 ("두 행 모두 상한 근처": 둘 다 ≥ 0.90, "두 행 모두 닿지 못함": 둘 다 ≤ 2 episode) 과 발산 규칙 (한 번 재시도 후 발산이면 평가하지 않음) 은 4절, 6.2절, 6.4절과 같다.
+- 주 판정 `H-tf-hold` (R-TF 가 PushT planning 에서 PT-C 만큼 버티는가):
+
+| 판정 | 조건 |
+|---|---|
+| H-tf-hold 참 | 칸 B 의 `R-TF 대 PT-C` 표시가 "R-TF 가 높다" 또는 "다르지 않다" 이고, 칸 A 의 표시가 "PT-C 가 높다" 가 아니며, `s_{R-TF}(A) ≥ 0.50` |
+| H-tf-hold 거짓 | 칸 B 의 `R-TF 대 PT-C` 표시가 "PT-C 가 높다" 이거나, 칸 A 의 표시가 "PT-C 가 높다" 이거나, `s_{R-TF}(A) < 0.50` |
+| H-tf-hold 가르지 못함 | 그 밖 (예: 칸 B 가 "가르지 못함" 이고 칸 A 도 "PT-C 가 높다" 가 아님). 학습 발산이면 "가르지 못함 (학습 발산)" |
+
+  - 칸 A 에서 "R-TF 가 높다" 이고 칸 B 에서 "PT-C 가 높다" 이면 `H-tf-hold` 는 거짓이고, 판정 문장에 "짧은 목표 (칸 A) 에서는 R-TF 가 높으나 먼 목표 (칸 B) 에서 PT-C 에 못 미침" 을 붙인다.
+  - 칸 C 는 표시가 없으나, `s_{R-TF}(C)` 와 `Δ_TF(C)` (구간 포함) 를 판정 문장 옆에 서술로 적는다 (PT-C 4/20, D-eq 0/20).
+- 보조 기준 판정 `H-plan-TF`, `H-clear-TF` (`R-TF 대 D-eq`): 6.3절과 16.1절의 규칙에서 PT-C 자리에 R-TF 를 넣어 낸다 (R-TF 가 PT-C 와 가르지 못함일 때도 DINO-WM 대비 우위가 남는지 함께 읽는다).
+- 보조 양 (서술): block 의 끝 자리 오차 (px) 의 짝 차 `e = e_{R-TF} − e_{PT-C}` 및 `e_{R-TF} − e_{D-eq}` (같은 21 궤적 bootstrap, 95 % 구간).
+
+### 21.3 Companion clue: in-range size and state bias (서술, 판정 밖)
+
+cloth 에서 R-TF 가 범위 안 천을 1.01–1.06 배 (긴 rollout W2 에서 1.25–1.40 배) 크게 그리며 치우침을 보인 현상이 PushT 의 범위 안 rollout 에서도 나타나는지 확인한다. 같은 21 개 val 궤적 (`openloop` 과 같은 시작점과 행별 history, model step k = 1, 5, 10, 15 = env 5, 25, 50, 75 step) 에서 네 행 (`R-TF`, `PT-C`, `D-eq`, `D-pub`) 을 나란히 낸다.
+
+1. 복원한 T-block 면적 치우침 `b_block(k)` (cloth 의 `b` 와 같은 꼴):
+   - 고정된 공개 PushT VQVAE decoder (`checkpoints/outputs/pusht/checkpoints/model_latest.pth`, 네 행 공통, 재학습 없음) 로 각 행의 open-loop 예측 visual token 과 실제 token (Enc-Dec) 을 복원한다.
+   - 복원 frame 에서 T-block pixel 수 `P_roll(k)` 와 `P_EncDec(k)` 를 세어, `b_block(k) = 궤적 평균 ln(P_roll(k) ÷ P_EncDec(k))` (부호 있음, 양수면 크게 그림) 와 `exp(b_block(k))` ("배"), `|b_block(k)|`, block mask 가 비거나 조각난 frame 수를 k = 1, 5, 10, 15 와 구간 평균 (1–5, 6–10, 11–15, 칸 A·B·C horizon 대응) 마다 적는다.
+   - `V-block-mask` (도구 확인, 값 전): 실제 val frame 과 Enc-Dec 복원 frame 에서 `|평균 ln(P_EncDec ÷ P_real)| ≤ 0.10`, 상대 오차 중앙값 `≤ 0.15`, 빈 mask 0 장을 넘고, Engineer 가 실제 10 장 + Enc-Dec 10 장 표본에서 mask 가 T-block 만 잡는지 (녹색 목표 윤곽이나 파란 agent 원이 섞이지 않는지) 눈으로 확인한다. 이 확인을 못 넘으면 `b_block` 은 `"읽지 않음 (V-block-mask)"` 으로 적고 아래 2–3 의 decoder 없는 지표를 읽는다 (planning 판정은 막지 않음).
+2. Decoder 없는 latent·상태 치우침 (planning 비용 공간에서 항상 읽음):
+   - visual token norm 치우침 `b_norm(k)`: `궤적 평균 ln(||q_vis_roll(k)||_2 ÷ ||q_vis_real(k)||_2)` (patch 평균, `exp(b_norm)` 함께). rollout 길이가 5 → 10 → 15 step 으로 늘 때 token 크기가 한쪽으로 커지거나 줄어드는지 본다.
+   - proprio 상태 치우침: 부호 있는 평균 오차 벡터 `e_prop(k) = 궤적 평균 (z_prop_roll(k) − z_prop_real(k))` 의 L2 크기와 proprio RMSE 대비 비율, 및 `b_prop_norm(k) = 궤적 평균 ln(||z_prop_roll(k)||_2 ÷ ||z_prop_real(k)||_2)`.
+   - 움직임 비율 `m_open(k)` (cloth 대안 S "덜 움직임" 확인): 구간 1–5, 6–10, 11–15 마다 `궤적 평균 (||q_vis_roll(k) − q_vis_roll(k − 1)||_2 ÷ ||q_vis_real(k) − q_vis_real(k − 1)||_2)`. R-TF 가 긴 horizon 에서 움직임을 줄이는지 또는 크기를 키우는지 본다.
+3. Open-loop latent MSE (6.5절, 17절과 같은 꼴):
+   - model step 1, 5, 10, 15 (env 5, 25, 50, 75 step) 의 `visual_mse`, `proprio_mse`, 합을 `R-TF`, `PT-C`, `D-eq`, `D-pub` 넷이 나란히 적는다.
+
+### 21.4 Videos (서술, 9절의 꼴)
+
+- 칸: `GT 목표 | PT-C 의 plan | R-TF 의 plan` (같은 episode, 같은 시작 상태).
+- episode: 칸 A 처음 12 개, 칸 B 처음 12 개, 칸 C 처음 8 개 (목표 file 차례).
+- Analyst 가 볼 것: 칸 B·C 에서 PT-C 와 R-TF 가 갈리는 episode 의 실패 양상 (agent 만 목표 자리로 가고 block 이 남는지, 긴 horizon 첫 실행에서 block 을 밀지 못하는지, 후반 MPC 반복에서 회복하는지).
+
+### 21.5 Checks added
+
+| Check | 통과 | 넘지 못하면 |
+|---|---|---|
+| V-tf-pp | 같은 weight 와 batch 에서 R-TF 의 frame 4 loss 가 PT-C 의 frame 4 loss 와 bit 같고, frame 5 부터는 입력만 실제 (q, p) 로 바뀜 | code 를 고친다 |
+| V-pair-pp | R-TF config 가 PT-C seed 0 config 와 학습 방식 칸, 시각, card/host 만 다름. 처음 weight 와 batch 차례가 PT-C seed 0 과 bit 같음 | code 를 고친다 |
+| V-ptc (R-TF) | R-TF 의 planning rollout 경로가 학습 one-step 함수와 상대 1e-4 안 | code 를 고친다 |
+| V-block-mask | 21.3 의 1 (Enc-Dec 면적 일치 + Engineer 20 frame 눈 확인) | `b_block` 만 읽지 않음 |
+
+- 8절의 `V-obj`, `V-hist` 도 R-TF 에 동일하게 확인한다.
+
+### 21.6 Predictions (Designer, 21.0 을 본 뒤, Analyst 가 기록한다)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 9 | R-TF 학습이 발산하지 않고 끝난다 | 90 % |
+| 10 | 칸 A (25 step) 에서 `R-TF 대 PT-C` 표시가 "다르지 않다" 또는 "R-TF 가 높다" | 55 % |
+| 11 | 칸 B (50 step) 에서 `R-TF 대 PT-C` 표시가 "PT-C 가 높다" | 45 % |
+| 12 | `H-tf-hold` 참 (R-TF 가 칸 B 에서 PT-C 만큼 버티고 칸 A 도 뒤지지 않음) | 25 % |
+| 13 | open-loop visual latent MSE 가 1 step 은 R-TF < PT-C 이고 10 step 은 R-TF > PT-C | 65 % |
+| 14 | `H-plan-TF` 참 (칸 B 에서 R-TF 가 D-eq 보다 높다) | 25 % |
+
+- Designer 의 까닭: teacher forcing 은 자기 출력 backward 가 없어 학습 안정성은 높고 1 step 오차는 작아지지만 (예측 9, 13), cloth 긴 rollout W2 (10–25 step) 에서 세 seed 모두 누적 오차와 크기 치우침으로 무너졌다. PushT 칸 B (horizon 10) 에서도 같은 누적 오차가 planning 비용을 흔들 가능성이 높고, 30 episode 문턱 (0.20) 때문에 "PT-C 가 높다" 또는 "가르지 못함" 쪽으로 갈 것으로 본다 (예측 11, 12, 14). 짧은 칸 A (horizon 5) 에서는 PT-C 가 0.84 로 높고 누적 길이가 짧아 R-TF 가 비슷하게 나올 여지가 있다 (예측 10).
+
+### 21.7 Cost, limits, and requests
+
+- 비용 어림: R-TF 학습은 자기 출력 backward 가 없어 PT-C 의 절반 안팎 (RTX 3090 / 3090 Ti 기준 2–4 시간, 3–5 GiB VRAM). planning 평가는 칸 A, B, C 합계 RTX 3060 기준 15–30 GPU 시간 (로컬 3090/3090 Ti 에서는 더 짧음, 0 CU). open-loop 과 치우침 계산은 몇 분.
+- 한계 (11절에 추가): 13. seed 하나 (예비) 다. R-TF 가 칸 B 에서 버티거나 떨어지더라도 seed 간 변동은 이 시험으로 가리지 못한다. 14. 이 시험은 PushT 학습 분포 안의 planning 에 답하며, 범위 밖 물체 크기·속도 유지와는 별개다.
+- 요청:
+  - Coder: PT-C trainer 에 teacher forcing 선택을 더한 새 판 (통과한 file 은 수정 금지), R-TF planning 평가·open-loop·21.3 치우침 계산 (공개 decoder + `V-block-mask` 포함)·영상, 21.5 시험.
+  - Engineer: 기준에 21절, code V (`V-tf-pp`, `V-pair-pp`, `V-ptc`, `V-block-mask` 눈 확인 포함), 값 V.
+  - Hardware: bench, 학습, planning 평가 (칸 A → B → C), card/host 기록.
+  - Analyst: 예측 9–14 기록, 봉인 읽기 script, 봉인 읽기, 21.4 영상 분석.
+
 ## Record
 
 - 2026-12-06T12:43:36 UTC: 썼다 (사용자의 물음, Lab 의 부탁. 새 model 의 값 전).
@@ -534,3 +648,4 @@ Analyst 가 봉인 script (`results/lab/analysis/pusht_planning_ptc/pp_analyst_r
 - 2026-12-07T04:32:45 UTC: 18절을 더했다 (planning 을 super host 의 RTX 3060 으로 옮김: 모든 행이 같은 card 종류, 이 머신의 반복 0 은 쓰지 않음, 줄이는 차례는 7절과 같음, 행을 host 에 나누는 조건 V-host, 학습 card 와 planning card 의 차가 판정에 닿는지. 사용자의 말과 Lab 의 결정, planning 의 값 전). 6절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `d95205317697d697` 다.
 - 2026-12-08T12:11:39 UTC: 19절을 더했다 (card 차이 무시: 18.5 의 판정 문장 card 줄과 한계 12 를 run 기록으로. 6.5 의 history 대조는 성공 수의 차 5 이상으로 견줌 (소수 뺄셈의 오차). Lab 의 message 의 두 성공 수를 본 단서. Engineer 의 값 V 뒤, Designer 의 판정 전). 1–18절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `647f8ce88305b831` 다.
 - 2026-12-08T12:57:36 UTC: 20절을 더했다 (마감 동안 평가는 비는 GPU 에서, card 는 run 기록에만, 같음 확인은 그대로, 한계에 card 섞임. 사용자의 말, Lab 의 결정). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `e9ba77f8fd03006a` 다.
+- 2026-12-09T10:19:54 UTC: 21절을 더했다 (R-TF PushT planning: PT-C 대 R-TF 단일 독립 변수 (teacher forcing), 칸 A·B·C 같은 목표·MPC-CEM, 주 판정 H-tf-hold 와 보조 H-plan-TF·H-clear-TF, 범위 안 T-block 면적·latent norm·움직임 치우침 단서와 V-block-mask, 영상, 예측 9–14. 사용자의 말과 Lab 의 부탁, R-TF 값 전). 1–20절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `99f7c3d893a1b17a` 다.

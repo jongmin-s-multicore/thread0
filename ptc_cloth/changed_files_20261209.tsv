@@ -57,7 +57,6 @@ analysis/ptc_other_datasets/sand_table.md	4dfcbb1faca7cb0e	007a7cee21f15603
 analysis/ptc_other_datasets/sand_table.py	8ba5b59a215a7ca6	17c7f55c845b54e9
 analysis/ptc_other_datasets/sand_zroll.md	600cb02ec1d15d5f	233c89d1342eb6b5
 analysis/ptc_other_datasets/zroll_values_81da2b6c.json	81da2b6c72175f06	f8d5182e5cbaf1b9
-docs/20261206_pusht_planning_ptc/design.md	99f7c3d893a1b17a	4e9c1b95f0020d67
 analysis/pusht_planning_ptc/reading_pp.md	09c7b8ad9d278431	e2a06421cf7c9c72
 analysis/multi_amount/ma_read_tf_v1_test.sh	97e01950a3e8d34c	7e3c4a551edbf4ec
 analysis/multi_amount/ma_read_v1_test.sh	807cb3146bb4c796	e0b260c7a5b5fa0c
@@ -183,3 +182,4 @@ docs/20261209_multi_amount/design.md	1a66212717b5441a	0706924885ca168e
 docs/20261209_water_acwm_match/design.md	84b71ff258db3350	c8c24f50bc81fe59
 docs/20261209_sand_acwm_match/design.md	286e3c5fe225a42f	c2efded3a1bc8945
 docs/20261206_pusht_planning_ptc/result.md	656c50a7562a4ba3	53211280442d5ec1
+docs/20261206_pusht_planning_ptc/design.md	f8c7f20bca6313f7	02dc225192689c87
