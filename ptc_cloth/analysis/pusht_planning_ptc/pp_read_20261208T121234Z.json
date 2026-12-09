@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "script_sha256": "1f0bf57594ff89df64d00f0ad7909e791c7bb15e644ae9ffa321c62d8dfeb602",
+  "design": "d9520531 (Part A: 6, 7, 10, 14-17)",
+  "version": 2,
+  "tag": "seed 하나 (예비)"
+ },
+ "PTC_diverged": false,
+ "history_control": {
+  "D-eq one frame rate": 0.82,
+  "difference": 0.09999999999999998,
+  "note": null
+ },
+ "cells": {
+  "A": {
+   "n": 50,
+   "D-eq": {
+    "successes": 36,
+    "rate": 0.72,
+    "block_only_rate": 0.78,
+    "block_px_err_mean": 14.625016212463379
+   },
+   "PT-C": {
+    "successes": 42,
+    "rate": 0.84,
+    "block_only_rate": 0.84,
+    "block_px_err_mean": 16.24340057373047
+   },
+   "Delta": {
+    "value": 0.12,
+    "lo": 0.0,
+    "hi": 0.25,
+    "thrown_away": 0
+   },
+   "e_block_px": {
+    "value": 1.6183841452002508,
+    "lo": -6.0586420766950075,
+    "hi": 8.770810658045693,
+    "thrown_away": 0
+   },
+   "mark": "가르지 못함",
+   "notes": [],
+   "floor": false
+  },
+  "B": {
+   "n": 30,
+   "D-eq": {
+    "successes": 5,
+    "rate": 0.16666666666666666,
+    "block_only_rate": 0.3,
+    "block_px_err_mean": 47.43022918701172
+   },
+   "PT-C": {
+    "successes": 12,
+    "rate": 0.4,
+    "block_only_rate": 0.4,
+    "block_px_err_mean": 45.2345085144043
+   },
+   "Delta": {
+    "value": 0.23333333333333336,
+    "lo": 0.030303030303030304,
+    "hi": 0.43333333333333335,
+    "thrown_away": 0
+   },
+   "e_block_px": {
+    "value": -2.1957145740588544,
+    "lo": -13.593567566020742,
+    "hi": 9.657599328726537,
+    "thrown_away": 0
+   },
+   "mark": "PT-C 가 높다",
+   "notes": [],
+   "floor": false
+  },
+  "C": {
+   "n": 20,
+   "D-eq": {
+    "successes": 0,
+    "rate": 0.0,
+    "block_only_rate": 0.1,
+    "block_px_err_mean": 62.12239456176758
+   },
+   "PT-C": {
+    "successes": 4,
+    "rate": 0.2,
+    "block_only_rate": 0.2,
+    "block_px_err_mean": 69.59432983398438
+   },
+   "Delta": {
+    "value": 0.2,
+    "lo": 0.047619047619047616,
+    "hi": 0.375,
+    "thrown_away": 0
+   },
+   "e_block_px": {
+    "value": 7.471939134597783,
+    "lo": -13.388481118597767,
+    "hi": 30.233021916025564,
+    "thrown_away": 0
+   },
+   "mark": null,
+   "notes": [],
+   "floor": false
+  }
+ },
+ "H-plan": "참",
+ "H-clear": "참",
+ "baseline_note": null,
+ "clear_improvement_allowed": true,
+ "openloop_50_env_steps": {
+  "ptc": {
+   "visual_mse": 0.3922085464000702,
+   "proprio_mse": 0.00472027063369751,
+   "latent_mse": 0.3969288170337677,
+   "n": 21
+  },
+  "deq": {
+   "visual_mse": 0.5158063769340515,
+   "proprio_mse": 0.06683674454689026,
+   "latent_mse": 0.5826431214809418,
+   "n": 21
+  },
+  "pub": {
+   "visual_mse": 0.3427909314632416,
+   "proprio_mse": 0.009722335264086723,
+   "latent_mse": 0.3525132667273283,
+   "n": 21
+  }
+ },
+ "predictions": {
+  "1": true,
+  "2": true,
+  "2 (>= 0.85)": false,
+  "3": true,
+  "4": false,
+  "5": true,
+  "6": false,
+  "7": true,
+  "7 beside": {
+   "visual+proprio": true,
+   "proprio": true,
+   "note": null
+  },
+  "8": true
+ },
+ "inputs_sha256": {
+  "targets_A.pkl.json": "74d8a0fe51b4fc6ff5ff71b52ac671f72a64dadab8b780183db3b39178f9d40f",
+  "A_deq/plan.npz": "9e1d43fa76f76bdca53ef10a4efecb56778df8a46e230ee6b4b0c76d372ef1cf",
+  "A_ptc/plan.npz": "dff2f22d3a92a7bb16304cc9c8a931e138f16883bf6f7702ffe62305fec6c8fc",
+  "targets_B.pkl.json": "f826b377da1d004bc12e94f097fdac3462750f9fa7b34e3105d96ae7d98aeae0",
+  "B_deq/plan.npz": "6d3dc14dbc93dc69ac6248584e8800d6e90cee7d1793ded807e39548078f2137",
+  "B_ptc/plan.npz": "beebed33513786b22f6e19ba211f926f95b7d47564f24e28493b3b44101e3520",
+  "targets_C.pkl.json": "9453a5cd042669ca4b2130f7cebf3eddb179d7a0f88cd26f030c80e9b59a2c56",
+  "C_deq/plan.npz": "15fd747762313ee987cd5b819bcaa1f7ce3e10bb32e2adff5dff26f146b25a8d",
+  "C_ptc/plan.npz": "1f6c2588cdfb5165a3bbda20117079d21073d006da9fbf7513a30bd95f2e78f2",
+  "A_deq1/plan.npz": "507e57a72bc536fd31b8ec0b6477a1bec7023f9463df10474702b115c19b818a",
+  "openloop.json": "d29bf9a123cde873c8332b0ffbb12a44673ab960def3786e32b9700870efdb0f"
+ }
+}

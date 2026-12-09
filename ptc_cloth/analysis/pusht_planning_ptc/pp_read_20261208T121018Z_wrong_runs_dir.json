@@ -1,0 +1,53 @@
+{
+ "meta": {
+  "script_sha256": "1f0bf57594ff89df64d00f0ad7909e791c7bb15e644ae9ffa321c62d8dfeb602",
+  "design": "d9520531 (Part A: 6, 7, 10, 14-17)",
+  "version": 2,
+  "tag": "seed 하나 (예비)"
+ },
+ "PTC_diverged": false,
+ "cells": {},
+ "H-plan": "실행하지 않음",
+ "H-clear": "실행하지 않음",
+ "baseline_note": null,
+ "clear_improvement_allowed": false,
+ "openloop_50_env_steps": {
+  "ptc": {
+   "visual_mse": 0.3922085464000702,
+   "proprio_mse": 0.00472027063369751,
+   "latent_mse": 0.3969288170337677,
+   "n": 21
+  },
+  "deq": {
+   "visual_mse": 0.5158063769340515,
+   "proprio_mse": 0.06683674454689026,
+   "latent_mse": 0.5826431214809418,
+   "n": 21
+  },
+  "pub": {
+   "visual_mse": 0.3427909314632416,
+   "proprio_mse": 0.009722335264086723,
+   "latent_mse": 0.3525132667273283,
+   "n": 21
+  }
+ },
+ "predictions": {
+  "1": true,
+  "2": "읽지 못함",
+  "2 (>= 0.85)": "읽지 못함",
+  "3": "읽지 못함",
+  "4": "읽지 못함",
+  "5": "읽지 못함",
+  "6": "읽지 못함",
+  "7": true,
+  "7 beside": {
+   "visual+proprio": true,
+   "proprio": true,
+   "note": null
+  },
+  "8": "읽지 못함"
+ },
+ "inputs_sha256": {
+  "openloop.json": "d29bf9a123cde873c8332b0ffbb12a44673ab960def3786e32b9700870efdb0f"
+ }
+}

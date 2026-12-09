@@ -61,7 +61,7 @@ def outside():
     sp.mkdir(parents=True)
     shutil.copy2(ROOT / "runs/lab/cloth_mid4_seeds03/train/out/train_cloth_sim_h1f5_mid4_split.json", sp)
     OD.mkdir()
-    os.symlink("/data/dinowm/data/cloth_sim", OD / "cloth_sim")
+    os.symlink("$DATA/data/cloth_sim", OD / "cloth_sim")
     return dict(ENV, DINO_WORK=str(OW), DATASET_DIR=str(OD))
 
 
@@ -73,7 +73,7 @@ def t1():
     check("1 SHA256SUMS_pm_e5_out files", names == {"pm_e5_out.py", "run_pm_e5_outside.sh", "outside_e5/train.log.template", "outside_e5/train_s0.log.template",
                                                     "tests/test_pm_e5_out.py", "README_pm_e5_out.md"}, names)
     t = "".join((PMD / "outside_e5" / f).read_text() for f in ("train.log.template", "train_s0.log.template"))
-    check("1 templates without this machine's paths", "/home/" not in t and "/data/dinowm" not in t and "@DINO_WORK@" in t and "@DATASET_DIR@" in t)
+    check("1 templates without this machine's paths", "/home/" not in t and "$DATA" not in t and "@DINO_WORK@" in t and "@DATASET_DIR@" in t)
     check("1 bash -n run_pm_e5_outside.sh", subprocess.run(["bash", "-n", str(PMD / "run_pm_e5_outside.sh")]).returncode == 0)
 
 
@@ -116,7 +116,7 @@ from datasets.acwm_phys_dset import ACWMPhysDataset
 S = torch.load(sys.argv[3], map_location="cpu", weights_only=False)
 cfg = OmegaConf.create(S["cfg"])
 ds = OmegaConf.create(OmegaConf.to_container(cfg.env.dataset))
-d = ACWMPhysDataset("/data/dinowm/data/cloth_sim", "a060_train", transform=hydra.utils.instantiate(ds.transform), normalize_action=cfg.normalize_action,
+d = ACWMPhysDataset("$DATA/data/cloth_sim", "a060_train", transform=hydra.utils.instantiate(ds.transform), normalize_action=cfg.normalize_action,
                     action_dims=list(ds.action_dims), action_format=ds.action_format, action_stats=(S["action_mean"], S["action_std"]))
 eps = [(d, 0), (d, 1)]
 enc = hydra.utils.instantiate(cfg.encoder).eval()

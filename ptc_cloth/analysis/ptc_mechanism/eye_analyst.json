@@ -1,0 +1,1193 @@
+{
+ "R1": {
+  "utc": "2026-12-08T14:20:25Z",
+  "who": "Analyst",
+  "frames_list": "runs/lab/hardware/pm/vframe_eye_R1.sha 9be2fc6f (sha256 -c OK, png sha OK)",
+  "rule": "design 32-33: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_R1_s0.json 과 R1 의 지표 (G1-G3, u, D) 는 열지 않았다",
+  "note": "45 장 모두 천 한 덩어리, 경계가 두 patch 넘게 흐리지 않음. 1.60 배 step 12 는 Enc-Dec 이 얇게 선 천이고 model 은 공 위에 펼친 천이라 자세는 다르나 V-frame 은 조각과 번짐만 본다.",
+  "checkpoints": {
+   "R1_s0_e26": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s0_e27": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s0_e28": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s0_e29": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s0_e30": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   }
+  }
+ },
+ "R1b": {
+  "utc": "2026-12-08T17:20:55Z",
+  "who": "Analyst",
+  "frames_list": "runs/lab/hardware/pm/vframe_eye_R1b.sha 48eed502 (sha256 -c OK, png sha OK)",
+  "rule": "design 32-33: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_R1b_s0.json 과 R1b 의 지표 (G1-G3, u, D) 는 열지 않았다",
+  "note": "45 장 모두 천 한 덩어리. e27-e30 의 1.60 배 step 12 는 두 집게 사이에 걸린 한 장의 천을 옆에서 본 꼴로 두 면이 아래에서 이어져 있고, 분홍 결은 Enc-Dec 의 뒷면 결과 같아 번짐으로 세지 않았다. e26 의 1.60 배 step 12 는 공 위로 덮인 한 덩어리라 자세가 Enc-Dec 과 다르나 V-frame 은 조각과 번짐만 본다.",
+  "checkpoints": {
+   "R1b_s0_e26": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1b_s0_e27": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1b_s0_e28": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1b_s0_e29": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1b_s0_e30": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   }
+  }
+ },
+ "F2a": {
+  "utc": "2026-12-08T19:38:59Z",
+  "who": "Analyst",
+  "frames_list": "runs/lab/hardware/pm/vframe_eye_F2a.sha c7283220 (sha256 -c OK, png sha OK)",
+  "rule": "design 32-33: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_F2a_s0.json 과 F2a 의 지표 (G1-G3, u, D) 는 열지 않았다",
+  "note": "45 장 모두 천 한 덩어리. 1.60 배 step 9 의 model 은 천 안쪽의 결이 흐릿하나 경계가 두 patch 넘게 흐리지 않아 번짐으로 세지 않았다 (step 9 는 판단에 쓰지 않음). 1.60 배 step 12 는 다섯 checkpoint 모두 두 집게 사이에 걸린 한 장의 천을 옆에서 본 꼴로 아래에서 이어져 있다.",
+  "checkpoints": {
+   "F2a_s0_e26": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2a_s0_e27": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2a_s0_e28": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2a_s0_e29": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2a_s0_e30": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   }
+  }
+ },
+ "D2cloth": {
+  "utc": "2026-12-08T20:02:36Z",
+  "who": "Analyst",
+  "frames_list": "runs/ldr/d2_cloth/vframe_eye/D2c_s0_e26..e30/frames.json (png_sha256 90 개 모두 PNG 와 같음; 평가 복사본 목록 runs/ldr/cloth/D2cloth_copies.sha256 6f2a0c03 -c OK)",
+  "rule": "design 32-33 (ptc_mechanism) and LDR design 20: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_D2cloth_s0.json 의 내용 (locked_utc 와 checkpoint 이름만 봄) 과 D2-cloth 의 지표 (G1-G3, u) 는 열지 않았다",
+  "note": "다섯 checkpoint 의 frame 이 거의 같다. step 9 와 12 는 세 크기 모두 천이 여러 조각으로 흩어지고 흰 안개가 퍼진다 (Enc-Dec 은 한 장의 천). step 6 은 1.00 배와 0.60 배가 한 덩어리 (1.00 배에 작은 점 하나), 1.60 배는 가장자리가 흐리고 분홍 결이 두 patch 넘게 퍼져 번짐으로 셌다.",
+  "checkpoints": {
+   "D2cloth_s0_e26": {
+    "pass": false,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "조각남"
+     },
+     "ind_row0_step12": {
+      "mark": "조각남"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "조각남"
+     },
+     "a060_row0_step12": {
+      "mark": "조각남"
+     },
+     "a160_row0_step06": {
+      "mark": "번짐"
+     },
+     "a160_row0_step09": {
+      "mark": "조각남"
+     },
+     "a160_row0_step12": {
+      "mark": "조각남"
+     }
+    }
+   },
+   "D2cloth_s0_e27": {
+    "pass": false,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "조각남"
+     },
+     "ind_row0_step12": {
+      "mark": "조각남"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "조각남"
+     },
+     "a060_row0_step12": {
+      "mark": "조각남"
+     },
+     "a160_row0_step06": {
+      "mark": "번짐"
+     },
+     "a160_row0_step09": {
+      "mark": "조각남"
+     },
+     "a160_row0_step12": {
+      "mark": "조각남"
+     }
+    }
+   },
+   "D2cloth_s0_e28": {
+    "pass": false,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "조각남"
+     },
+     "ind_row0_step12": {
+      "mark": "조각남"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "조각남"
+     },
+     "a060_row0_step12": {
+      "mark": "조각남"
+     },
+     "a160_row0_step06": {
+      "mark": "번짐"
+     },
+     "a160_row0_step09": {
+      "mark": "조각남"
+     },
+     "a160_row0_step12": {
+      "mark": "조각남"
+     }
+    }
+   },
+   "D2cloth_s0_e29": {
+    "pass": false,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "조각남"
+     },
+     "ind_row0_step12": {
+      "mark": "조각남"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "조각남"
+     },
+     "a060_row0_step12": {
+      "mark": "조각남"
+     },
+     "a160_row0_step06": {
+      "mark": "번짐"
+     },
+     "a160_row0_step09": {
+      "mark": "조각남"
+     },
+     "a160_row0_step12": {
+      "mark": "조각남"
+     }
+    }
+   },
+   "D2cloth_s0_e30": {
+    "pass": false,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "조각남"
+     },
+     "ind_row0_step12": {
+      "mark": "조각남"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "조각남"
+     },
+     "a060_row0_step12": {
+      "mark": "조각남"
+     },
+     "a160_row0_step06": {
+      "mark": "번짐"
+     },
+     "a160_row0_step09": {
+      "mark": "조각남"
+     },
+     "a160_row0_step12": {
+      "mark": "조각남"
+     }
+    }
+   }
+  }
+ },
+ "R1s1": {
+  "utc": "2026-12-09T01:50:07Z",
+  "who": "Analyst",
+  "frames_list": "runs/lab/hardware/pm/vframe_eye_R1_s1.sha (sha256 -c OK, png sha OK)",
+  "rule": "design 32-33: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_R1_s1.json 과 R1 seed 1 의 지표 (G1-G3, u, D) 는 열지 않았다",
+  "note": "45 장 모두 천 한 덩어리. 1.60 배 step 12 는 공 위로 덮인 한 장 (R1 s0 와 같은 꼴) 이라 자세가 Enc-Dec 과 다르나 V-frame 은 조각과 번짐만 본다.",
+  "checkpoints": {
+   "R1_s1_e26": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s1_e27": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s1_e28": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s1_e29": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s1_e30": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   }
+  }
+ },
+ "R1s2": {
+  "utc": "2026-12-09T01:50:07Z",
+  "who": "Analyst",
+  "frames_list": "runs/lab/hardware/pm/vframe_eye_R1_s2.sha (sha256 -c OK, png sha OK)",
+  "rule": "design 32-33: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_R1_s2.json 과 R1 seed 2 의 지표 (G1-G3, u, D) 는 열지 않았다",
+  "note": "45 장 모두 천 한 덩어리. 1.60 배 step 12 는 공 위로 덮인 한 장 (R1 s0 와 같은 꼴) 이라 자세가 Enc-Dec 과 다르나 V-frame 은 조각과 번짐만 본다.",
+  "checkpoints": {
+   "R1_s2_e26": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s2_e27": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s2_e28": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s2_e29": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "R1_s2_e30": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   }
+  }
+ },
+ "F2c": {
+  "utc": "2026-12-09T02:25:30Z",
+  "who": "Analyst",
+  "frames_list": "runs/lab/hardware/pm/vframe_eye_F2c.sha fb44ba55 (sha256 -c OK from runs/ptc_mech, png sha 90 개 모두 같음)",
+  "rule": "design 32-33: checkpoint fails when two or more of the three step-12 frames are 조각남 or 번짐",
+  "opened_before": "Engineer 의 vframe_eye2_F2c_s0.json 은 locked_utc 와 key 이름만 보았고, F2c 의 지표 (G1-G3, u, D) 는 열지 않았다",
+  "narrative_only": "F2c 는 설계 58절대로 판정 없음 (마감, Lab 의 결정). 이 눈 기록은 서술용이다",
+  "note": "45 장 모두 천 한 덩어리. 다섯 checkpoint 의 frame 이 거의 같다 (model PNG 는 checkpoint 마다 다르고, 1.60 배 step 12 의 평균 차는 0.2-0.8 / 255). 1.60 배 step 9 의 model 은 천 안쪽 결이 거칠고 오른쪽 가장자리가 흐리나 두 patch 를 넘지 않아 번짐으로 세지 않았다. 1.60 배 step 12 는 두 집게 아래 두 봉우리가 아래에서 이어진 한 장의 천이고 (F2a, R1b 와 같은 꼴), 빨간 집게 둘레가 조금 흐리다.",
+  "checkpoints": {
+   "F2c_s0_e26": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2c_s0_e27": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2c_s0_e28": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2c_s0_e29": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   },
+   "F2c_s0_e30": {
+    "pass": true,
+    "frames": {
+     "ind_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "ind_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a060_row0_step12": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step06": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step09": {
+      "mark": "꼴을 지킴"
+     },
+     "a160_row0_step12": {
+      "mark": "꼴을 지킴"
+     }
+    }
+   }
+  }
+ }
+}

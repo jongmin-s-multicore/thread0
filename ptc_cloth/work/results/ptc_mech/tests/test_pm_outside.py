@@ -100,7 +100,7 @@ print("RESULT " + json.dumps({"within_1e-2": worst <= 1e-2}))
 
 def t3():
     m4 = TD / "m4"
-    env = dict(ENV, M4_DATA=str(m4), FT_DATA="/data/dinowm/data")
+    env = dict(ENV, M4_DATA=str(m4), FT_DATA="$DATA/data")
     rc, out = run([PM / "pm_outside.py", "prep", "--refdir", TD / "refs", "--device", "cpu", "--workers", "0", "--max_episodes", "2"], env=env)
     ok = rc == 0 and (m4 / "cache/CACHE_DONE").exists() and (m4 / "outside_cache.json").exists() and (m4 / "token_sample.npz").exists()
     ok = ok and all(sha(m4 / rel) == sha(ROOT / "data_ssd/cloth_mid4" / rel) for rel in ("cache/index.json", "cache/train_actions.npy", "mid4_actions.h5",
@@ -253,7 +253,7 @@ def space(name):
     fake = w / "fakepy"
     fake.write_text(FAKE.replace("__PY__", str(PY)))
     fake.chmod(0o755)
-    return w, dict(ENV, DINO_WORK=str(w), DATASET_DIR="/data/dinowm/data", PM_PY=str(fake), RUN_ID="t1", CUDA_VISIBLE_DEVICES="0")
+    return w, dict(ENV, DINO_WORK=str(w), DATASET_DIR="$DATA/data", PM_PY=str(fake), RUN_ID="t1", CUDA_VISIBLE_DEVICES="0")
 
 
 def go(env, *args, **extra):

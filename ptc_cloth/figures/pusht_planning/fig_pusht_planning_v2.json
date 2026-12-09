@@ -1,0 +1,150 @@
+{
+ "made_utc": "2026-12-08T13:11:43Z",
+ "script": "results/pusht_planning_ptc/paper_fig/fig_pusht_planning_v2.py",
+ "script_sha256": "a1c50bbb5d37ffe15237c697599493fc8225a274e1f3aca820694e3b69c01681",
+ "request": "Lab 2026-12-08 ~13:08Z: paper chapter 3 PushT figure, panels (a) success rates with Delta 95 % intervals, (b) open-loop visual latent q MSE; labels from Paper; version 2: Paper's three layout changes (13:15Z)",
+ "sources": {
+  "results/lab/analysis/pusht_planning_ptc/pp_read_20261208T121234Z.json": "178b1aaa9dac0fcb47dc12165cff1ee6336bac6cee4b2f602581ea9f029b45e1",
+  "results/lab/design/20261206_pusht_planning_ptc/designer_calc/pp_calc.json": "9d5f5513044652612ac47418eeee905d0f28f1ddaa6b2beb65707f9d403082a6",
+  "runs/pusht_planning_ptc_3060/openloop/openloop.json": "d29bf9a123cde873c8332b0ffbb12a44673ab960def3786e32b9700870efdb0f"
+ },
+ "checks": [
+  "counts of pp_read = pp_calc",
+  "rate = k / n",
+  "Delta = (k_ptc - k_deq) / n",
+  "cell C interval = result.md 2 [0.048, 0.375]",
+  "rates, Delta A/B, one frame 41/50 and open-loop values round to result.md 1.1 / 1.3"
+ ],
+ "values": {
+  "cells": {
+   "A": {
+    "n": 50,
+    "ptc": {
+     "k": 42,
+     "rate": 0.84
+    },
+    "deq": {
+     "k": 36,
+     "rate": 0.72
+    },
+    "delta": {
+     "value": 0.12,
+     "lo": 0.0,
+     "hi": 0.25,
+     "thrown_away": 0
+    }
+   },
+   "B": {
+    "n": 30,
+    "ptc": {
+     "k": 12,
+     "rate": 0.4
+    },
+    "deq": {
+     "k": 5,
+     "rate": 0.16666666666666666
+    },
+    "delta": {
+     "value": 0.23333333333333336,
+     "lo": 0.030303030303030304,
+     "hi": 0.43333333333333335,
+     "thrown_away": 0
+    }
+   },
+   "C": {
+    "n": 20,
+    "ptc": {
+     "k": 4,
+     "rate": 0.2
+    },
+    "deq": {
+     "k": 0,
+     "rate": 0.0
+    },
+    "delta": {
+     "value": 0.2,
+     "lo": 0.047619047619047616,
+     "hi": 0.375,
+     "thrown_away": 0
+    }
+   }
+  },
+  "openloop": {
+   "ptc": {
+    "model_step": [
+     1,
+     5,
+     10
+    ],
+    "env_steps": [
+     5,
+     25,
+     50
+    ],
+    "visual_mse": [
+     0.14294977486133575,
+     0.3807573616504669,
+     0.3922085464000702
+    ],
+    "n": [
+     21,
+     21,
+     21
+    ]
+   },
+   "deq": {
+    "model_step": [
+     1,
+     5,
+     10
+    ],
+    "env_steps": [
+     5,
+     25,
+     50
+    ],
+    "visual_mse": [
+     0.07093861699104309,
+     0.3682875335216522,
+     0.5158063769340515
+    ],
+    "n": [
+     21,
+     21,
+     21
+    ]
+   },
+   "pub": {
+    "model_step": [
+     1,
+     5,
+     10
+    ],
+    "env_steps": [
+     5,
+     25,
+     50
+    ],
+    "visual_mse": [
+     0.06420966237783432,
+     0.22093574702739716,
+     0.3427909314632416
+    ],
+    "n": [
+     21,
+     21,
+     21
+    ]
+   }
+  },
+  "one_frame": {
+   "k": 41,
+   "n": 50,
+   "rate": 0.82
+  }
+ },
+ "outputs": {
+  "png": "807a79aa349c43a3b06ec6b2c14a7c81afc11baf6aac70f54cc10fa4142110d6",
+  "pdf": "d6604a2d8d473c3588353ab1c77fc9131e9100bb3f80dea5a28c8a0c6eb53fcf"
+ }
+}

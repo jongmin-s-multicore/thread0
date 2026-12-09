@@ -63,7 +63,7 @@ tok = Path(sys.argv[2])
 S = torch.load(sys.argv[3], map_location="cpu", weights_only=False)
 cfg = OmegaConf.create(S["cfg"])
 ds = OmegaConf.create(OmegaConf.to_container(cfg.env.dataset))
-ds.data_path = "/data/dinowm/data/cloth_sim"
+ds.data_path = "$DATA/data/cloth_sim"
 tf = hydra.utils.instantiate(ds.transform)
 d = ACWMPhysDataset(ds.data_path, "a060_train", transform=tf, normalize_action=cfg.normalize_action, action_dims=list(ds.action_dims),
                     action_format=ds.action_format, action_stats=(S["action_mean"], S["action_std"]))

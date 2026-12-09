@@ -1,0 +1,192 @@
+{
+ "meta": {
+  "script_sha256": "1f20da83e473152dfd8e6f53956105a555caad3690718c5af3503da9b8bf391d",
+  "design": "8afac8c5 (4.1-4.3, 12, 13); 15 11ab4ec8; Engineer record 18 (run_status_s0.json); 16-19 4e31f1d6 (Pour Water)",
+  "version": 4,
+  "draws": 10000,
+  "utc": "2026-12-08T15:00:56Z"
+ },
+ "Push Sand": {
+  "dataset": "Push Sand",
+  "files": 6,
+  "diverged": false,
+  "V-read": 0.8547689652915599,
+  "V-read_ok": true,
+  "kept_steps": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "n_kept": 9,
+  "gate": {
+   "PTC_sand_s0_e26": {
+    "G1": 0.9774842399710578,
+    "G2_e": 0.008487305526362725,
+    "G3_E1": 0.7995793997595467,
+    "pass": true
+   },
+   "PTC_sand_s0_e27": {
+    "G1": 0.9774842399710578,
+    "G2_e": 0.00862748812655963,
+    "G3_E1": 0.8007044079440081,
+    "pass": false
+   },
+   "PTC_sand_s0_e28": {
+    "G1": 0.9774842399710578,
+    "G2_e": 0.008037104615794476,
+    "G3_E1": 0.8006724921462177,
+    "pass": false
+   },
+   "PTC_sand_s0_e29": {
+    "G1": 0.9774842399710578,
+    "G2_e": 0.008556256087001678,
+    "G3_E1": 0.8008578968593212,
+    "pass": false
+   },
+   "PTC_sand_s0_e30": {
+    "G1": 0.9774842399710578,
+    "G2_e": 0.008596045230850998,
+    "G3_E1": 0.8008224373317412,
+    "pass": false
+   },
+   "DINOWM_sand": {
+    "G1": 0.9774842399710578,
+    "G2_e": 0.019356260551979487,
+    "G3_E1": 0.45406819466194664,
+    "pass": true
+   }
+  },
+  "PTC_n_pass": 1,
+  "PTC_pass": false,
+  "base_pass": true,
+  "rollout": {
+   "Rbar_PTC": 0.382538835162345,
+   "Rbar_DINOWM": 0.3923860749782808,
+   "Rbar_PTC_ckpt": {
+    "PTC_sand_s0_e26": 0.38287907117121545,
+    "PTC_sand_s0_e27": 0.38217403054803856,
+    "PTC_sand_s0_e28": 0.38289154147235416,
+    "PTC_sand_s0_e29": 0.38250558479163815,
+    "PTC_sand_s0_e30": 0.3822439478284784
+   },
+   "D": -0.009847239815935827,
+   "lo": -0.031155727517440453,
+   "hi": 0.01049788853645662
+  },
+  "one_step": {
+   "Rbar_PTC": 0.7493491402484904,
+   "Rbar_DINOWM": 0.8161384631287669,
+   "Rbar_PTC_ckpt": {
+    "PTC_sand_s0_e26": 0.7500861877920669,
+    "PTC_sand_s0_e27": 0.749194964933575,
+    "PTC_sand_s0_e28": 0.7489822077635206,
+    "PTC_sand_s0_e29": 0.749345990548603,
+    "PTC_sand_s0_e30": 0.7491363502046863
+   },
+   "D": -0.0667893228802765,
+   "lo": -0.07812782213096249,
+   "hi": -0.05544380698470845
+  },
+  "mark": "읽지 않음 (PT-C 의 gate)",
+  "sentence": "읽지 않음 (PT-C 의 gate)"
+ },
+ "Cloth Move": {
+  "dataset": "Cloth Move",
+  "sentence": "하지 않음 (마감)",
+  "mark": "하지 않음 (마감)"
+ },
+ "PhyWorld": {
+  "dataset": "PhyWorld",
+  "seeds": {
+   "2": {
+    "state": "읽음",
+    "S_per_ckpt": {
+     "26": {
+      "S": false,
+      "class": "pulled"
+     },
+     "27": {
+      "S": false,
+      "class": "pulled"
+     },
+     "28": {
+      "S": false,
+      "class": "pulled"
+     },
+     "29": {
+      "S": false,
+      "class": "pulled"
+     },
+     "30": {
+      "S": false,
+      "class": "pulled"
+     }
+    },
+    "n_S": 0,
+    "S_pass": false,
+    "rollout": {
+     "d": -0.4140294324890525,
+     "lo": -0.4806774754422368,
+     "hi": -0.35102132225715804,
+     "videos": 147,
+     "mark": "읽지 않음 (gate S)"
+    },
+    "one_step": {
+     "d": -0.30676728607617737,
+     "lo": -0.34914288890645334,
+     "hi": -0.26292742941578223,
+     "videos": 176,
+     "mark": "읽지 않음 (gate S)"
+    }
+   },
+   "3": {
+    "state": "뺌 (15, 마감)"
+   }
+  },
+  "sentence_rollout": "읽지 않음 (gate)",
+  "sentence_one_step": "읽지 않음 (gate)"
+ },
+ "Pour Water (16, 따로 적는 줄)": {
+  "dataset": "Pour Water",
+  "files": 0,
+  "diverged": false,
+  "mark": "읽지 못함",
+  "sentence": "읽지 못함 (평가 file 이 없음)"
+ },
+ "4.3": {
+  "line": "읽지 못함"
+ },
+ "4.3 Cloth Move line (같은 성질의 다른 simulator)": "하지 않음 (마감)",
+ "predictions": {
+  "1": false,
+  "2": "읽지 못함",
+  "3": "읽지 못함 (seed 3 을 뺌)",
+  "4": "읽지 못함 (seed 3 을 뺌)",
+  "5": "읽지 못함",
+  "6": "읽지 못함",
+  "7": "읽지 못함 (마감)",
+  "10": "읽지 못함",
+  "11": "읽지 못함",
+  "12": false
+ },
+ "inputs_sha256": {
+  "runs/ptc_other/sand/eval/PTC_sand_s0_e26.npz": "0a183d09e1f38ff9b0ca4bb30df8c954b0b99bda31bb6accccb95b617f834b82",
+  "runs/ptc_other/sand/eval/PTC_sand_s0_e27.npz": "7d6483feff71eeb3000c84899efb17d2c728f493dd5d56aa827e4e5fc284c823",
+  "runs/ptc_other/sand/eval/PTC_sand_s0_e28.npz": "104fbacc4576beff6d431200162ae8986b2090455a068225e118d4af292f3671",
+  "runs/ptc_other/sand/eval/PTC_sand_s0_e29.npz": "ebe9ce6db6159616374bfe282808bbe12697944d44a6cfea097f5593ada12bb0",
+  "runs/ptc_other/sand/eval/PTC_sand_s0_e30.npz": "7cb1cf8d1766c1db3ac5c9a47618e2f5316e4165a873ba9a108f1d520c2ec334",
+  "runs/ptc_other/sand/eval/DINOWM_sand.npz": "3d617c517a435a0d62a8331b8d473c41d59941ab1bbafc155a6a04fc6d4dd51e",
+  "runs/ptc_other/pw/stage0/dino_step60000.npz": "f0df9c3fd49eaced289004d24de676ae768713aa4287b37321dbf90517689511",
+  "runs/ptc_other/pw/eval/PTC_s2_e26_dec.npz": "da98b630bd0a58c171eb9ace884f11025a2fc96d55d308857db8bb99864289a0",
+  "runs/ptc_other/pw/eval/PTC_s2_e27_dec.npz": "2cc8e774fddb17ff96515312aaf4841819b6a782b9797e47582685ea7bf6ed65",
+  "runs/ptc_other/pw/eval/PTC_s2_e28_dec.npz": "cf3ed9e81bb9213d40ee10cecc8ba2148b9240f12e2e89bed6b461ca3197c3ea",
+  "runs/ptc_other/pw/eval/PTC_s2_e29_dec.npz": "3a4f4cc56eff71a008473ac788d23eedc7755f83f44608dc46a07f451dea960e",
+  "runs/ptc_other/pw/eval/PTC_s2_e30_dec.npz": "661d1c64a8fcefea0451cc40b098e682f7eae6f9a93f5c45a6067756a1b7d896"
+ }
+}

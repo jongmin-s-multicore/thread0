@@ -1,0 +1,467 @@
+{
+ "meta": {
+  "script_sha256": "7ea22d4762592c9fea21f120deb4c10d17df2528af31f65885242b05e3e938ed",
+  "design": "88ce5eb2 (3.4 + 13, 4.1-4.3, 5, 10); 16 d4179117; 18 4a657019; V-code L22; 20 d853ade9",
+  "version": 5,
+  "draws": 10000
+ },
+ "L0": {
+  "sides": {
+   "fast": {
+    "clips": 88,
+    "usable_clips": 88,
+    "dropped_clips": 0,
+    "mean": 5.28666179866254,
+    "slope": 1.0015138668689925,
+    "k10": 5.207114644052055,
+    "k10_clips": 51,
+    "gt_mean_abs": 5.290909090909091,
+    "enough_clips": true,
+    "V-read-L0": {
+     "read_vs_sim_mean_diff": 0.0208901811684985,
+     "read_vs_sim_slope": 0.9967016506680529,
+     "sim_vs_init_mean_diff": 2.423333055112664e-06,
+     "passed": true
+    }
+   },
+   "slow": {
+    "clips": 70,
+    "usable_clips": 70,
+    "dropped_clips": 0,
+    "mean": 0.4739345736030642,
+    "slope": 1.0163598756014818,
+    "k10": 0.47794769351859523,
+    "k10_clips": 70,
+    "gt_mean_abs": 0.4731428571428571,
+    "enough_clips": true,
+    "V-read-L0": {
+     "read_vs_sim_mean_diff": 0.0017835129782347026,
+     "read_vs_sim_slope": 0.9945368183356613,
+     "sim_vs_init_mean_diff": 2.1933828081022178e-06,
+     "passed": true
+    }
+   },
+   "in_range": {
+    "clips": 202,
+    "usable_clips": 202,
+    "dropped_clips": 0,
+    "mean": 2.5023477427856267,
+    "slope": 0.996166951286194,
+    "k10": 2.5014994984427084,
+    "k10_clips": 202,
+    "gt_mean_abs": 2.505940594059406,
+    "enough_clips": true,
+    "V-read-L0": {
+     "read_vs_sim_mean_diff": 0.010072033220816401,
+     "read_vs_sim_slope": 0.9959937623322614,
+     "sim_vs_init_mean_diff": 8.051938351627541e-07,
+     "passed": true
+    }
+   }
+  },
+  "empty_prediction_frames": 0,
+  "class": "follows",
+  "thresholds": {
+   "pulled_mean": 4.33,
+   "follows_mean": 4.740909090909091
+  },
+  "V-L0-sha (서술)": {
+   "ood_abs_pos_mean": 0.03975100782109271,
+   "id_abs_pos_mean": 0.03103764907810247,
+   "authors_ood": 0.04,
+   "within_0.01": true,
+   "meta_eval": {
+    "id_pos": null,
+    "ood_pos": null
+   },
+   "kappa": 0.18489044904708862
+  }
+ },
+ "V-code (L22)": {
+  "file": "runs/ldr/pw/v_code.json",
+  "present": true,
+  "top passed": true,
+  "D2 passed": true,
+  "D1 passed": true,
+  "copied (서술)": {
+   "passed": true,
+   "ldr_commit": "ccf4bda8a43a22a289cf6fb2a5f138b48b9e31ce",
+   "ldr_worktree_clean": true,
+   "ldr_model_sha256": "c22c884b258f756be8bf3171118e64bb3610f3d14905464aeec4d93ea8d89ebc",
+   "code_sha256": {
+    "ldr_vcode.py": "25e36f4d98476ecf52fb1a9f92b2cb75915a25c960ba2e8cb0a6eb99af9e412b",
+    "ldr_d1.py": "8fc7552a60b23f81b5793d320d1c05a8daf44c6b3ec7ce203a3ebbb1d444a96c",
+    "ldr_d2.py": "1b3c53c35efacfbcb082db9a379cdddf4eb94fd6043eff1a0ef017b4e5528bab"
+   },
+   "device": "cpu",
+   "dtype": "float64",
+   "torch": "2.3.0+cu121",
+   "tol": 1e-06,
+   "utc": "2026-12-08T15:49:35Z"
+  }
+ },
+ "PhyWorld": {
+  "D2-raw (15.3, 서술)": "하지 않음 (마감 안에 GPU 가 남지 않음, 15.3)",
+  "rows": {
+   "D2_s2": {
+    "state": "읽음",
+    "per_ckpt": [
+     {
+      "S": false,
+      "class": "pulled"
+     },
+     {
+      "S": false,
+      "class": "pulled"
+     },
+     {
+      "S": false,
+      "class": "pulled"
+     },
+     {
+      "S": false,
+      "class": "pulled"
+     },
+     {
+      "S": false,
+      "class": "pulled"
+     }
+    ],
+    "n_S": 0,
+    "pass": false,
+    "n_follows": 0
+   },
+   "D2TF_s2": {
+    "state": "읽지 못함"
+   },
+   "D1_s2": {
+    "state": "읽음",
+    "per_ckpt": [
+     {
+      "S": true,
+      "class": "follows"
+     },
+     {
+      "S": true,
+      "class": "follows"
+     },
+     {
+      "S": true,
+      "class": "follows"
+     },
+     {
+      "S": true,
+      "class": "follows"
+     },
+     {
+      "S": true,
+      "class": "follows"
+     }
+    ],
+    "n_S": 5,
+    "pass": true,
+    "n_follows": 5
+   },
+   "D2raw_s2": {
+    "state": "읽지 못함"
+   }
+  },
+  "pair": {
+   "state": "읽음",
+   "per_ckpt": [
+    {
+     "S": true,
+     "class": "between"
+    },
+    {
+     "S": true,
+     "class": "between"
+    },
+    {
+     "S": true,
+     "class": "between"
+    },
+    {
+     "S": true,
+     "class": "between"
+    },
+    {
+     "S": true,
+     "class": "between"
+    }
+   ],
+   "n_S": 5,
+   "pass": true,
+   "n_follows": 0
+  },
+  "pair_note": "짝은 PT-C seed 0 (host4, token file 이 다름)",
+  "PT-C seed 2": {
+   "state": "읽음",
+   "per_ckpt": [
+    {
+     "S": false,
+     "class": "pulled"
+    },
+    {
+     "S": false,
+     "class": "pulled"
+    },
+    {
+     "S": false,
+     "class": "pulled"
+    },
+    {
+     "S": false,
+     "class": "pulled"
+    },
+    {
+     "S": false,
+     "class": "pulled"
+    }
+   ],
+   "n_S": 0,
+   "pass": false,
+   "n_follows": 0
+  },
+  "D2 vs PT-C": {
+   "roll": {
+    "d": -0.13005612262988467,
+    "lo": -0.3679816769076396,
+    "hi": 0.10929389881438523,
+    "videos": 145,
+    "mark": "읽지 않음 (D2 의 gate)"
+   },
+   "one": {
+    "d": -0.9347700279508316,
+    "lo": -0.9514747375612757,
+    "hi": -0.9175402508421637,
+    "videos": 176,
+    "mark": "읽지 않음 (D2 의 gate)"
+   }
+  },
+  "D2-TF vs D2": {
+   "roll": {
+    "mark": "읽지 못함"
+   },
+   "one": {
+    "mark": "읽지 못함"
+   }
+  },
+  "D1 vs D2": {
+   "roll": {
+    "d": 0.3197157274540373,
+    "lo": 0.06600971053829897,
+    "hi": 0.5560607579534261,
+    "videos": 140,
+    "mark": "읽지 않음 (D2 의 gate)"
+   },
+   "one": {
+    "d": 1.4893565408772829,
+    "lo": 1.4538721589247097,
+    "hi": 1.5246068988701358,
+    "videos": 176,
+    "mark": "읽지 않음 (D2 의 gate)"
+   }
+  },
+  "D1 vs PT-C (서술 when D2 fails)": {
+   "roll": {
+    "d": 0.20217626747808198,
+    "lo": 0.10009618389734451,
+    "hi": 0.30423539603643573,
+    "videos": 142,
+    "mark": "가르지 못함"
+   },
+   "one": {
+    "d": 0.5545865129264512,
+    "lo": 0.5218827616438642,
+    "hi": 0.5883871515145825,
+    "videos": 176,
+    "mark": "더 따라간다"
+   }
+  },
+  "D1 V-kp": true,
+  "D1 V-dec": true,
+  "narrative": {
+   "vs DINO-WM (서술)": {
+    "D2": {
+     "roll": {
+      "d": -0.20546160009195394,
+      "lo": -0.43490791809074975,
+      "hi": 0.030804045348652075,
+      "videos": 145,
+      "mark": "읽지 않음 (D2 의 gate)"
+     },
+     "one": {
+      "d": -0.7095844662378339,
+      "lo": -0.7454760689746667,
+      "hi": -0.6743442047358853,
+      "videos": 176,
+      "mark": "읽지 않음 (D2 의 gate)"
+     }
+    },
+    "D1": {
+     "roll": {
+      "d": 0.12085541268190285,
+      "lo": 0.033462160728807484,
+      "hi": 0.20651819569834318,
+      "videos": 142,
+      "mark": "다르지 않다"
+     },
+     "one": {
+      "d": 0.7797720746394486,
+      "lo": 0.7274928019869357,
+      "hi": 0.8318011091794153,
+      "videos": 176,
+      "mark": "더 따라간다"
+     }
+    },
+    "D2-TF": {
+     "roll": {
+      "mark": "읽지 못함"
+     },
+     "one": {
+      "mark": "읽지 못함"
+     }
+    }
+   }
+  },
+  "verdicts": {
+   "H-D2": "거짓",
+   "H-D1": "가르지 못함",
+   "H-TF": "읽지 못함"
+  },
+  "H-D1 note": "D2 가 gate 를 넘지 못함 (D1 대 PT-C 는 서술)",
+  "verdict notes (V-code)": {}
+ },
+ "cloth": {
+  "gate_G1_G3": {
+   "D2cloth_s0_e26": false,
+   "D2cloth_s0_e27": false,
+   "D2cloth_s0_e28": false,
+   "D2cloth_s0_e29": false,
+   "D2cloth_s0_e30": false
+  },
+  "eye": {
+   "analyst": {
+    "D2cloth_s0_e26": false,
+    "D2cloth_s0_e27": false,
+    "D2cloth_s0_e28": false,
+    "D2cloth_s0_e29": false,
+    "D2cloth_s0_e30": false
+   },
+   "engineer": {
+    "D2cloth_s0_e26": false,
+    "D2cloth_s0_e27": false,
+    "D2cloth_s0_e28": false,
+    "D2cloth_s0_e29": false,
+    "D2cloth_s0_e30": false
+   }
+  },
+  "n_pass": 0,
+  "pr420/a420": {
+   "u_D2cloth": 0.11504708836791089,
+   "u_C": 0.18598431721771505,
+   "C_seed_values": {
+    "0": 0.1772108760812267,
+    "1": 0.19552467753114539,
+    "2": 0.18521739804077303
+   },
+   "D": -0.07093722884980416,
+   "lo": -0.12916366525801307,
+   "hi": -0.016674544955945666
+  },
+  "ln1/a010": {
+   "u_D2cloth": 0.1667374194254901,
+   "u_C": 0.2874108647686472,
+   "C_seed_values": {
+    "0": 0.27584558767193734,
+    "1": 0.3064563826978069,
+    "2": 0.2799306239361973
+   },
+   "D": -0.12067344534315708,
+   "lo": -0.20213371441827332,
+   "hi": -0.041208899424021735
+  },
+  "mark": "gate 를 넘지 못함",
+  "sentence": "LDR 의 적분은 cloth 의 범위 안을 맞추지 못했다 (seed 하나, 예비)",
+  "passed": false,
+  "deadline check (20)": {
+   "files present": 5,
+   "late files": [],
+   "analyst eye utc": "2026-12-08 20:02:36+00:00",
+   "engineer eye locked": "2026-12-08 20:01:37+00:00",
+   "deadline": "2026-12-09T04:00:00Z",
+   "read at": "2026-12-08T20:02:58Z"
+  }
+ },
+ "5 sentences": [
+  "D2 (LDR 의 dynamics) 는 gate S 를 넘지 못했다 (seed 하나, 예비)",
+  "원래의 LDR 은 그들의 빠른 공을 follows 로 낸다 (공개 checkpoint, 부호 있는 속도)",
+  "짝은 PT-C seed 0 (host4, token file 이 다름)"
+ ],
+ "cloth sentence (4.3)": "LDR 의 적분은 cloth 의 범위 안을 맞추지 못했다 (seed 하나, 예비)",
+ "predictions": {
+  "1": false,
+  "2": false,
+  "3": false,
+  "4": true,
+  "5": true,
+  "6": false,
+  "7": "읽지 못함",
+  "8": false,
+  "9": true,
+  "10": true
+ },
+ "inputs_sha256": {
+  "runs/ldr/l0/l0_clips.npz": "7b388a40c17486a26eb5dec12458a76a371830bce99c7a0a0aab6de3943a072c",
+  "runs/ldr/l0/l0_meta.json": "0327713c468fe7cb903d1f683bb9bb272ff1510275d2ed1b014376982d0e586e",
+  "runs/ldr/pw/v_code.json": "de9ae274ea10a6763536c3159a91e45dc913ddf8e17169b3215dc233ff780de7",
+  "runs/ldr/pw/eval/D2_s2_e26_dec.npz": "a5f1814e9b4fd3227dc35df4c905b2b91d71b81262f60833a64e1d51998fd7f6",
+  "runs/ldr/pw/eval/D2_s2_e27_dec.npz": "4f922a9943f1bcb2222b17d5844c1d57fc69020ccb45c368d388b6db56685ae4",
+  "runs/ldr/pw/eval/D2_s2_e28_dec.npz": "880de2df53198c320ce1b8982ab04bd67fdcb12af0e262173adb63a54025ccab",
+  "runs/ldr/pw/eval/D2_s2_e29_dec.npz": "cb39be8f3a643e34e6919a8ea09fa1a3479b6b3b4cf2f37fde30538b7906b49f",
+  "runs/ldr/pw/eval/D2_s2_e30_dec.npz": "ff4d037934a89027adf625b2f4cc1bd6efa4a56c40e028fe47864ddf146c7291",
+  "runs/ldr/pw/eval/D1_s2_e26_dec.npz": "4ab1d4897a76e2583c2b653eb6c33682593a26409453dedb9970b86ebfe384c0",
+  "runs/ldr/pw/eval/D1_s2_e27_dec.npz": "527ddd25ef4485f5dcd7af4db911fbdbcbdfa4e2101773027580f0d7f8bb78d4",
+  "runs/ldr/pw/eval/D1_s2_e28_dec.npz": "7a8d5fcc168447bb8ca2fb6fa8e939ce2f8e6b032268e3ada184b2134c51148f",
+  "runs/ldr/pw/eval/D1_s2_e29_dec.npz": "1ae897a390f6443410322b6bcc325181a2d5032f6494b1fc946a0952b9a3ba5d",
+  "runs/ldr/pw/eval/D1_s2_e30_dec.npz": "19f9cd3365864b239654a524064b1ce51c4f43f8b293df5a57ea35069e7d7612",
+  "runs/ptc_other/pw/eval/PTC_s2_e26_dec.npz": "da98b630bd0a58c171eb9ace884f11025a2fc96d55d308857db8bb99864289a0",
+  "runs/ptc_other/pw/eval/PTC_s2_e27_dec.npz": "2cc8e774fddb17ff96515312aaf4841819b6a782b9797e47582685ea7bf6ed65",
+  "runs/ptc_other/pw/eval/PTC_s2_e28_dec.npz": "cf3ed9e81bb9213d40ee10cecc8ba2148b9240f12e2e89bed6b461ca3197c3ea",
+  "runs/ptc_other/pw/eval/PTC_s2_e29_dec.npz": "3a4f4cc56eff71a008473ac788d23eedc7755f83f44608dc46a07f451dea960e",
+  "runs/ptc_other/pw/eval/PTC_s2_e30_dec.npz": "661d1c64a8fcefea0451cc40b098e682f7eae6f9a93f5c45a6067756a1b7d896",
+  "runs/pw_patch/combined/eval/PTC_s0_e26_dec.npz": "f4228d2d836720c29343385102044187c1aac9269cd79ff8b8505736d20dd3c9",
+  "runs/pw_patch/combined/eval/PTC_s0_e27_dec.npz": "5826ba9bc784d2176ca4d753f8f74329b9b41d1041f6029e2b8db04cd869a497",
+  "runs/pw_patch/combined/eval/PTC_s0_e28_dec.npz": "90fe1ce43f93a7ddd9e79f8d752a21eb0fa7cf8e0aaf9909ebdf10d57b2b0233",
+  "runs/pw_patch/combined/eval/PTC_s0_e29_dec.npz": "268d9800523d3ba19ce250797eaabb53ed2969f518c7f26b1abf425b9e070962",
+  "runs/pw_patch/combined/eval/PTC_s0_e30_dec.npz": "dd15c30d8b9cffbcda43a217b218f704f4699fd6b463d907d945daa32062141b",
+  "runs/ptc_other/pw/stage0/dino_step60000.npz": "f0df9c3fd49eaced289004d24de676ae768713aa4287b37321dbf90517689511",
+  "runs/ldr/pw/D1_s2_vkp.json": "ad3e11ac5487cc0981421c9bfdbe62f524d68fbb3e342a5924f9bde67d6fc6e4",
+  "runs/ldr/pw/D1_s2_vdec.json": "6cc2b664b326303bf1b53193ccf12d148c6fb6f5488c186ccd53bff28225081d",
+  "runs/ldr/cloth/eval/D2cloth_s0_e26.npz": "691471f14e68ee0ebf09cf12a95340ec4148d663ecb870c2303ae57a9f008f29",
+  "runs/ldr/cloth/eval/D2cloth_s0_e27.npz": "800bffd6c74ba9610cc7300053bab067eca5d5a92aa186abac1be47f14dcd92f",
+  "runs/ldr/cloth/eval/D2cloth_s0_e28.npz": "fade5884ffcf686daad2847a04b15eb8b68cd3409c93315b5de62c431ac80293",
+  "runs/ldr/cloth/eval/D2cloth_s0_e29.npz": "1314d90f6a68a5e547609dc597249cc96b563bf3b7a7a32972f1c0c510665ab9",
+  "runs/ldr/cloth/eval/D2cloth_s0_e30.npz": "9e7371ad2fc08b6a65a67d55ad8c196e02bef41d05094830756be12c4845666e",
+  "runs/cloth_mid4/eval/PTC_s0_e26.npz": "4516ac3e9700d991028f89496462cbbfc9643885a763a675179375a87acda666",
+  "runs/cloth_mid4/eval/PTC_s0_e27.npz": "9b932080dd8af5037f04ebc75b123b3fd2d7c99fed700f8744a317aab564b85b",
+  "runs/cloth_mid4/eval/PTC_s0_e28.npz": "e351e1fd330880faabdcd686beafa06aeff83ac7998a3530aaad200dad1aabd5",
+  "runs/cloth_mid4/eval/PTC_s0_e29.npz": "8fa835ab44141b763ea2df44e2f9b9dd833699c0c39e440c0de8197a0ceb5dc3",
+  "runs/cloth_mid4/eval/PTC_s0_e30.npz": "4917a1221d3f561a5eafd91f5c60aae35ce1cefc2f1a8eeb19831780368bdec9",
+  "runs/cloth_mid4/eval/PTC_s1_e26.npz": "8555f8f08ab531b41f3250bc5977c69aa587b19d8cac244ceaee2e8a285e7baf",
+  "runs/cloth_mid4/eval/PTC_s1_e27.npz": "77566141720689b0148a55269a7b4caff250c53aedc42aad654812c6f5039e51",
+  "runs/cloth_mid4/eval/PTC_s1_e28.npz": "a634a56628f1873a17b8344e2b76536943c0a5052d3366ff69b6e504c1801172",
+  "runs/cloth_mid4/eval/PTC_s1_e29.npz": "00aea7dc3ac42073ca278217e15202133a9c43db4d5c4348820ed0d38308ddfd",
+  "runs/cloth_mid4/eval/PTC_s1_e30.npz": "ad85ad77cbf09c1d94fcafda579b7be901455af0213fa34e5ece47c5fd7c66d3",
+  "runs/cloth_mid4/eval/PTC_s2_e26.npz": "c4cdfae249f0d061f07230aacedb446b72e28285374b7213c2c3a1ed20d8383e",
+  "runs/cloth_mid4/eval/PTC_s2_e27.npz": "f3cf2b04082e8c900d1c268e712556636542518aa93c8539a1155d5eb01c8117",
+  "runs/cloth_mid4/eval/PTC_s2_e28.npz": "63712313becfcce784b224f05b9cbd532499a526d07989bac0cddca30965f5b4",
+  "runs/cloth_mid4/eval/PTC_s2_e29.npz": "b6169489aec9b74afdcca0ae8fa658f4344535dffab6be6a56a0cde03a5a3294",
+  "runs/cloth_mid4/eval/PTC_s2_e30.npz": "18290d586b6eb6ef636e13c6567100b8027570ce3b77c383f328777a05d2789b",
+  "runs/lehami_cloth/prep/counts.npz": "b4b3913f8050560d9a5f4bf4cba436ea840b477e2d21032bf03783e852896d50",
+  "runs/lc6_patch/stage0/vread.npz": "55f2ee5ebbd599d83adf45a6c6c41aa9a6c68f078bb093eca078162aa18ae80f",
+  "results/lab/analysis/ptc_mechanism/eye_analyst.json": "5a91b6b8c0254a6aa462f33ec98b6a8ebe3711117d52070b8f4ef10c72f135a2",
+  "results/lab/shared/engineer/vframe_eye2_D2cloth_s0.json": "d2c735a60b6decd2f903de086a14633e811afc186e12b6bcbcd04a376f2aa085"
+ }
+}

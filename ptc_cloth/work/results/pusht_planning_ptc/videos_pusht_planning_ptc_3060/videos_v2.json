@@ -1,0 +1,22 @@
+{
+ "what": "pp_videos_v2: the goal files opened here instead of the planning host's paths (sha256 checked)",
+ "targets_dir": "$DINO_WORK/runs/pusht_planning_ptc_3060/targets",
+ "mapping": {
+  "$HOST_WORK/pusht/runs/pusht_planning_ptc_3060/targets/targets_A.pkl": {
+   "local": "$DINO_WORK/runs/pusht_planning_ptc_3060/targets/targets_A.pkl",
+   "sha256": "8129ab9b0b005d843ed02afa60c4729287f1f4a4fc14a45851dd036a6d8ca6fe"
+  },
+  "$HOST_WORK/pusht/runs/pusht_planning_ptc_3060/targets/targets_B.pkl": {
+   "local": "$DINO_WORK/runs/pusht_planning_ptc_3060/targets/targets_B.pkl",
+   "sha256": "0af791a8f7892b28d4cc1b833acc370a158f6d27d0b08123a0f2df8b73e0817f"
+  },
+  "$HOST_WORK/pusht/runs/pusht_planning_ptc_3060/targets/targets_C.pkl": {
+   "local": "$DINO_WORK/runs/pusht_planning_ptc_3060/targets/targets_C.pkl",
+   "sha256": "6a981b75e12815d79dd5be2159254130f4722de66281d1eeb7e27be98a7132bb"
+  }
+ },
+ "code_sha256": {
+  "pp_videos_v2.py": "85b35d51f1cc28a3082649a8f43f975a2ab95f86601c406bf736db6702c95369",
+  "pp_videos.py": "7564c82e5d7475fb47984ee75f9458e95e42e27523693b47958a6d4b8d58ff65"
+ }
+}

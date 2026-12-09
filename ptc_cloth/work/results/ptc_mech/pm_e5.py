@@ -36,7 +36,7 @@ import m2_checks as MC  # noqa: E402  (passed, SHA256SUMS_m2_train d6c43c9a; onl
 B_LOG = Path(os.environ.get("PM_B_LOG") or ROOT / "runs/lab/cloth_mid4_seeds03/train.log")
 B_TRAIN_LOG = Path(os.environ.get("PM_B_TRAIN_LOG") or ROOT / "runs/lab/cloth_mid4_seeds03/train/out/train_s0.log")
 SPLIT4 = Path(os.environ.get("PM_MID4_SPLIT") or ROOT / "runs/lab/cloth_mid4_seeds03/train/out/train_cloth_sim_h1f5_mid4_split.json")
-DATA = Path(os.environ.get("PM_DATA") or "/data/dinowm/data") / "cloth_sim"
+DATA = Path(os.environ.get("PM_DATA") or "$DATA/data") / "cloth_sim"
 SPLITS = ("a060_train", "a080_train", "a125_train", "a160_train")
 H4, TAG = 4, "mid4h4"
 SLIM_NAME = "cloth_sim_slim_h4.pt"

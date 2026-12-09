@@ -1,0 +1,364 @@
+{
+ "row": "F2c",
+ "locked_utc": "2026-12-09T02:23:49Z",
+ "by": "Engineer",
+ "narrative_only": "design 58: F2c came back after 00:00Z, verdict 판정 없음 (마감)",
+ "rule": "design 32-33 (68d9e436): checkpoint fails if 2+ of 3 step-12 frames are 조각남 or 번짐; Enc-Dec side by side; ind=1.00, a060=0.60, a160=1.60; frame keys <set>_row0_step<NN>",
+ "frames_json_sha256": {
+  "F2c_s0_e26": "e469379338cecaa0256c51be7123f17e5fda8d1696c8c6abdbb8a3aa765ef19d",
+  "F2c_s0_e27": "97359f1cd6564725377ccaeb553fe2de0954a1b32a794a0b3f6d445edbbc4f3c",
+  "F2c_s0_e28": "a31233d723e8cb8c6bc5638244fff9186d74b650ba0e9eaade867bff0f288ea7",
+  "F2c_s0_e29": "829050fba36014ab003afdb3d3df38553e2e11b7460d29e3eec7ba95e7288891",
+  "F2c_s0_e30": "1670f46d40a617374e282f04b905ec76c720970c63f7d2dc10ef325dd154d48f"
+ },
+ "note": "45 model frames one piece. a160 step 09: two narrow strands with a mottled, soft lower part over more than two patches (번짐; not a step-12 frame). a160 step 12: one cloth hanging from the grippers, lower edge soft but outline kept (shape kept; even as 번짐 1 of 3). e26, e28, e30 seen whole; e27, e29 differ from e26 by under 0.8/255 mean. eval npz, metric json and components not opened.",
+ "png_sha256": {
+  "F2c_s0_e26/ind_row0_step06_model.png": "d7a1ddd4b2f07b30a8aa7a18bde0b42a18b33d84077a313cb0785922abfcee71",
+  "F2c_s0_e26/ind_row0_step06_encdec.png": "960ba2ad73055ee4e8f45d0e0d32b0412ddb1156b0373e28a57255fbb00b51e2",
+  "F2c_s0_e26/ind_row0_step09_model.png": "16d3cb6636d5c74e71b46985249cb8b20e661d31cd7a6c899e9428682cac060b",
+  "F2c_s0_e26/ind_row0_step09_encdec.png": "c185522086e26f22c84337c8e648abdee53fc0be60df7f2e0183d3a1ee376fef",
+  "F2c_s0_e26/ind_row0_step12_model.png": "77932648f57b39f1b5d374cf8b993d6ec1d662a8ff83dc5fd031c09905a8636d",
+  "F2c_s0_e26/ind_row0_step12_encdec.png": "bd72e94ad9d31463ae7edf1f9deedd653e04690283fba23b2080e134e892a35a",
+  "F2c_s0_e26/a060_row0_step06_model.png": "8cfeb22fa5dfe41df125064c1a3ca5e4f2cb1622aa9afe3be88dd898190c0bd6",
+  "F2c_s0_e26/a060_row0_step06_encdec.png": "6928b4b99c0d06ebdd4edc552bcede255f4f0b5c41e07fe6489668d913da64d0",
+  "F2c_s0_e26/a060_row0_step09_model.png": "a264b9007e7a9d67c6eb60f2a1b99f2b9569fc85f7d2325f88a72f16b8a9fd39",
+  "F2c_s0_e26/a060_row0_step09_encdec.png": "104865da395ea9357ecfa1aa48fc1c62ec9717712bd8cc2ffa512c1d19a87ff1",
+  "F2c_s0_e26/a060_row0_step12_model.png": "dc2baf56668aec6ae0cd254fa6717357ae05ff7c07cf4c25bb549637e25f3a9e",
+  "F2c_s0_e26/a060_row0_step12_encdec.png": "29305fcde9e4372a515817c8b6f3b6e45f212b757758c0b36c43687a09989c0e",
+  "F2c_s0_e26/a160_row0_step06_model.png": "4570b32c8c7355d29828a78aff9816e1733fa076e1447014eef82ed1fe7f3688",
+  "F2c_s0_e26/a160_row0_step06_encdec.png": "dd9cc05669c550e5bc244ebab504551c7a0770390dded03e9ab52e5cd9ade580",
+  "F2c_s0_e26/a160_row0_step09_model.png": "462e1869477d346e86a75293e951a7902bdbbd71fcccdd0eaec74ee1b27efa85",
+  "F2c_s0_e26/a160_row0_step09_encdec.png": "58bbda1f3cbed74253a298739d4fb0657ff8869caad28140a8add9e9ff601c80",
+  "F2c_s0_e26/a160_row0_step12_model.png": "416793efc155d8a75310605d57e96ba837af7681126a66ed4240b98f57f6b532",
+  "F2c_s0_e26/a160_row0_step12_encdec.png": "48a28af089318ebb75bf2f21101399f955aeacc0f7de1f0f17d192d9fcf927a9",
+  "F2c_s0_e27/ind_row0_step06_model.png": "0f68d17194e80ea990417e2760229a238ab5dc8e5a47e532694baa32198eaa3c",
+  "F2c_s0_e27/ind_row0_step06_encdec.png": "960ba2ad73055ee4e8f45d0e0d32b0412ddb1156b0373e28a57255fbb00b51e2",
+  "F2c_s0_e27/ind_row0_step09_model.png": "7430e7e53be905c1cb503ca31b96c1c973752ffec1ae2c8c1ee5746d69712444",
+  "F2c_s0_e27/ind_row0_step09_encdec.png": "c185522086e26f22c84337c8e648abdee53fc0be60df7f2e0183d3a1ee376fef",
+  "F2c_s0_e27/ind_row0_step12_model.png": "9974c12b31005b021b2c2194c87667a5dcef826918df0e500aaf65af7eb4f86c",
+  "F2c_s0_e27/ind_row0_step12_encdec.png": "bd72e94ad9d31463ae7edf1f9deedd653e04690283fba23b2080e134e892a35a",
+  "F2c_s0_e27/a060_row0_step06_model.png": "1e0da977ff7ebfe2c667f732b2d29d9948bb0ae1570fc4cdd1cb6ef341cd9ce5",
+  "F2c_s0_e27/a060_row0_step06_encdec.png": "6928b4b99c0d06ebdd4edc552bcede255f4f0b5c41e07fe6489668d913da64d0",
+  "F2c_s0_e27/a060_row0_step09_model.png": "1651aa5a27115928a2e0494e6111695e561792854936339c6f3acf6e59224f90",
+  "F2c_s0_e27/a060_row0_step09_encdec.png": "104865da395ea9357ecfa1aa48fc1c62ec9717712bd8cc2ffa512c1d19a87ff1",
+  "F2c_s0_e27/a060_row0_step12_model.png": "420a0bde0f08cdd71c20d62fa970b2e403560a92b557a24b649ab02b66234886",
+  "F2c_s0_e27/a060_row0_step12_encdec.png": "29305fcde9e4372a515817c8b6f3b6e45f212b757758c0b36c43687a09989c0e",
+  "F2c_s0_e27/a160_row0_step06_model.png": "7b20cb6ad55c827ecf1cc803e3192b87904bb8cdf37653a18af1d82973d84bc4",
+  "F2c_s0_e27/a160_row0_step06_encdec.png": "dd9cc05669c550e5bc244ebab504551c7a0770390dded03e9ab52e5cd9ade580",
+  "F2c_s0_e27/a160_row0_step09_model.png": "cc99061ae5a135fa6af89915714fef695f584587b550be5f046149e12846bfd5",
+  "F2c_s0_e27/a160_row0_step09_encdec.png": "58bbda1f3cbed74253a298739d4fb0657ff8869caad28140a8add9e9ff601c80",
+  "F2c_s0_e27/a160_row0_step12_model.png": "c3685e46248c8f26d746bdff77721b64049f64de632b6796a70293652a113f54",
+  "F2c_s0_e27/a160_row0_step12_encdec.png": "48a28af089318ebb75bf2f21101399f955aeacc0f7de1f0f17d192d9fcf927a9",
+  "F2c_s0_e28/ind_row0_step06_model.png": "1df44585001bc5fff20f2b1f72a596df8d7fc78d11f9b66c694c05a6eeec5275",
+  "F2c_s0_e28/ind_row0_step06_encdec.png": "960ba2ad73055ee4e8f45d0e0d32b0412ddb1156b0373e28a57255fbb00b51e2",
+  "F2c_s0_e28/ind_row0_step09_model.png": "ce7afdfa58f660361078b5fe70c433c85b5fec7dbc284f82cea3cbadc65821df",
+  "F2c_s0_e28/ind_row0_step09_encdec.png": "c185522086e26f22c84337c8e648abdee53fc0be60df7f2e0183d3a1ee376fef",
+  "F2c_s0_e28/ind_row0_step12_model.png": "eef956a61238565349b7e40c605efb1da644ab33dd1b174e4740e7fb7b7bfb20",
+  "F2c_s0_e28/ind_row0_step12_encdec.png": "bd72e94ad9d31463ae7edf1f9deedd653e04690283fba23b2080e134e892a35a",
+  "F2c_s0_e28/a060_row0_step06_model.png": "db61c864209a70bcb4841df23e85558286b3afa739f88ada8dd3095742987559",
+  "F2c_s0_e28/a060_row0_step06_encdec.png": "6928b4b99c0d06ebdd4edc552bcede255f4f0b5c41e07fe6489668d913da64d0",
+  "F2c_s0_e28/a060_row0_step09_model.png": "b05186cb16da39375ce78a5d2f9a07b61b0e8d138e719e2bb95130f337c62e6f",
+  "F2c_s0_e28/a060_row0_step09_encdec.png": "104865da395ea9357ecfa1aa48fc1c62ec9717712bd8cc2ffa512c1d19a87ff1",
+  "F2c_s0_e28/a060_row0_step12_model.png": "6915561c879f63c795f37904c6e2520b7d3d9aa1bf789bfbdf9a56f47be1c55c",
+  "F2c_s0_e28/a060_row0_step12_encdec.png": "29305fcde9e4372a515817c8b6f3b6e45f212b757758c0b36c43687a09989c0e",
+  "F2c_s0_e28/a160_row0_step06_model.png": "ab78bc05f790e8c3475f78edf3b8a3a5e97a69ad94a2e4f8ca87b201c3cdce82",
+  "F2c_s0_e28/a160_row0_step06_encdec.png": "dd9cc05669c550e5bc244ebab504551c7a0770390dded03e9ab52e5cd9ade580",
+  "F2c_s0_e28/a160_row0_step09_model.png": "b0d3927c2a7a30b5d13c2db66142dc986fea0d6db2a966c9fb70f79d3204573f",
+  "F2c_s0_e28/a160_row0_step09_encdec.png": "58bbda1f3cbed74253a298739d4fb0657ff8869caad28140a8add9e9ff601c80",
+  "F2c_s0_e28/a160_row0_step12_model.png": "b62ea94e53a1965ef6e707b6de4930ec402f00a1239f66f6fd17c82016aa8bb2",
+  "F2c_s0_e28/a160_row0_step12_encdec.png": "48a28af089318ebb75bf2f21101399f955aeacc0f7de1f0f17d192d9fcf927a9",
+  "F2c_s0_e29/ind_row0_step06_model.png": "1f331734ea1d07ec4d6f2b4a3748a0c3f7601b7579b7015686b39f21417b5592",
+  "F2c_s0_e29/ind_row0_step06_encdec.png": "960ba2ad73055ee4e8f45d0e0d32b0412ddb1156b0373e28a57255fbb00b51e2",
+  "F2c_s0_e29/ind_row0_step09_model.png": "67f199c95d5e62aa454463ea0212c6183dbb2a76772c4ddcbf84cf37606425ee",
+  "F2c_s0_e29/ind_row0_step09_encdec.png": "c185522086e26f22c84337c8e648abdee53fc0be60df7f2e0183d3a1ee376fef",
+  "F2c_s0_e29/ind_row0_step12_model.png": "bac19282e57c90f31aaef7611beff580bb8f048521ba454d3ea36c1dfd592f5a",
+  "F2c_s0_e29/ind_row0_step12_encdec.png": "bd72e94ad9d31463ae7edf1f9deedd653e04690283fba23b2080e134e892a35a",
+  "F2c_s0_e29/a060_row0_step06_model.png": "bc9ea799d4de5bf517cd301b2960483d4f0d94508a609524ecd11e393ee0daa2",
+  "F2c_s0_e29/a060_row0_step06_encdec.png": "6928b4b99c0d06ebdd4edc552bcede255f4f0b5c41e07fe6489668d913da64d0",
+  "F2c_s0_e29/a060_row0_step09_model.png": "aa8cb23a9f257aa616e54e046caeec0ca495a060bbf31a106d5ad9038d1f8fcc",
+  "F2c_s0_e29/a060_row0_step09_encdec.png": "104865da395ea9357ecfa1aa48fc1c62ec9717712bd8cc2ffa512c1d19a87ff1",
+  "F2c_s0_e29/a060_row0_step12_model.png": "6e66000dad7537c69de64c6cfe51b5f77790bd4dd12417089184a1ce2fdde658",
+  "F2c_s0_e29/a060_row0_step12_encdec.png": "29305fcde9e4372a515817c8b6f3b6e45f212b757758c0b36c43687a09989c0e",
+  "F2c_s0_e29/a160_row0_step06_model.png": "8b80f5521f5efa12fe048060b8f1f3b459e9d0e5f7e357d3935b8fbf473aec48",
+  "F2c_s0_e29/a160_row0_step06_encdec.png": "dd9cc05669c550e5bc244ebab504551c7a0770390dded03e9ab52e5cd9ade580",
+  "F2c_s0_e29/a160_row0_step09_model.png": "14022ee45f2744dc6c9462ee65316ff00251733d451f214ecd048c87ef04cd1a",
+  "F2c_s0_e29/a160_row0_step09_encdec.png": "58bbda1f3cbed74253a298739d4fb0657ff8869caad28140a8add9e9ff601c80",
+  "F2c_s0_e29/a160_row0_step12_model.png": "381a0e132c98b91d4ab91109ecaceb8e36baa5cb7c4f03e1802ee0d18fd4b203",
+  "F2c_s0_e29/a160_row0_step12_encdec.png": "48a28af089318ebb75bf2f21101399f955aeacc0f7de1f0f17d192d9fcf927a9",
+  "F2c_s0_e30/ind_row0_step06_model.png": "0876e7e347dfbb12ff3358277d3eb1c384f2af85e794529e074c373247435da0",
+  "F2c_s0_e30/ind_row0_step06_encdec.png": "960ba2ad73055ee4e8f45d0e0d32b0412ddb1156b0373e28a57255fbb00b51e2",
+  "F2c_s0_e30/ind_row0_step09_model.png": "500f7d85f1e64efeb8b91792f892ab83df9b2f8b14103f3b35440cf4bcf7e3cf",
+  "F2c_s0_e30/ind_row0_step09_encdec.png": "c185522086e26f22c84337c8e648abdee53fc0be60df7f2e0183d3a1ee376fef",
+  "F2c_s0_e30/ind_row0_step12_model.png": "98e3d178e497ec91eda63e76fcf3da5debd8b3509086da7ae4de3a2555fa8bcf",
+  "F2c_s0_e30/ind_row0_step12_encdec.png": "bd72e94ad9d31463ae7edf1f9deedd653e04690283fba23b2080e134e892a35a",
+  "F2c_s0_e30/a060_row0_step06_model.png": "a45695ac0895d4fe1525291c38b7c11338bc454c3eaf50395f46f271a25439e6",
+  "F2c_s0_e30/a060_row0_step06_encdec.png": "6928b4b99c0d06ebdd4edc552bcede255f4f0b5c41e07fe6489668d913da64d0",
+  "F2c_s0_e30/a060_row0_step09_model.png": "8a66853f509f412acfb3e69e626b75789c54ab5d534177d07ca9daf417ce7973",
+  "F2c_s0_e30/a060_row0_step09_encdec.png": "104865da395ea9357ecfa1aa48fc1c62ec9717712bd8cc2ffa512c1d19a87ff1",
+  "F2c_s0_e30/a060_row0_step12_model.png": "39a200ddcec726e02b3607b49df2400e8e6dc1dcfcf07bcd668e1d5fab59e25b",
+  "F2c_s0_e30/a060_row0_step12_encdec.png": "29305fcde9e4372a515817c8b6f3b6e45f212b757758c0b36c43687a09989c0e",
+  "F2c_s0_e30/a160_row0_step06_model.png": "af7d481a871df51e6d9a8fe6c82254a67a36f1247e57ef0d5f5e2b55fad3af69",
+  "F2c_s0_e30/a160_row0_step06_encdec.png": "dd9cc05669c550e5bc244ebab504551c7a0770390dded03e9ab52e5cd9ade580",
+  "F2c_s0_e30/a160_row0_step09_model.png": "b6f5fd725b13d263551bd314d30c485cb1a2230cf08091000715def67b7c9680",
+  "F2c_s0_e30/a160_row0_step09_encdec.png": "58bbda1f3cbed74253a298739d4fb0657ff8869caad28140a8add9e9ff601c80",
+  "F2c_s0_e30/a160_row0_step12_model.png": "5c08ef3b6a96374b685eb45003dda3c56d9a459f81913266cb7edc4ffc3be056",
+  "F2c_s0_e30/a160_row0_step12_encdec.png": "48a28af089318ebb75bf2f21101399f955aeacc0f7de1f0f17d192d9fcf927a9"
+ },
+ "checkpoints": {
+  "F2c_s0_e26": {
+   "pass": true,
+   "step12_failed": 0,
+   "frames": {
+    "ind_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step09": {
+     "mark": "번짐",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    }
+   }
+  },
+  "F2c_s0_e27": {
+   "pass": true,
+   "step12_failed": 0,
+   "frames": {
+    "ind_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step09": {
+     "mark": "번짐",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    }
+   }
+  },
+  "F2c_s0_e28": {
+   "pass": true,
+   "step12_failed": 0,
+   "frames": {
+    "ind_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step09": {
+     "mark": "번짐",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    }
+   }
+  },
+  "F2c_s0_e29": {
+   "pass": true,
+   "step12_failed": 0,
+   "frames": {
+    "ind_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step09": {
+     "mark": "번짐",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    }
+   }
+  },
+  "F2c_s0_e30": {
+   "pass": true,
+   "step12_failed": 0,
+   "frames": {
+    "ind_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "ind_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step09": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a060_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step06": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step09": {
+     "mark": "번짐",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    },
+    "a160_row0_step12": {
+     "mark": "꼴을 지킴",
+     "pieces_by_eye": 1,
+     "encdec_pieces_by_eye": 1
+    }
+   }
+  }
+ }
+}

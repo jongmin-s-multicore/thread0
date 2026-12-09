@@ -186,7 +186,7 @@ def t5():
           rc == 0 and r.get("keys") == ["a", "b", "grad_norm"] and r.get("nan_str") and r.get("inf_str") and r.get("num") and r.get("restored")
           and r.get("sha") and r.get("finite") is False, out[-400:])
     out_j = TD / "b_real.json"
-    env = dict(ENV, PM_F2C_DEVICES="1,2", PM_F2C_C_FILE=str(C_REF), FT_DATA="/data/dinowm/data", PM_DATA="/data/dinowm/data")
+    env = dict(ENV, PM_F2C_DEVICES="1,2", PM_F2C_C_FILE=str(C_REF), FT_DATA="$DATA/data", PM_DATA="$DATA/data")
     rc, out = run([PM / "pm_outside.py", "run", "--", PM / "pm_f2c_v2.py", "bench", "--steps", 2, "--batch", 2, "--workers", 0, "--device", "cpu",
                    "--out", out_j], env=env)
     r = load(out_j) if out_j.exists() else {}
@@ -249,7 +249,7 @@ def space(name, c_bytes=None):
     fake = w / "fakepy"
     fake.write_text(FAKE.replace("__PY__", str(PY)))
     fake.chmod(0o755)
-    return w, dict(ENV, DINO_WORK=str(w), DATASET_DIR="/data/dinowm/data", PM_PY=str(fake), RUN_ID="t1", CUDA_VISIBLE_DEVICES="0")
+    return w, dict(ENV, DINO_WORK=str(w), DATASET_DIR="$DATA/data", PM_PY=str(fake), RUN_ID="t1", CUDA_VISIBLE_DEVICES="0")
 
 
 def go(env, *args, **extra):

@@ -1,6 +1,6 @@
 # PT-C mechanism: E5 on an outside card (Coder, 2026-12-08)
 
-사용자의 말 ("GPU VRAM 많이 먹는거 다른 사람들이 돌려준대. 어떻게 돌리면 되는지 정리해서 github issue로 올려", "다 public으로") 과 Lab 의 부탁, 설계 20절 (827daea4) 에 따라, 팀원이 24 GB 넘는 card 에서 E5 를 돌리는 묶음이다. 안내문은 `OUTSIDE_RUNS.md` 이고, branch `hanbin5/ptc-cloth` 의 `ptc_cloth/OUTSIDE_RUNS.md` 와 GitHub issue 로 옮긴다. 통과한 file 은 고치지 않는다.
+사용자의 말 ((사용자 요청), (사용자 요청)) 과 Lab 의 부탁, 설계 20절 (827daea4) 에 따라, 팀원이 24 GB 넘는 card 에서 E5 를 돌리는 묶음이다. 안내문은 `OUTSIDE_RUNS.md` 이고, branch `hanbin5/ptc-cloth` 의 `ptc_cloth/OUTSIDE_RUNS.md` 와 GitHub issue 로 옮긴다. 통과한 file 은 고치지 않는다.
 
 | file | 하는 일 |
 |---|---|
@@ -36,7 +36,7 @@
 공개 branch 에 넣는다 (Lab 에 알림).
 
 - slim checkpoint `runs/cloth_size/slim/cloth_sim_slim.pt` (c57454ea, 57 KB).
-  - cfg 안에 `ckpt_base_path: /home/hanbin5/Research/machine/train_runs` 한 줄이 있다. 바꾸면 sha 가 달라지므로 그대로 둔다.
+  - cfg 안에 `ckpt_base_path: $DINO_WORK/train_runs` 한 줄이 있다. 바꾸면 sha 가 달라지므로 그대로 둔다.
   - 학습에는 쓰이지 않는다.
 - mid4 학습 목록 `runs/lab/cloth_mid4_seeds03/train/out/train_cloth_sim_h1f5_mid4_split.json`. episode 이름과 규칙만 있다.
 - B 의 log 줄은 template 으로 바꿔 넣는다. 원래 log 는 넣지 않는다.

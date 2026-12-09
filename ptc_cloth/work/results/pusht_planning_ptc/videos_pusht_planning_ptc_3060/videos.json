@@ -1,0 +1,723 @@
+{
+ "videos": [
+  {
+   "cell": "A",
+   "episode": 0,
+   "trajectory": 20,
+   "start": 49,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep00.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 1,
+   "trajectory": 19,
+   "start": 65,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 251,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep01.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 2,
+   "trajectory": 16,
+   "start": 48,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep02.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 3,
+   "trajectory": 4,
+   "start": 44,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep03.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 4,
+   "trajectory": 14,
+   "start": 26,
+   "d": 25,
+   "deq": {
+    "success": false,
+    "frames": 251,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 251,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep04.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 5,
+   "trajectory": 19,
+   "start": 37,
+   "d": 25,
+   "deq": {
+    "success": false,
+    "frames": 251,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep05.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 6,
+   "trajectory": 9,
+   "start": 20,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep06.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 7,
+   "trajectory": 19,
+   "start": 64,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep07.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 8,
+   "trajectory": 4,
+   "start": 114,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep08.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 9,
+   "trajectory": 9,
+   "start": 81,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep09.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 10,
+   "trajectory": 7,
+   "start": 18,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep10.mp4"
+  },
+  {
+   "cell": "A",
+   "episode": 11,
+   "trajectory": 16,
+   "start": 40,
+   "d": 25,
+   "deq": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 26,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "A_ep11.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 0,
+   "trajectory": 17,
+   "start": 16,
+   "d": 50,
+   "deq": {
+    "success": true,
+    "frames": 101,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep00.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 1,
+   "trajectory": 9,
+   "start": 36,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep01.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 2,
+   "trajectory": 3,
+   "start": 60,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep02.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 3,
+   "trajectory": 13,
+   "start": 19,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep03.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 4,
+   "trajectory": 4,
+   "start": 35,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep04.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 5,
+   "trajectory": 14,
+   "start": 45,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep05.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 6,
+   "trajectory": 6,
+   "start": 21,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 51,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep06.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 7,
+   "trajectory": 19,
+   "start": 45,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": true,
+    "frames": 101,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep07.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 8,
+   "trajectory": 7,
+   "start": 37,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep08.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 9,
+   "trajectory": 19,
+   "start": 29,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep09.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 10,
+   "trajectory": 1,
+   "start": 19,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep10.mp4"
+  },
+  {
+   "cell": "B",
+   "episode": 11,
+   "trajectory": 18,
+   "start": 19,
+   "d": 50,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "B_ep11.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 0,
+   "trajectory": 5,
+   "start": 18,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep00.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 1,
+   "trajectory": 20,
+   "start": 54,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep01.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 2,
+   "trajectory": 19,
+   "start": 36,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep02.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 3,
+   "trajectory": 3,
+   "start": 37,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep03.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 4,
+   "trajectory": 12,
+   "start": 57,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep04.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 5,
+   "trajectory": 14,
+   "start": 50,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep05.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 6,
+   "trajectory": 18,
+   "start": 29,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep06.mp4"
+  },
+  {
+   "cell": "C",
+   "episode": 7,
+   "trajectory": 15,
+   "start": 19,
+   "d": 75,
+   "deq": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "ptc": {
+    "success": false,
+    "frames": 151,
+    "end_state_max_abs_vs_plan": 0.0
+   },
+   "video": "C_ep07.mp4"
+  }
+ ],
+ "panels": [
+  "Goal",
+  "DINO-WM (D-eq)",
+  "PT-C"
+ ],
+ "fps": 12,
+ "hold_frames": 12,
+ "pngs": {
+  "png/A_ep00_last.png": {
+   "sha256": "11dc405eaef547342829dfa554030bfc70e431a7afe82c03ebc06da014e6adef",
+   "equal": true
+  },
+  "png/A_ep01_last.png": {
+   "sha256": "ff67ad8dd772fbecbcb1a308f652c9e47ceb893fe7362e49abafa49353db7b08",
+   "equal": true
+  },
+  "png/A_ep02_last.png": {
+   "sha256": "098607c9043c9bec44cb3a8a962512307f2d01d9e1fcd7e5152db1147dff84d0",
+   "equal": true
+  },
+  "png/A_ep03_last.png": {
+   "sha256": "8a32064a8a1b4da71c336fa8d1737cfd2d3ab88aaff400179b37ea2f88f312bc",
+   "equal": true
+  },
+  "png/A_ep04_last.png": {
+   "sha256": "2c704dcca3761c887cad667a70438577148325280a8f4ce18d2c30a325791040",
+   "equal": true
+  },
+  "png/A_ep05_last.png": {
+   "sha256": "e80e2b82c4563bab8673c3d5d3ee651e2bde1e9d4ebbc796ef03fd6952a932ce",
+   "equal": true
+  },
+  "png/A_ep06_last.png": {
+   "sha256": "6f6441acce99ebcf0dd52cb49dde7e27f2773927d0d751e28fe35817ea111585",
+   "equal": true
+  },
+  "png/A_ep07_last.png": {
+   "sha256": "6c49a49bb03cee1cc89ee527165e43da048d1fad78636b340911c6a5f31c377a",
+   "equal": true
+  },
+  "png/A_ep08_last.png": {
+   "sha256": "0d62e6419416fa4db57fa388665b12e86cb5932ec05db58e9892f068e7e9b890",
+   "equal": true
+  },
+  "png/A_ep09_last.png": {
+   "sha256": "e08c6e91205efa96e77dc81b6039224d525fd647f9bb3a0723b9e6b486bad1f3",
+   "equal": true
+  },
+  "png/A_ep10_last.png": {
+   "sha256": "0c727f3833c1d0f736cb95d8329ff7a5f68643f98d7c3d099771c669f2877210",
+   "equal": true
+  },
+  "png/A_ep11_last.png": {
+   "sha256": "1fb241a94b49a66962bf742b464d1e88b4d6984df2d2b644d36399a853315d04",
+   "equal": true
+  },
+  "png/B_ep00_last.png": {
+   "sha256": "caeb660ab75505cd9e507254608953375c67a012b856c2d3c082ac7078d3b74b",
+   "equal": true
+  },
+  "png/B_ep01_last.png": {
+   "sha256": "41d717ae28e588c380d5b430d3537300137c7296d5330225213e8c3e03730bf0",
+   "equal": true
+  },
+  "png/B_ep02_last.png": {
+   "sha256": "ee6d4d78f8999ec2853e1fd7176dce6768b9269dfd9badedccd11c40676d2de0",
+   "equal": true
+  },
+  "png/B_ep03_last.png": {
+   "sha256": "bc7f06ab685a71caa7f8d2ec0a64a0e32e98bb4d6e0fad8c0024ba80ce441bfa",
+   "equal": true
+  },
+  "png/B_ep04_last.png": {
+   "sha256": "a2e428d9feeb687927782c7065b0a8fcbe25641e11a39fb879ba5082a2371ac3",
+   "equal": true
+  },
+  "png/B_ep05_last.png": {
+   "sha256": "91a852cad7568172a1e81da1f42a238c62f854aa4d7a9069eabc2d3d03fb32aa",
+   "equal": true
+  },
+  "png/B_ep06_last.png": {
+   "sha256": "f68c844fa0daa4f02a7b9c253c393d151068db574efb7fbb671fd2c3a6f53fb0",
+   "equal": true
+  },
+  "png/B_ep07_last.png": {
+   "sha256": "856477633bf79d470d636375a0020b75166cd65cb6864bf6112cf967a1b8f849",
+   "equal": true
+  },
+  "png/B_ep08_last.png": {
+   "sha256": "a6a886b6d5aabdbe2b18465fa7f2096431ebefacbb593f3523c1eb5b097e0608",
+   "equal": true
+  },
+  "png/B_ep09_last.png": {
+   "sha256": "add7cc4182c7b4b0c28efaf354e8500a6554f7c3b4a19f0204474ee6e98151e0",
+   "equal": true
+  },
+  "png/B_ep10_last.png": {
+   "sha256": "6bfa21d4ccf1f877a4c53ece13a3b59c503457077dc9feb271b8d8f40663d46c",
+   "equal": true
+  },
+  "png/B_ep11_last.png": {
+   "sha256": "093122ab61a6d8fd8a82181e3d033075e02101a4360d718ed6107c12b5e55afb",
+   "equal": true
+  },
+  "png/C_ep00_last.png": {
+   "sha256": "43998a683391b75d78cdbf4135c54aa7b58f1f91b4517b186de1beea937e7b39",
+   "equal": true
+  },
+  "png/C_ep01_last.png": {
+   "sha256": "a6760ce89679ebc994822d415525c9bdc0e7e320c9fdf968caa1c0f0884cffd0",
+   "equal": true
+  },
+  "png/C_ep02_last.png": {
+   "sha256": "18791bcfd6b19682bc6168dcce048d8d0d07ebe54e36d5a5db35907e5455ffa1",
+   "equal": true
+  },
+  "png/C_ep03_last.png": {
+   "sha256": "21e5d82e97117cab69ec8b9f5d5c75b6ad3e352cbbd936518987f644960b8650",
+   "equal": true
+  },
+  "png/C_ep04_last.png": {
+   "sha256": "d64e4a0dacdc451605360203c219b762c431feefe2174a6848b7267f419751ed",
+   "equal": true
+  },
+  "png/C_ep05_last.png": {
+   "sha256": "ba3c6df67e31473fc9ac84a342406a4693974954522aaffaff25c92dfedf7dd4",
+   "equal": true
+  },
+  "png/C_ep06_last.png": {
+   "sha256": "b514d74cb2bf20b80734524a6539b80ae92ba376dfa687e32c6aba465ca4f89e",
+   "equal": true
+  },
+  "png/C_ep07_last.png": {
+   "sha256": "1914b2d940709bd4817553b3fb984c86eb4ff7c7bbbc337e9aaaca6b8136ddf8",
+   "equal": true
+  }
+ },
+ "pngs_all_equal": true,
+ "end_state_max_abs_vs_plan": 0.0,
+ "code_sha256": {
+  "pp_videos.py": "7564c82e5d7475fb47984ee75f9458e95e42e27523693b47958a6d4b8d58ff65",
+  "make_videos.py": "121c75dea21bd56c89ca456a89cfabe4808f07e1dcc4f4af03348ef747493e01"
+ }
+}
