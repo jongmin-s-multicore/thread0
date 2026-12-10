@@ -1,0 +1,1 @@
+{"radius": 0.075, "layers": 5, "nx1": 19, "friction": 1.0, "sand_color": null, "table_color": null, "settle": 120, "nx_by_amount": {"a100": [19, 19], "a050": [12, 12], "a075": [16, 16], "a125": [22, 22], "a150": [24, 24], "a200": [29, 29], "a220": [30, 30], "a250": [33, 33], "a300": [37, 37]}, "friction_settle": null}

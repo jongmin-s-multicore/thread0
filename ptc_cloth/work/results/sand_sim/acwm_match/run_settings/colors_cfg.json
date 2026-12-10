@@ -1,0 +1,1 @@
+{"sand_color": [0.02, 0.62, 0.93], "table_color": [0.69, 0.69, 0.69], "sand_median_rgb": [78.0, 212.0, 252.0], "table_rgb": [227.0, 225.0, 225.0], "sand_px": 5856, "passed": true, "target": {"sand": [77.0, 219.0, 253.0], "table": [226.0, 224.0, 225.0]}, "tolerance": 10.0, "rounds": 1, "code_sha256": "28ca7ded37480589c10b58bcbee5f419d401e6f1b967a205b18d1abdeb59d79a"}
