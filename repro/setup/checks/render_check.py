@@ -18,7 +18,7 @@ sys.path.insert(0, os.getcwd())
 import env  # noqa: registers envs
 
 CKPT = os.environ["DINO_CKPT"]
-OUT = os.path.join(os.environ["DINO_WORK"], "setup_check")
+OUT = os.environ.get("SETUP_CHECK_DIR", os.path.join(os.environ["DINO_WORK"], "runs", "setup_check"))
 os.makedirs(OUT, exist_ok=True)
 K = 25
 

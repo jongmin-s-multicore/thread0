@@ -2,7 +2,7 @@
 # 설치 점검.
 #   bash repro/setup/check_env.sh            # torch/CUDA, mujoco-py, DINOv2 hub, 공개 체크포인트로 PointMaze·PushT·Wall 렌더·동역학 대조
 #   bash repro/setup/check_env.sh --pyflex   # + PyFleX import, Rope·Granular 환경 구성/롤아웃, 데이터셋 재생 대조
-# 그림은 $DINO_WORK/setup_check/ 에 쓴다 (왼쪽 env, 오른쪽 데이터셋).
+# 그림은 $DINO_WORK/runs/setup_check/ 에 쓴다 (왼쪽 env, 오른쪽 데이터셋). 다른 곳은 SETUP_CHECK_DIR 로 정한다.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 source repro/env.sh

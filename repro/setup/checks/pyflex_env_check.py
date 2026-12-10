@@ -10,7 +10,7 @@ import env  # noqa: registers deformable_env
 import imageio
 from env.serial_vector_env import SerialVectorEnv
 
-OUT = os.path.join(os.environ["DINO_WORK"], "setup_check")
+OUT = os.environ.get("SETUP_CHECK_DIR", os.path.join(os.environ["DINO_WORK"], "runs", "setup_check"))
 os.makedirs(f"{OUT}/pyflex", exist_ok=True)
 obj = sys.argv[1]
 n_act = int(sys.argv[2]) if len(sys.argv) > 2 else 3

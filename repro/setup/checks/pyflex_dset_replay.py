@@ -12,7 +12,7 @@ import gym
 import env  # noqa
 from env.deformable_env.FlexEnvWrapper import chamfer_distance
 
-OUT = os.path.join(os.environ["DINO_WORK"], "setup_check")
+OUT = os.environ.get("SETUP_CHECK_DIR", os.path.join(os.environ["DINO_WORK"], "runs", "setup_check"))
 os.makedirs(OUT, exist_ok=True)
 obj = sys.argv[1]
 K = int(sys.argv[2]) if len(sys.argv) > 2 else 3
