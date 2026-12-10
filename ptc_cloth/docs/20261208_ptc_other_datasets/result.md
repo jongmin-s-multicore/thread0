@@ -248,6 +248,59 @@
 - 봉인 문장 (물 많음): "R-TF 가 덜 지킨다 (seed 하나, 예비; 원본의 물 많음 시험은 처음부터 컵 밖 물이 있다 (5.6 %))". 6.0 과 같은 뜻이다. Lab 과 Paper 에는 봉인 문장을 쓴다.
 - 다른 것은 없다.
 
+## 8 Pour Water R-TF, seed 0 and 1 (2026-12-10T10:40:50 UTC, Lab 의 부탁, Engineer 값 V 와 Analyst 읽기 뒤)
+
+- 노출: 이 절은 두 seed 의 값과 판정이 모두 나온 뒤에 썼다. Designer 는 쓰기 전에 Engineer 기록 (`shared/engineer/20261208_ptc_other_datasets.md`) 79–85절 (85절 sha256 `8dd59fa7` 은 Lab 이 알림), 보고 `runs/ptc_other/pour_rtf/report_seeds/` 의 `values.json` (`20e6d482`) 과 `tables.md` (`63bffe87`), Analyst 의 `analysis/ptc_other_datasets/reading_pour_rtf_seeds.md` (`75b2624f`) 와 `result_compare_pour_rtf_seeds.md` (`1cac0810`, Engineer 의 text check 는 아직) 를 열었다. 이 절은 봉인 읽기와 따로 낸 값이 아니다. 아래 값은 `values.json` 에서 옮겼다.
+- 규칙: 설계 29–30절 (`fdcbe643`). 표시의 문턱은 6절과 같다.
+
+### 8.0 Sentences for Lab and Paper
+
+- seed 1 은 두 행 모두 gate 를 넘지 못했다 (checkpoint 다섯 가운데 0). PT-C 는 G3, R-TF 는 G2 에서 걸렸다. 두 행의 값은 seed 0 하나이고, 판정은 6절의 seed 0 판정과 같다. 두 seed 로 확인한 판정이 아니다.
+  - `H-tf-pour-R` (물 많음): 거짓. R-TF 가 덜 지킨다 (seed 1 은 두 행 모두 gate; 값은 seed 0 이고 두 seed 확인이 아니다; 원본의 물 많음 시험은 처음부터 컵 밖 물이 있다 (5.6 %)).
+  - `H-tf-pour-R-hold`: 물 많음 못 미침, 물 적음 가르지 못함 (같은 꼬리).
+  - `H-tf-pour-early-hold` (물 많음): 참. 다르지 않다 (같은 꼬리).
+- 설계 29.2 는 한 행의 seed 1 만 gate 를 넘지 못하는 경우를 정했다. 두 행의 seed 1 이 모두 넘지 못하는 경우는 적지 않았다. 위의 읽기 (두 행 모두 seed 0, 판정 꼬리 "seed 1 은 두 행 모두 gate; 두 seed 확인이 아니다") 는 결과를 본 뒤에 정했다. Analyst 가 제안했고 29.2 의 한 행 규칙을 두 행에 같은 법으로 넓힌 꼴이다. 이 경우에는 남는 seed 가 seed 0 하나라 29.2 의 seed 조건 (seed 값이 겹치지 않음, 같은 seed 끼리의 차) 을 쓸 수 없고, 표시는 6절과 같은 seed 0 규칙으로만 나온다.
+- gate 를 넘지 못한 것은 card 탓이 아니다 (Engineer 85절). seed 1 은 RTX 3090, seed 0 과 DINO-WM 은 RTX 3060 에서 평가했다. card 를 바꾸었을 때 판정 양은 2e-4 안에서 움직였고 (79절, PT-C s0 과 DINO-WM 으로 확인), 문턱까지의 거리는 PT-C s1 G3 가 0.036, R-TF s1 G2 가 0.061 이다.
+- 바꿀 seed (seed 2) 를 쓸 수 있는지: 이 설계에는 Pour 에서 gate 를 넘지 못한 seed 를 다른 seed 로 바꾸는 글이 없다. 가까운 글은 PhyWorld 의 것 둘이다. 0절은 "이 때문에 PhyWorld 의 판정은 새 seed (2, 3) 로만 낸다" 이다. 이것은 seed 0, 1 의 값을 이미 본 탓 (노출) 이고 gate 실패의 대체 규칙이 아니다. 15절은 "seed 2 가 gate S 를 넘지 못하면 PhyWorld 는 \"읽지 않음 (gate)\" 이다" 로, 바꿀 seed 를 두지 않았다. 정하는 것은 Lab 이다. 이 글은 새 run 을 뜻하지 않는다.
+
+### 8.1 Gate (`ind_test`, 문턱 G1 0.90–1.10, G2 ≤ 0.20, G3 ≤ 0.80)
+
+| 행, seed | 넘은 checkpoint | G1 | G2 | G3 | card |
+|---|---|---|---|---|---|
+| PT-C s0 | 5 / 5 | 0.996 | 0.046–0.068 | 0.690–0.691 | RTX 3060 |
+| PT-C s1 | 0 / 5 | 0.996 | 0.088–0.106 | 0.836–0.838 (넘지 못함) | RTX 3090 |
+| R-TF s0 | 5 / 5 | 0.996 | 0.170–0.183 | 0.597–0.598 | RTX 3060 |
+| R-TF s1 | 0 / 5 | 0.996 | 0.261–0.366 (넘지 못함) | 0.597–0.598 | RTX 3090 |
+| DINO-WM (e6) | 1 / 1 | 0.996 | 0.042 | 0.464 | RTX 3060 |
+
+- seed 1 을 빼면 보고는 6절의 seed 0 보고 v4 (`15f7a4df`) 와 같다. Engineer 85절은 수 137 칸의 차가 0 이고 판정 문장의 꼬리만 바뀌었음을 확인했다. Analyst 의 읽기도 seed 0 의 점 값과 구간이 앞 읽기와 차 0 이다.
+
+### 8.2 Seed 1 values (gate 밖, 서술, 판정에 넣지 않음)
+
+| 칸 | PT-C s0 | PT-C s1 | R-TF s0 | R-TF s1 |
+|---|---|---|---|---|
+| R̄ 물 많음 (rollout, 50–59) | 0.055 | −0.391 | −0.238 | −0.757 |
+| R̄ 물 적음 | 0.127 | 0.131 | 0.228 | 0.356 |
+| r_early 물 많음 | 0.011 | 0.018 | 0.001 | 0.041 |
+| b_ind(50–59) | −0.054 | −0.098 | −0.178 | −0.300 |
+| m(50–59) 범위 안 | 0.163 | 0.045 | 0.051 | 0.055 |
+
+- 같은 행 안의 seed 차가 seed 0 의 행 사이 차만큼 크다. 물 많음 R̄ 에서 PT-C 의 seed 차는 0.446, R-TF 의 seed 차는 0.519 이고, seed 0 의 D (R-TF − PT-C) 는 −0.293 이다. PT-C s1 의 m 은 R-TF 두 seed 와 비슷한 크기다. 이것은 gate 밖의 값이라 판정을 바꾸지 않는다. seed 0 의 판정이 seed 가 바뀌어도 남는지는 이 data 로 알 수 없다는 한계로 적는다.
+
+### 8.3 Limits
+
+- card (Engineer 84절의 문장): "PT-C s1, R-TF s1 and PT-C s1 motion were evaluated on an RTX 3090, s0 and DINO-WM on host4's RTX 3060; Enc-Dec band counts differ by ≤ 3 px per cell between the cards (rule widened after the result: rel ≤ 5e-2 or ≤ 5 px); verdict quantities moved by ≤ 2e-4 on seed 0 (§79)."
+- 79절의 덧붙임 (`7755edc5`): band pixel 칸의 같음 규칙은 card 확인의 결과를 본 뒤에 넓혔다 (상대 5e-2 또는 5 px). seed 1 은 gate 결과로만 들어오므로 이 규칙은 판정 숫자를 바꾸지 않는다.
+- 보고 `tables.md` 1절의 Enc-Dec 줄은 괄호에 "행마다 모든 checkpoint 가 0" 이라 적고 seed 1 의 3.000 을 함께 적는다. 괄호의 글이 틀렸다 (Analyst 대조의 2). 값은 Engineer 84–85절과 같다. 통과한 file 이라 고치지 않는다.
+- 29.3 대로 PT-C 대 DINO-WM 의 판정 (4–5절), 예측 10–17 (4.2, 6.2), 24절의 서술은 seed 0 으로 남는다. 이 절에서 읽는 예측은 없다.
+
+## 9 Section 8 cites the Analyst's b version (2026-12-10T10:42:43 UTC, Lab 과 Analyst 의 알림)
+
+- 8절은 Analyst 의 첫 판 (`reading_pour_rtf_seeds.md` 75b2624f, `result_compare_pour_rtf_seeds.md` 1cac0810) 을 인용했다. Engineer 의 text check (기록 86절, `a767d87b`) 는 첫 판의 세 줄을 통과시키지 않았다. 고친 b 판 `analysis/ptc_other_datasets/reading_pour_rtf_seeds_b.md` (sha256 `b68c6f2a`) 와 `result_compare_pour_rtf_seeds_b.md` (`054e312a`) 가 86절 덧붙임 (`f24d3efb`) 에서 통과했다. 8절의 Analyst 읽기는 이 b 판으로 읽는다.
+- b 판이 고친 세 곳: R̄ 표의 PT-C s1 물 적음 0.132 → 0.131, gate 표의 R-TF s0 G3 0.598 → 0.597–0.598, 이른 채움 표의 Real 과 Enc-Dec r_early 의 출처 (seed 0 읽기 json). 8절의 표는 `values.json` 에서 옮겼으므로 처음부터 b 판과 같은 값 (0.131, 0.597–0.598) 이다. 판정은 바뀌지 않는다.
+- 8.3 의 고침: "괄호의 글이 틀렸다" 는 느슨했다. `tables.md` 1절의 괄호는 확인하는 조건 ("행마다 모든 checkpoint 가 0") 을 적고, 그 뒤에 행마다의 값을 적는다. seed 1 은 이 조건에 맞지 않는다 (최대 3 px, card 차이). b 판 대조의 2 와 같은 말이다.
+- 1–8절의 판정, 값, 표시는 바뀌지 않는다.
+
 ## Record
 
 - 2026-12-08T15:02:42 UTC: 이 file 을 만들었다 (1절: Push Sand, PhyWorld, 4.3 의 말).
@@ -257,3 +310,5 @@
 - 2026-12-09T02:02:01 UTC: 5절을 더했다 (Pour Water 의 봉인 읽기와 견줌: 판정, 값, 표시, 예측이 같음, 구간 끝 0.001–0.003 차. 앞 판은 sha256 `ffb4f15b4d52b15e`).
 - 2026-12-09T19:49:25 UTC: 6절을 더했다 (Pour Water R-TF seed 0: 세 행 gate 넘음 (R-TF 5 / 5, G2 0.170–0.183), H-tf-pour-R 거짓 (R-TF 가 덜 지킨다, D −0.293), hold 물 많음 못 미침 · 물 적음 가르지 못함, H-tf-pour-early-hold 참 (다르지 않다), 단서 없음, R-TF 는 늦게 채움 (서술), 예측 13 맞음, 14 틀림, 15 맞음, 16 틀림, 17 틀림. 봉인 읽기를 열기 전). 앞 판은 sha256 `4708c8ca88893d94` 다.
 - 2026-12-09T19:50:50 UTC: 7절을 더했다 (Pour R-TF 의 봉인 읽기 판 b 와 견줌: gate, R̄, 판정 넷, 이른 채움, b_ind, 예측 13–17 이 같음, 구간 끝 0.001–0.004 차, reader 의 PT-C vs DINO-WM 물 적음 표시 글 잘못 (판정 밖, 봉인 file 은 고치지 않음), 6.0 의 m 비 글 고침 (서술)). 앞 판은 sha256 `b4aa3ee27654bf7d` 다.
+- 2026-12-10T10:40:50 UTC: 8절을 더했다 (Pour Water R-TF seed 0 과 1: seed 1 은 두 행 모두 gate 를 넘지 못함 (PT-C G3, R-TF G2, 0 / 5), 판정은 6절의 seed 0 판정과 같고 두 seed 확인이 아님, 두 행 모두 빠지는 경우의 읽기는 결과를 본 뒤에 정함 (29.2 에 없음), card 탓이 아님 (Engineer 85절), 바꿀 seed 의 글은 설계에 없음 (Lab 이 정함), seed 1 값은 서술, 한계. Lab 의 부탁, 값과 Analyst 읽기 뒤). 앞 판은 sha256 `3ae42bf55ec640f7` 다.
+- 2026-12-10T10:42:43 UTC: 9절을 더했다 (8절의 Analyst 읽기를 Engineer 86절 덧붙임에서 통과한 b 판 (b68c6f2a, 054e312a) 으로 읽음, b 판의 고침 셋은 8절의 값과 같음, 8.3 의 Enc-Dec 괄호 글 고침. Lab 과 Analyst 의 알림). 앞 판은 sha256 `793ff84b8749a205` 다.
