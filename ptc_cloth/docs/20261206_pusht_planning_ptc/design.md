@@ -468,9 +468,9 @@ Analyst 가 봉인 script (`results/lab/analysis/pusht_planning_ptc/pp_analyst_r
    - 예측 8 (H-clear 참) 도 같은 법이다.
    - 칸 B 를 실행하지 않았거나 PT-C 가 학습 발산이면 예측 5 는 읽지 못함이다. 학습 발산이면 3, 4, 7, 8 도 읽지 못함이고 1 은 틀림이다.
 
-## 18 Planning moves to the RTX 3060 of the super hosts (2026-12-07T04:32:45 UTC, 사용자의 말과 Lab 의 결정, planning 의 값 전)
+## 18 Planning moves to the RTX 3060 of the remote hosts (2026-12-07T04:32:45 UTC, 사용자의 말과 Lab 의 결정, planning 의 값 전)
 
-사용자가 (사용자 요청) 라고 했고 (Lab 의 알림, 2026-12-07), Lab 이 PushT 의 planning 을 super host 의 RTX 3060 에서 처음부터 다시 하기로 정했다. 학습은 바뀌지 않는다. 6절의 판정, 문턱, 예측은 바뀌지 않는다. 7절의 card 자리 (칸 A 는 GPU 0, 칸 B 는 GPU 1) 는 이 절로 바뀐다. Designer 는 이 머신의 planning 출력을 열지 않았다.
+사용자가 (사용자 요청) 라고 했고 (Lab 의 알림, 2026-12-07), Lab 이 PushT 의 planning 을 remote host 의 RTX 3060 에서 처음부터 다시 하기로 정했다. 학습은 바뀌지 않는다. 6절의 판정, 문턱, 예측은 바뀌지 않는다. 7절의 card 자리 (칸 A 는 GPU 0, 칸 B 는 GPU 1) 는 이 절로 바뀐다. Designer 는 이 머신의 planning 출력을 열지 않았다.
 
 ### 18.1 Cards
 
@@ -500,7 +500,7 @@ Analyst 가 봉인 script (`results/lab/analysis/pusht_planning_ptc/pp_analyst_r
 - 두 행 모두 이 머신의 RTX 3090 (GPU 1) 에서 학습했고 두 행 모두 RTX 3060 에서 계획한다. 판정의 양 Δ 는 같은 칸, 같은 episode, 같은 card 종류의 두 행의 차다. 학습 card 와 planning card 가 다른 것은 두 행에 같게 있고 한 행에만 있는 몫이 없다. 이 때문에 판정의 규칙과 문턱을 바꾸지 않는다.
 - 닿는 곳은 숫자의 반올림이다. card 가 바뀌면 rollout 의 마지막 자리가 바뀌고, CEM 이 고르는 action 이 episode 에 따라 달라져 성공 여부가 바뀔 수 있다. 이 흔들림은 같은 card 종류의 planning seed 를 바꿀 때의 흔들림과 같은 종류이고 6.2 의 문턱 (칸 A 0.10, 칸 B 0.20) 이 다루는 몫이다.
 - 한계에 더한다 (11절): 12. 학습 card (RTX 3090) 와 planning card (RTX 3060) 가 다르다. 성공률의 값은 이 머신에서 계획했을 때의 값과 같지 않을 수 있다. 공개 checkpoint 의 0.92 (참고 행) 는 이 머신의 GPU 1 에서 낸 값이라 card 도 다르다.
-- 판정 문장에 "학습은 RTX 3090, planning 은 RTX 3060 (super host)" 을 붙인다.
+- 판정 문장에 "학습은 RTX 3090, planning 은 RTX 3060 (remote host)" 을 붙인다.
 
 ### 18.6 Requests
 
@@ -511,7 +511,7 @@ Analyst 가 봉인 script (`results/lab/analysis/pusht_planning_ptc/pp_analyst_r
 
 1–18절의 판정, 문턱, 예측은 바뀌지 않는다.
 
-- 사용자의 말: (사용자 요청) (기전 설계 44, 56절과 같은 결정). 18.5 의 "판정 문장에 '학습은 RTX 3090, planning 은 RTX 3060 (super host)' 을 붙인다" 는 쓰지 않는다. card 는 run 기록에만 적는다. 한계 12 도 한계에서 뺀다 (기전 설계 44.1 의 한계 17 과 같은 법). 18.5 의 첫 두 줄 (Δ 가 같은 card 종류의 두 행의 차라는 것) 은 남는다.
+- 사용자의 말: (사용자 요청) (기전 설계 44, 56절과 같은 결정). 18.5 의 "판정 문장에 '학습은 RTX 3090, planning 은 RTX 3060 (remote host)' 을 붙인다" 는 쓰지 않는다. card 는 run 기록에만 적는다. 한계 12 도 한계에서 뺀다 (기전 설계 44.1 의 한계 17 과 같은 법). 18.5 의 첫 두 줄 (Δ 가 같은 card 종류의 두 행의 차라는 것) 은 남는다.
 - 6.5 의 history 대조 (서술): "차가 0.10 이상" 은 성공한 episode 의 수로 견준다. 칸 A 의 episode 가 50 개라 차 = (history 를 준 D-eq 의 성공 수 − frame 한 장의 성공 수) ÷ 50 이고, 성공 수의 차가 5 이상이면 "history 가 기준을 바꾼다" 를 적는다. 소수의 뺄셈 (0.82 − 0.72 = 0.0999…) 가 문턱 0.10 에 닿은 차를 0.10 아래로 읽지 않게 하는 줄이다.
 - 노출의 단서: Lab 의 message 에 칸 A 의 두 성공 수 (41/50, 36/50) 가 들어 있어 Designer 가 이 절을 쓰기 전에 보았다. 이 줄은 6.5 의 문턱 0.10 의 뜻 (50 episode 에서 5 개) 을 바꾸지 않는다. 서술 칸이라 판정에 닿지 않는다. report 의 code 는 마감이라 고치지 않고, result 에 개수로 견준 값과 이 경위를 적는다.
 
@@ -645,7 +645,7 @@ cloth 에서 R-TF 가 범위 안 천을 1.01–1.06 배 (긴 rollout W2 에서 1
 - 2026-12-06T12:58:54 UTC: 15절을 더했다 (clip 은 13 장으로 고침, D-eq 는 49,701 step, 쓰는 궤적 18,382 개, cache 와 공개 설정의 사실, planning loop 를 새 file 로 다시 쓰는 법과 V-pub, 고를 곳 넷. Coder 의 알림, code 와 값 전). 6절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `1e9de89c1ecc9ca4` (lab-snap `6509e5c3`) 다.
 - 2026-12-06T13:01:52 UTC: 16절을 더했다 (칸 B 가 두 행 모두 닿지 못함일 때 H-clear 는 칸 A 하나로 읽음, 성공은 plan.py 의 규칙, episode 가 없는 bootstrap 뽑기는 버림. Engineer 의 물음 셋, code 와 값 전). 6절의 문턱은 바뀌지 않았다. 앞 판은 sha256 `2cb81b5c7e7ed510` (lab-snap `17eaca41`) 다.
 - 2026-12-06T14:36:56 UTC: 17절을 더했다 (예측 7 은 visual 의 latent MSE 로 읽고 합은 옆에 적음, 판정이 가르지 못함일 때 예측 5 와 8 은 틀림으로 적음. Analyst 의 알림, code 와 값 전). 6절의 문턱은 바뀌지 않았다. 앞 판은 sha256 `ac49e2bea7e09d75` (lab-snap `75d7d294`) 다.
-- 2026-12-07T04:32:45 UTC: 18절을 더했다 (planning 을 super host 의 RTX 3060 으로 옮김: 모든 행이 같은 card 종류, 이 머신의 반복 0 은 쓰지 않음, 줄이는 차례는 7절과 같음, 행을 host 에 나누는 조건 V-host, 학습 card 와 planning card 의 차가 판정에 닿는지. 사용자의 말과 Lab 의 결정, planning 의 값 전). 6절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `d95205317697d697` 다.
+- 2026-12-07T04:32:45 UTC: 18절을 더했다 (planning 을 remote host 의 RTX 3060 으로 옮김: 모든 행이 같은 card 종류, 이 머신의 반복 0 은 쓰지 않음, 줄이는 차례는 7절과 같음, 행을 host 에 나누는 조건 V-host, 학습 card 와 planning card 의 차가 판정에 닿는지. 사용자의 말과 Lab 의 결정, planning 의 값 전). 6절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `d95205317697d697` 다.
 - 2026-12-08T12:11:39 UTC: 19절을 더했다 (card 차이 무시: 18.5 의 판정 문장 card 줄과 한계 12 를 run 기록으로. 6.5 의 history 대조는 성공 수의 차 5 이상으로 견줌 (소수 뺄셈의 오차). Lab 의 message 의 두 성공 수를 본 단서. Engineer 의 값 V 뒤, Designer 의 판정 전). 1–18절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `647f8ce88305b831` 다.
 - 2026-12-08T12:57:36 UTC: 20절을 더했다 (마감 동안 평가는 비는 GPU 에서, card 는 run 기록에만, 같음 확인은 그대로, 한계에 card 섞임. 사용자의 말, Lab 의 결정). 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `e9ba77f8fd03006a` 다.
 - 2026-12-09T10:19:54 UTC: 21절을 더했다 (R-TF PushT planning: PT-C 대 R-TF 단일 독립 변수 (teacher forcing), 칸 A·B·C 같은 목표·MPC-CEM, 주 판정 H-tf-hold 와 보조 H-plan-TF·H-clear-TF, 범위 안 T-block 면적·latent norm·움직임 치우침 단서와 V-block-mask, 영상, 예측 9–14. 사용자의 말과 Lab 의 부탁, R-TF 값 전). 1–20절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `99f7c3d893a1b17a` 다.

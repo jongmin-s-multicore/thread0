@@ -92,7 +92,7 @@
 - 생성: FleX 의 episode 하나가 지금 길이 (원본 65 frame) 의 4–5 배다. 시간은 Hardware 와 Coder 의 bench 로 정한다 (2절의 N 규칙).
 - encode: 크기 아홉 × N × 55 frame. RTX 3090 에서 N = 50 이면 수십 분.
 - rollout 평가: 행 아홉 (C, B, M 세 seed 씩) × 크기 아홉 × N × 50 step 과 decoder. GPU 에서 행마다 수 분.
-- 차례: 1–3 순위가 GPU 와 CPU 를 쓰지 않는 자리에서 돌린다. 생성은 FleX 가 쓰는 GPU 의 빈 자리 (super host 포함, 같은 생성 code 와 설정이면 host 는 run 기록에만).
+- 차례: 1–3 순위가 GPU 와 CPU 를 쓰지 않는 자리에서 돌린다. 생성은 FleX 가 쓰는 GPU 의 빈 자리 (remote host 포함, 같은 생성 code 와 설정이면 host 는 run 기록에만).
 - 0 CU.
 
 ## 9 Predictions (Designer, 0절을 본 뒤, Analyst 가 기록한다)

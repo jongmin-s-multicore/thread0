@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PushT planning, PT-C against D-eq: version 4 = version 3 (SHA256SUMS_pp_eval_v3, passed, not changed) with the report's videos through pp_videos_v2.py
 # (the goal files by sha256 on this machine instead of the planning host's path; Hardware 12:02Z, Lab 2026-12-08). Version 3's header:
-# PushT planning, PT-C against D-eq, on the RTX 3060 of the super hosts: version 3 of run_pp_eval.sh (design results/lab/design/20261206_pusht_planning_ptc/
+# PushT planning, PT-C against D-eq, on the RTX 3060 of the remote hosts: version 3 of run_pp_eval.sh (design results/lab/design/20261206_pusht_planning_ptc/
 # design.md section 18, 647f8ce8; Lab 2026-12-07; Coder). Version 3 = the passed version 2 (SHA256SUMS_pp_eval_v2 540e7008, not changed) with one change:
 # V-ptc on a host reads the 8 clips from an npz made on this machine (stage vclips, pp_vptc_npz.py; Engineer pusht 12, Lab), not the 68 GB token cache.
 # The passed run_pp_eval.sh (SHA256SUMS_pp_eval 1b98c5be) is not changed; this file calls the same
@@ -25,7 +25,7 @@
 #                          pp_report.py (RUNS/report) and pp_videos.py (results/pusht_planning_ptc/videos_<name of RUNS>), all inputs from RUNS.
 # environment:
 #   PP_ENV_FILE  sourced first when set (a host's file may set DINO_WORK, PP_PY, PP_REPO, DINO_CKPT, PP_TRAIN, PP_STATS, PP_PUB, PP_CACHE, ...)
-#   PP_PY        the interpreter (default $DINO_WORK/envs/dino_wm/bin/python; on the super hosts $HOST_WORK/pusht/envs/dino_wm_pusht/bin/python)
+#   PP_PY        the interpreter (default $DINO_WORK/envs/dino_wm/bin/python; on the remote hosts $HOST_WORK/pusht/envs/dino_wm_pusht/bin/python)
 #   PP_CARD      the card kind every planning stage must see (default "RTX 3060"; design 18.1)
 #   PP_CHUNK     DINO_WM_ROLLOUT_CHUNK for every row and host (default 150, the value of the old runs; Hardware sets one value if 12 GB needs another)
 # Run by Hardware in tmux, one row per call, e.g.

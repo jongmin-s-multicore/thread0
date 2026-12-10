@@ -129,7 +129,7 @@ def stats_file(p, shift=0.0):
 
 def ref_config(p, stats_sha):
     c = {"kind": "PT", "arm": "C", "seed": 0, "batch": 4, "clip": 14, "self_fed": 8, "steps": 61170, "lr": 5e-05, "precision": "fp32",
-         "tokens": {"source": "stored", "host": "super", "stats": {"path": "/x/token_stats.npz", "sha256": stats_sha}, "file": {"path": "/x/train_tokens.npy", "sha256": "aa"}},
+         "tokens": {"source": "stored", "host": "remote", "stats": {"path": "/x/token_stats.npz", "sha256": stats_sha}, "file": {"path": "/x/train_tokens.npy", "sha256": "aa"}},
          "start_checks": {"cells_read": 3, "passed": True}, "parameters": 123, "shared_tensors_sha256": "s0", "code_sha256": {"pw_train.py": "c1"},
          "device": {"gpu": "NVIDIA GeForce RTX 3060"}, "started_utc": "2026-12-02T02:51:10Z"}
     Path(p).write_text(json.dumps(c))

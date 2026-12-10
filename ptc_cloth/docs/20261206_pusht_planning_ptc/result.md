@@ -18,7 +18,7 @@
 
 ### 1.0 Inputs
 
-- 출력: `runs/pusht_planning_ptc_3060/` (`cells.json` sha256 `4a83ad3f571b02ad`, `plan/<칸>_<행>/plan.npz`, `targets/targets_<칸>.pkl.json`). 모든 칸과 행이 RTX 3060 (super host) 에서 계획했다. 학습은 RTX 3090 이고 card 는 run 기록에만 적는다 (19절). Engineer 의 값 V 를 통과했다 (PushT 기록 24절).
+- 출력: `runs/pusht_planning_ptc_3060/` (`cells.json` sha256 `4a83ad3f571b02ad`, `plan/<칸>_<행>/plan.npz`, `targets/targets_<칸>.pkl.json`). 모든 칸과 행이 RTX 3060 (remote host) 에서 계획했다. 학습은 RTX 3090 이고 card 는 run 기록에만 적는다 (19절). Engineer 의 값 V 를 통과했다 (PushT 기록 24절).
 - Designer 의 계산: `designer_calc/pp_calc.py` (sha256 `a7e87cd7bdec1ecf`), 출력 `designer_calc/pp_calc.json` (sha256 `9d5f551304465261`). 구간은 6.1 의 궤적 단위 bootstrap (val 궤적 21 개를 복원 추출, `default_rng(0)`, 10,000 번, 95 %). 비어 있는 뽑기는 없었다.
 
 ### 1.1 Success rates
@@ -81,7 +81,7 @@
 
 ### 3.0 Inputs and what was seen before
 
-- 출력: `runs/pusht_planning_ptc_rtf/` (`plan/<칸>_rtf/plan.npz`, `bias/bias_raw.npz`, `bias/bias_summary.json`, `checks/*.json`). PT-C 와 D-eq 의 행은 `runs/pusht_planning_ptc_3060/plan/` 으로 가는 link 다. R-TF 의 칸 A, B, C 는 모두 RTX 3060 (super host) 에서 계획했고, 목표 file 의 sha256 과 CEM 설정 (sample 300, topk 30, opt step 30, seed 99) 이 PT-C 와 같다. MPC 반복은 칸 A 10, B 3, C 2 번이다. 학습은 RTX 3090 이다 (card 는 run 기록에만, 19–20절).
+- 출력: `runs/pusht_planning_ptc_rtf/` (`plan/<칸>_rtf/plan.npz`, `bias/bias_raw.npz`, `bias/bias_summary.json`, `checks/*.json`). PT-C 와 D-eq 의 행은 `runs/pusht_planning_ptc_3060/plan/` 으로 가는 link 다. R-TF 의 칸 A, B, C 는 모두 RTX 3060 (remote host) 에서 계획했고, 목표 file 의 sha256 과 CEM 설정 (sample 300, topk 30, opt step 30, seed 99) 이 PT-C 와 같다. MPC 반복은 칸 A 10, B 3, C 2 번이다. 학습은 RTX 3090 이다 (card 는 run 기록에만, 19–20절).
 - 학습: `rtf/status.json` 의 diverged 가 비어 있다 (발산 없음). code 확인 넷 (`v_pair_pp`, `v_tf_pp`, `v_ptc_rtf`, `v_block_mask`) 의 passed 가 모두 참이다. Engineer 의 값 V 는 PushT 기록 39절에서 통과했다 (Lab 의 알림).
 - Designer 의 계산: `designer_calc/rtf_calc.py` (sha256 `7462536aafbe766d`), 출력 `designer_calc/rtf_calc.json` (`4b63ab17c8506d6d`). 구간은 16.3 의 법이다 (궤적 번호 0–20 의 21 개를 복원 추출, `default_rng(0)`, 10,000 번, 95 %). 2절에서 고친 대로 칸에 없는 궤적도 뽑기에 들어간다. 비어 있는 뽑기는 없었다. PT-C 와 D-eq 의 성공 수 (42, 36, 12, 5, 4, 0) 는 1절과 같다.
 - 21.3 의 단서: `designer_calc/rtf_bias_calc.py` (`c0880d1b8dd4337b`), 출력 `rtf_bias_calc.json` (`4ee82628c1a4ab42`). `bias_raw.npz` 에서 `b_block` 과 MSE 를 다시 냈고 `bias_summary.json` 과 소수 넷째 자리까지 같다. `b_norm` 과 `m_open` 은 summary 의 값을 적는다 (Designer 의 식은 patch 평균과 k = 1 의 처리가 달라 0.01–0.05 차가 난다. 방향은 같다).

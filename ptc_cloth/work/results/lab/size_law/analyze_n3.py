@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 import n3_stats as S  # noqa: E402
 import n4_core as C  # noqa: E402
 
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 SIZE_LAW = os.path.join(ROOT, "runs/lab/size_law")
 DEFAULT_DIRS = [os.path.join(SIZE_LAW, "eval"), os.path.join(SIZE_LAW, "eval_n"), os.path.join(SIZE_LAW, "pc/eval")]
 PART_RE = re.compile(r"^part_([A-Za-z0-9]+)_s(\d+)_([A-Za-z0-9_]+)\.npz$")

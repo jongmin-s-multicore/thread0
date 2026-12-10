@@ -1,4 +1,4 @@
-"""Run a passed evaluation script with empty stubs for gym, wandb, submitit, skimage and the checkout's env package (Lab 2026-12-08; Coder2). A fallback for the super hosts (host0,
+"""Run a passed evaluation script with empty stubs for gym, wandb, submitit, skimage and the checkout's env package (Lab 2026-12-08; Coder2). A fallback for the remote hosts (host0,
 host4) whose dino_wm env lacks these four packages while Hardware waits for the user's permission to install them. Not used once they are installed.
 
 Why it is safe (checked before writing, 2026-12-08):

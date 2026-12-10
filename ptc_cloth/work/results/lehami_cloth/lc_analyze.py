@@ -48,7 +48,7 @@ import time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "results", "lab", "fixed_token"))
 import lc_common as LC  # noqa: E402

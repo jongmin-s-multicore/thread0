@@ -1,7 +1,7 @@
 # LDR on frozen DINOv2: a fixed integrator with a learned residual acceleration, on PhyWorld's fast ball and the mid4 cloth (design)
 
 - 부탁: Lab 의 message 둘 (2026-12-08). 사용자가 arXiv 2608.09926 (LDR, Li et al.) 을 보고 (사용자 요청) 고 했고, 그 뒤에 (사용자 요청) 라고 했다 (Paper 를 거쳐 Lab 이 전한 말. Designer 는 transcript 를 열지 않았다). 둘째 message 는 논문 탐색 세션이 공개 code 를 읽은 결과 (`notes/paper_search/20261208_ldr_code.md`) 를 받아 L0 행과 정할 점 셋을 더했다.
-- 이 설계는 2026-12-08T07:42:27 UTC 에 썼다. 새 run 의 값은 없다. 0 CU 이고 super host 의 RTX 3060 에서 돌린다. seed 는 하나다 (예비, 12.1 의 마감).
+- 이 설계는 2026-12-08T07:42:27 UTC 에 썼다. 새 run 의 값은 없다. 0 CU 이고 remote host 의 RTX 3060 에서 돌린다. seed 는 하나다 (예비, 12.1 의 마감).
 - 범위: baseline 비교다. 새 기전의 판정이 아니다. 결과가 논문 1장의 관성 걸음 주장과 어떻게 이어지는지는 6절에 값 전에 적는다.
 - LDR 의 사실의 출처: 논문 탐색 세션이 읽은 PDF v1, 공개 저장소 `adobe-research/LDR` 의 code, Hugging Face 의 card (`notes/paper_search/20261208_ldr_code.md`, 이하 "code note"). Designer 는 code 를 열지 않았다.
 
@@ -174,11 +174,11 @@
 
 | 행 | host, card | 학습 시간 (어림, Hardware 의 bench 로 고친다) | GPU memory | 평가 |
 |---|---|---|---|---|
-| L0 | host1 (Push Sand 뒤) 이나 먼저 비는 super host. checkpoint 와 평가 data 를 HF 에서 받음 | 없음 | 2–4 GiB (4 M parameter, 256²) | 0.3–1 시간 (360 clip × 29 frame) |
+| L0 | host1 (Push Sand 뒤) 이나 먼저 비는 remote host. checkpoint 와 평가 data 를 HF 에서 받음 | 없음 | 2–4 GiB (4 M parameter, 256²) | 0.3–1 시간 (360 clip × 29 frame) |
 | D2 | host2, RTX 3060 (PT-C seed 2 뒤) | 3–7 시간 (PT-C 와 같은 core, 같은 tier) | 6–9 GiB | 0.5 시간 |
 | D2-TF | host2 (D2 뒤) | 2–5 시간 | 4–7 GiB | 0.5 시간 |
 | D1 | host1, RTX 3060 (Push Sand 뒤, 13:45Z 이후, L0 뒤) | 4–9 시간 (decoder 의 transformer 가 더해짐) | 7–11 GiB | 0.5 시간 |
-| D2-cloth | 먼저 비는 super host (mid4 token cache 를 `hanbin5/cloth-sim` 에서 다시 냄 30–45 분, 이 머신 cache 와 V-token) | 6.5–8 시간 | 4.5–6 GiB | 기전 설계 20절의 규칙 (평가는 이 머신의 RTX 3090 Ti) |
+| D2-cloth | 먼저 비는 remote host (mid4 token cache 를 `hanbin5/cloth-sim` 에서 다시 냄 30–45 분, 이 머신 cache 와 V-token) | 6.5–8 시간 | 4.5–6 GiB | 기전 설계 20절의 규칙 (평가는 이 머신의 RTX 3090 Ti) |
 | L0-ours (선택) | L0 와 같은 host | 없음 | 2–4 GiB | 0.5 시간 |
 
 - PhyWorld 의 token: host2 는 다른 dataset 설계가 다시 낸 token file 을 함께 쓴다. host1 에는 PhyWorld 의 h5 가 있고 token file 은 없다. host1 의 D1 은 PW-patch 의 PT 처럼 학습 중에 h5 의 frame 에서 token 을 낸다 (disk 를 쓰지 않음, 학습이 느려질 수 있음). host1 에서 token 을 다시 내면 host2 와 같은 code 로 내고 V-token 으로 견준다.
@@ -404,7 +404,7 @@
 
 - 사용자의 말 (Lab 이 전함): (사용자 요청). 마감이 2026-12-09T06:00Z 로 늦어졌다 (run 은 04:00Z 까지).
 - 정함: D2-cloth 를 4.3 의 규칙대로 판정 행으로 되돌린다. 4.3 의 하는 조건 (PhyWorld 의 D2 가 학습 발산 없이 끝남), 도구와 gate (mid4 설계 6.1 의 G1–G3 와 기전 설계 32–33절의 V-frame 두 눈 셈, 다섯 가운데 넷 이상), 판정 양 (4.2 배의 u 를 C 세 seed 와 기전 설계 4.1 의 표시로), 문장은 바뀌지 않는다. 5절의 cloth 문장, 6절의 cloth 줄 (서술), 7절의 cloth 영상, 예측 8 을 되살린다.
-- 자리: 이 머신의 GPU 0 (RTX 3090 Ti). R1b 평가가 끝난 뒤 (Lab 의 어림 2026-12-08T17:20Z. 시각이 아닌 R1b 의 끝 file 로 정한다) 시작한다. 학습 3–4 시간 (Lab 의 어림, 8절의 3060 어림 6.5–8 시간보다 짧음), 평가도 GPU 0. token 은 이 머신의 mid4 token cache (C 와 같은 것) 를 쓴다. 8절의 "super host 에서 cache 를 다시 냄" 은 쓰지 않는다.
+- 자리: 이 머신의 GPU 0 (RTX 3090 Ti). R1b 평가가 끝난 뒤 (Lab 의 어림 2026-12-08T17:20Z. 시각이 아닌 R1b 의 끝 file 로 정한다) 시작한다. 학습 3–4 시간 (Lab 의 어림, 8절의 3060 어림 6.5–8 시간보다 짧음), 평가도 GPU 0. token 은 이 머신의 mid4 token cache (C 와 같은 것) 를 쓴다. 8절의 "remote host 에서 cache 를 다시 냄" 은 쓰지 않는다.
 - 마감: 학습, 평가, V-frame 두 눈 셈이 2026-12-09T04:00Z 까지 끝나지 않으면 D2-cloth 는 "판정 없음 (마감)" 이다. 판정 규칙은 마감 뒤에도 바뀌지 않는다.
 - V-code: PhyWorld D2 의 V-code (`runs/ldr/pw/v_code.json`, 통과) 가 D2-cloth 의 dynamics (같은 3.1 의 code, mid4 token 에서 15.2 의 규칙으로 따로 낸 A 와 κ_0) 를 덮는지 Engineer 가 본다. 덮지 못하면 cloth 용 V-code (같은 시험을 mid4 token 의 표본으로) 를 Coder 가 더하고 Engineer 가 학습 전에 본다.
 - 노출: 18절 뒤에 Designer 는 PhyWorld D2 의 진행과 기전 설계의 판정 (E4 의 "덜 옮긴다", 후보 L, V, F, R 거짓) 을 보았다. D2-cloth 의 값은 아무도 보지 않았다. 예측 8 (15 %) 은 바꾸지 않는다.

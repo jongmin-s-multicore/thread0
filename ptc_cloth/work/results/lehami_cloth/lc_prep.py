@@ -10,7 +10,7 @@
    fit_px                (9, 100, 13, 5) the in-range fitting frames: the first 100 episodes of every size of the all9 list (all9_train.h5), unshifted + SHIFTS4
    fit_episode           (9, 100) their episode index in all9_train.h5; fit_names, names/<set>
    meta (json): sets, sha256 of all9_train.h5 / its json / every metadata.pt, this script's sha256.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python /home/hanbin5/Research/machine/results/lehami_cloth/lc_prep.py [--workers 12]
+usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/lehami_cloth/lc_prep.py [--workers 12]
        [--max_eps N (test: N episodes per set and size)] [--out_h5 ...] [--out_counts ...] [--train_h5 data_ssd/lehami_cloth/all9_train.h5]
 """
 import argparse
@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lc_common as L  # noqa: E402
 
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 REPO = os.path.join(ROOT, "thread0-clothsize")
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "repro", "eval"))

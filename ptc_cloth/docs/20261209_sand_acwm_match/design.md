@@ -131,7 +131,7 @@
 
 ## 8 Hosts, cost, order
 
-- 생성: super host 의 GPU (FleX). 2.2 의 calibration 이 먼저다. 생성 시간 규칙: 고른 r 과 L 로 학습 1,800 + 시험 400 + decoder 1,200 episode 가 host 하나에서 24 시간 안 (Coder 의 bench). 넘으면 그 후보를 빼고, 남은 후보가 없으면 Lab 에 알린다.
+- 생성: remote host 의 GPU (FleX). 2.2 의 calibration 이 먼저다. 생성 시간 규칙: 고른 r 과 L 로 학습 1,800 + 시험 400 + decoder 1,200 episode 가 host 하나에서 24 시간 안 (Coder 의 bench). 넘으면 그 후보를 빼고, 남은 후보가 없으면 Lab 에 알린다.
 - 학습: 행 넷, 여러 양 설계와 같은 card 법. 측정 decoder 는 생성 뒤.
 - ACWM 칸의 평가: ACWM 의 frame 과 `train_sand_h1f5` 가 이 머신에 있으므로 이 머신에서 한다.
 - 마감은 없다 (사용자, 2026-12-09).

@@ -61,7 +61,7 @@ tmux new -d -s lr-gen0 'CUDA_VISIBLE_DEVICES=0 LR_N=<N> bash $DINO_WORK/results/
 
 - 멈춘 뒤 다시 시작하려면 같은 명령을 쓴다. 끝난 episode 는 건너뛴다.
 - 모든 worker 가 멈춘 때에만 LR_CLEAN_CLAIMS=1 을 붙여 끝나지 않은 claim 을 지운다.
-- super host 에서 돌릴 때는 LR_ROOT 와 LR_DATA 를 그 host 의 경로로 둔다. 같은 code 와 s file 이 있어야 한다.
+- remote host 에서 돌릴 때는 LR_ROOT 와 LR_DATA 를 그 host 의 경로로 둔다. 같은 code 와 s file 이 있어야 한다.
 
 ## 시험
 

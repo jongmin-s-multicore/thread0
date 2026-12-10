@@ -1,5 +1,5 @@
 """Paths and records shared by the fixed-token scripts (results/lab/fixed_token/). Every path can be set by an environment variable, so the same files run on
-this machine and on the super hosts (work root /home/inner/labmgr/root there, data at the same /data/dinowm/data):
+this machine and on the remote hosts (work root <remote_root> there, data at the same /data/dinowm/data):
   FT_ROOT        the work root (default: three folders above this file, i.e. the folder that holds results/)
   FT_REPO_CLOTH  the DINO-WM checkout of the cloth runs (default $FT_ROOT/thread0-clothsize: the checkout of all9-lr's predictor_multi_lr.py)
   FT_REPO_PHY    the DINO-WM checkout of the PhyWorld runs (default $FT_ROOT/thread0-phyworld: repro/phyworld/common.py, datasets/phyworld_dset.py)

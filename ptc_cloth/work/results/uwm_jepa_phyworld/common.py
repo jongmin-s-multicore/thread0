@@ -3,6 +3,7 @@ of the `frozen` form, the LeWM image encoder of the `joint` form, the learning-r
 that reads ID training videos only (stage 0b)."""
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path("/home/hanbin5/Research/machine")
+ROOT = Path(os.environ.get("DINO_WORK", "<ROOT>"))
 DATA = ROOT / "data_ssd/lewm_phyworld"
 RUNS = ROOT / "runs/uwm_jepa_phyworld"
 WEIGHTS = ROOT / "train_runs/uwm_jepa_phyworld"

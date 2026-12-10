@@ -12,8 +12,8 @@ Layout (as le-wm-phyworld/acwm/convert_acwm.py, the released tworoom.h5):
   ep_idx, step_idx (N,), ep_len, ep_offset (episodes,)
 <out>.json: per episode the split and video name, the action mean / std of the non-NaN rows (population std; the LeWM loader's own z-score is computed by
   le-wm utils.get_column_normalizer at training time), V-list, sha256 of the split file and of every metadata.pt, and this script's sha256.
-usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python /home/hanbin5/Research/machine/results/lehami_cloth/lc_convert.py
-        [--out /home/hanbin5/Research/machine/data_ssd/lehami_cloth/all9_train.h5] [--workers 12] [--max_per_split 0 (a test: N per split)]
+usage (cwd thread0-clothsize, env sourced): CUDA_VISIBLE_DEVICES= python $DINO_WORK/results/lehami_cloth/lc_convert.py
+        [--out $DINO_WORK/data_ssd/lehami_cloth/all9_train.h5] [--workers 12] [--max_per_split 0 (a test: N per split)]
 """
 import argparse
 import hashlib
@@ -25,7 +25,7 @@ from multiprocessing import get_context
 
 import numpy as np
 
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 REPO = os.path.join(ROOT, "thread0-clothsize")
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(REPO, "repro", "eval"))

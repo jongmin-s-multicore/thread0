@@ -20,7 +20,7 @@ Decoder share (Engineer 20261128_lehami_cloth_check.md 5): the measurement decod
 Checks (in videos.json): the GT counts equal runs/lehami_cloth/prep/counts.npz; the GT frames against dino_frames.npz's real frames (largest |difference|);
   dino_frames.py's checks; the decoders' train.json (alignment check passed).
 Writes results/lehami_cloth/videos/*.mp4, half_speed/*.mp4, videos.json, README.md.
-usage (cwd thread0-clothsize, env sourced): python /home/hanbin5/Research/machine/results/lehami_cloth/videos/make_cloth_videos.py [--out DIR] [--half_speed]
+usage (cwd thread0-clothsize, env sourced): python $DINO_WORK/results/lehami_cloth/videos/make_cloth_videos.py [--out DIR] [--half_speed]
 """
 import argparse
 import json
@@ -30,7 +30,7 @@ import time
 
 import numpy as np
 
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "results/lehami_cloth"))

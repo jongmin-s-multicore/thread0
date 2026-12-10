@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# PushT planning, PT-C against D-eq, on the RTX 3060 of the super hosts: version 2 of run_pp_eval.sh (design results/lab/design/20261206_pusht_planning_ptc/
+# PushT planning, PT-C against D-eq, on the RTX 3060 of the remote hosts: version 2 of run_pp_eval.sh (design results/lab/design/20261206_pusht_planning_ptc/
 # design.md section 18, 647f8ce8; Lab 2026-12-07; Coder). The passed run_pp_eval.sh (SHA256SUMS_pp_eval 1b98c5be) is not changed; this file calls the same
 # passed python files with the same command lines. What is new: the RUNS folder and the row are arguments, the interpreter comes from PP_PY or an env file,
 # every stage that plans checks the card kind and torch, every row gets a host.json, V-host (18.4) and the card check before the report (18.1).
@@ -18,7 +18,7 @@
 #                          pp_report.py (RUNS/report) and pp_videos.py (results/pusht_planning_ptc/videos_<name of RUNS>), all inputs from RUNS.
 # environment:
 #   PP_ENV_FILE  sourced first when set (a host's file may set DINO_WORK, PP_PY, PP_REPO, DINO_CKPT, PP_TRAIN, PP_STATS, PP_PUB, PP_CACHE, ...)
-#   PP_PY        the interpreter (default $DINO_WORK/envs/dino_wm/bin/python; on the super hosts $HOST_WORK/pusht/envs/dino_wm_pusht/bin/python)
+#   PP_PY        the interpreter (default $DINO_WORK/envs/dino_wm/bin/python; on the remote hosts $HOST_WORK/pusht/envs/dino_wm_pusht/bin/python)
 #   PP_CARD      the card kind every planning stage must see (default "RTX 3060"; design 18.1)
 #   PP_CHUNK     DINO_WM_ROLLOUT_CHUNK for every row and host (default 150, the value of the old runs; Hardware sets one value if 12 GB needs another)
 # Run by Hardware in tmux, one row per call, e.g.

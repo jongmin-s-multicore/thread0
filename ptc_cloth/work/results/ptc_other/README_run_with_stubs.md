@@ -1,4 +1,4 @@
-# super host 평가의 import 대비책: run_with_stubs (Coder2, 2026-12-08)
+# remote host 평가의 import 대비책: run_with_stubs (Coder2, 2026-12-08)
 
 host0 과 host4 의 dino_wm env 에는 gym, wandb, submitit, scikit-image 가 없다. Push Sand 와 Pour Water 평가가 부르는 `plan.py` 와 `repro/eval/eval_pour_water.py` 는 이것을 맨 위에서 import 한다. Hardware 가 사용자 허락을 받아 설치하기 전에 평가를 돌려야 할 때 이 wrapper 를 쓴다. 설치가 먼저 되면 쓰지 않는다. 부탁은 Lab (2026-12-08) 이 했다. 통과한 file 은 고치지 않았다.
 

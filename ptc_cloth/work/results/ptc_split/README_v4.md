@@ -89,7 +89,7 @@
 각 folder 의 `sources.json` 에 원래 경로와 sha256 이 있다.
 
 ```bash
-CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/ptc_split/rs_report_v4.py --colab-lc6 0=<VM0 lc6_patch> --colab-runs 0=<VM0 ptc_split> --vtoken 0=<vt0.json> --venv 0=<venv0.json> --gpu1-lc6 <GPU 1 lc6 folder> --gpu1-runs <GPU 1 ptc_split folder> --l4-lc6 runs/lab/hardware/colab/ss/out_ptc_s2_20261204T062620Z/tree/home/hanbin5/Research/machine/runs/lc6_patch --l4-runs runs/lab/hardware/colab/ss/out_ptc_s2_20261204T062620Z/tree/home/hanbin5/Research/machine/runs/ptc_split --vtoken2 <L4 VM 마다 vt json> --checks2 <Engineer 의 16.2 json> --out runs/ptc_split/report_v4
+CUDA_VISIBLE_DEVICES= envs/dino_wm/bin/python -I results/ptc_split/rs_report_v4.py --colab-lc6 0=<VM0 lc6_patch> --colab-runs 0=<VM0 ptc_split> --vtoken 0=<vt0.json> --venv 0=<venv0.json> --gpu1-lc6 <GPU 1 lc6 folder> --gpu1-runs <GPU 1 ptc_split folder> --l4-lc6 runs/lab/hardware/colab/ss/out_ptc_s2_20261204T062620Z/tree$DINO_WORK/runs/lc6_patch --l4-runs runs/lab/hardware/colab/ss/out_ptc_s2_20261204T062620Z/tree$DINO_WORK/runs/ptc_split --vtoken2 <L4 VM 마다 vt json> --checks2 <Engineer 의 16.2 json> --out runs/ptc_split/report_v4
 ```
 
 ## 시험

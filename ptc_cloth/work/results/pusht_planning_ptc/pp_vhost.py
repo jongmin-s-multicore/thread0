@@ -1,4 +1,4 @@
-"""PushT planning on the RTX 3060 of the super hosts: host record and V-host (design 18.1, 18.4; Coder 2026-12-07). dino_wm env (numpy; torch for `versions` only); CPU.
+"""PushT planning on the RTX 3060 of the remote hosts: host record and V-host (design 18.1, 18.4; Coder 2026-12-07). dino_wm env (numpy; torch for `versions` only); CPU.
 
 versions  the host's record: host name, card, driver, torch, torch's CUDA and cuDNN, python, DINO_WM_* variables. Written to --out (json).
 compare   V-host (1): the V-pub runs of several hosts (pp_plan.py --row pub --exact on targets_A10, 10 episodes, one folder per host) against each other.

@@ -1,7 +1,7 @@
 # Is the token velocity p a second observation of the cloth's extent? (H-pview, CPU, mid4)
 
 - 부탁: Lab 의 message (2026-12-08). Paper 가 사용자의 말 (사용자 요청) 와 함께 낸 가설과 시험이다 (Lab 이 전한 말. Designer 는 transcript 를 열지 않았다).
-- 이 설계는 2026-12-08T11:21:54 UTC 에 썼다. 새 시험의 값은 없다. 모두 CPU 이고 저장 checkpoint 와 실제 frame 만 쓴다. 새 학습은 없다. 0 CU. super host 의 CPU 에서 돌려도 된다 (사용자의 말, Lab 이 전함).
+- 이 설계는 2026-12-08T11:21:54 UTC 에 썼다. 새 시험의 값은 없다. 모두 CPU 이고 저장 checkpoint 와 실제 frame 만 쓴다. 새 학습은 없다. 0 CU. remote host 의 CPU 에서 돌려도 된다 (사용자의 말, Lab 이 전함).
 - 말하는 범위: cloth_sim mid4 (학습 크기 0.60–1.60 배) 의 실제 frame 과 저장 checkpoint 까지다.
 
 ## 0 Exposure: this hypothesis was set after values
@@ -118,7 +118,7 @@ H-pview 는 아래 값을 본 뒤에 세운 가설이다. 이 시험의 판정�
 
 ## 7 Cost
 
-- DINOv2 encode: 맞추는 frame 400 episode × 13 frame × 5 (옮기지 않음과 넷), 읽는 set 열하나 × 100 episode × 13 frame, V-pos 의 옮김 둘. CPU 에서 1–3 시간 (super host 의 CPU 면 그 host 의 bench 로 고친다).
+- DINOv2 encode: 맞추는 frame 400 episode × 13 frame × 5 (옮기지 않음과 넷), 읽는 set 열하나 × 100 episode × 13 frame, V-pos 의 옮김 둘. CPU 에서 1–3 시간 (remote host 의 CPU 면 그 host 의 bench 로 고친다).
 - PCA, ridge, bootstrap: 30 분 안.
 - 3.5 의 rollout 읽기: P 의 저장 token 이 있으면 몇 분, 없으면 C 셋의 rollout 을 CPU 에서 다시 내 1–2 시간.
 - 0 CU, GPU 없음.
@@ -151,7 +151,7 @@ H-pview 는 아래 값을 본 뒤에 세운 가설이다. 이 시험의 판정�
 
 - Coder: 2–4절의 code (encode, p, 옮긴 frame, PCA, probe, 양, Q4 의 mask 비율과 τ), 3.5 의 rollout 읽기, 3.3 의 시험, 영상. 값 전에 알릴 것: set 이름과 episode 수, CPU 시간 어림, P 의 저장 token 을 쓸 수 있는지.
 - Engineer: 기준에 이 설계, 3.3 의 확인.
-- Hardware: CPU 의 자리 (이 머신이나 super host), 다른 CPU 일과 하나씩.
+- Hardware: CPU 의 자리 (이 머신이나 remote host), 다른 CPU 일과 하나씩.
 - Analyst: 예측 1–8 의 기록, 봉인 script 에 3.4, 4, 5절.
 
 ## 11 Answer to Paper: earlier tests that read cloth size from p

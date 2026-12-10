@@ -23,5 +23,5 @@
 
 1. 6.5 history 대조 (서술): D-eq 한 frame 41/50 = 0.82 와 history 36/50 = 0.72 의 차는 정확히 5/50 = 0.10 이다. 설계의 "|차| ≥ 0.10 → history 가 기준을 바꾼다" 에 든다. 봉인 script 는 float 로 0.0999… 를 내어 이 말을 붙이지 않았다 (Engineer 24절이 같은 것을 짚음). 봉인 script 의 결함이다. result 에는 "history 가 기준을 바꾼다 (차 5/50 = 0.10)" 로 적어야 한다. 판정에는 닿지 않는다.
 2. 칸 A 의 표시는 구간 아래 끝이 정확히 0.00 인 경계에서 가르지 못함이다. 판정은 칸 B 로 정해지고 H-clear 의 조건도 A 의 표시와 상관없이 같다.
-3. card 문장: 설계 18.5 는 판정 문장에 "학습은 RTX 3090, planning 은 RTX 3060 (super host)" 을 붙이라고 하나 봉인 script 는 붙이지 않는다. PushT 설계에는 사용자의 (사용자 요청) 를 받은 절이 없다 (Engineer 24절의 말). Designer 가 정한다.
+3. card 문장: 설계 18.5 는 판정 문장에 "학습은 RTX 3090, planning 은 RTX 3060 (remote host)" 을 붙이라고 하나 봉인 script 는 붙이지 않는다. PushT 설계에는 사용자의 (사용자 요청) 를 받은 절이 없다 (Engineer 24절의 말). Designer 가 정한다.
 4. runs/pusht_planning_ptc_3060/EVAL_FAILED 가 있다 (내용 "report : videos"). report 의 영상 단계가 멈춘 표시다. 값 file 과 상관없다. 영상은 Engineer 25절의 v4 고침 뒤에 다시 만든다고 읽힌다.

@@ -1,4 +1,4 @@
-# PushT planning 평가 2 판: super host 의 RTX 3060 (Coder, 2026-12-07)
+# PushT planning 평가 2 판: remote host 의 RTX 3060 (Coder, 2026-12-07)
 
 설계 `results/lab/design/20261206_pusht_planning_ptc/design.md` 18절 (647f8ce8) 과 Lab 의 부탁 (2026-12-07) 에 따라 만들었다. 이 file 은 값이 나오기 전에 썼다.
 
@@ -38,7 +38,7 @@ bash run_pp_eval_v2.sh RUNS report               # CPU. card 검사 (RUNS/cards.
 - V-host 의 `pub/` 는 지금 판 prep 의 V-pub mine 과 같은 명령줄이다 (`--row pub --exact`, targets_A10, max_iter 10).
 - `vcompare` 는 episode 마다 성공 여부가 모든 host 에서 같은지, action_len 이 같은지, 끝 상태의 가장 큰 차를 `RUNS/vhost/v_host.json` 에 적는다. 성공 수는 출력하지 않는다. 목표 file, weight, planner 설정, chunk, code 가 다른 folder 는 견주지 않는다.
 - `report` 는 RUNS 의 모든 행의 `host.json` 이 같은 card 종류, chunk, torch 일 때만 돈다 (18.1). 영상은 `results/pusht_planning_ptc/videos_<RUNS 의 이름>` 에 쓴다.
-- report 의 판정 문장 (pp_report.py, 통과한 판) 에는 18.5 의 "학습은 RTX 3090, planning 은 RTX 3060 (super host)" 이 들어가지 않는다. 이 말은 Designer 의 result.md 와 Analyst 의 판독에 붙인다.
+- report 의 판정 문장 (pp_report.py, 통과한 판) 에는 18.5 의 "학습은 RTX 3090, planning 은 RTX 3060 (remote host)" 이 들어가지 않는다. 이 말은 Designer 의 result.md 와 Analyst 의 판독에 붙인다.
 
 ## 시험
 

@@ -100,7 +100,7 @@ With the evaluation outputs (`eval/`, `eval_inputs/`) at these paths, the report
   - `results/uwm_jepa_phyworld/common.py` line 13
 - Data paths written in the code: `results/lehami_cloth/lc_common.py` line 21 (`DATA`, the cloth data root), `results/lehami_cloth/lc_convert.py` line 34 (`DATA`, the `cloth_sim` folder), `results/cloth_mid4/m4_prep.py` line 53 (`CLOTH`), `results/lab/size_law/large_42/ls_common.py` line 30 (`OLD_PAIRS_ROOT`). `ls_common.py` line 31 reads `LS_PAIRS_ROOT`, `lab/fixed_token/ft_common.py` reads `FT_DATA` and `FT_ROOT`. `results/ptc_mech/pm_e5.py` line 39 (`DATA`, the data root) reads `PM_DATA`; `run_pm_e5_outside.sh` sets it from `DATASET_DIR`.
 - `results/ptc_split/README_v4.md` line 92 and the usage lines of `lc_convert.py` (15, 16) and `lc_prep.py` (13) show the path only in example commands.
-- The slim checkpoint `work/runs/cloth_size/slim/cloth_sim_slim.pt` keeps two paths of the machine in its config: `ckpt_base_path` (`/home/hanbin5/Research/machine/train_runs`) and the data path (`/data/dinowm/data/cloth_sim`). The trainer does not use them: the data root comes from the command (`predictor_long.remap`).
+- The slim checkpoint `work/runs/cloth_size/slim/cloth_sim_slim.pt` keeps two paths of the machine in its config: `ckpt_base_path` (`$DINO_WORK/train_runs`) and the data path (`/data/dinowm/data/cloth_sim`). The trainer does not use them: the data root comes from the command (`predictor_long.remap`).
 - The files were not changed, so that their sha256 stays the one the reports record.
 
 ## Runs

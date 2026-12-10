@@ -148,7 +148,7 @@
 - V-read: Enc-Dec ÷ 실제 가 물 많음 0.966, 물 적음 0.989 로 0.70 을 넘는다. 작은 차의 규칙: 두 group 모두 열 step 의 Enc-Dec group 차가 256 px 을 넘어 (물 많음 +350 … +379, 물 적음 −639 … −559) 뺀 step 이 없다.
 - V-repro: 기준 DINO-WM 의 10월 법 (M3) 의 물 pixel 이 10월 값과 상대 최대 2.0e-5 로 통과 (`runs/ptc_other/pour/vrepro.json`).
 - G3 는 mid4 의 `e1_of` 의 법 (episode 마다 z1 평균 ÷ copy 평균, episode 에 걸쳐 평균) 을 step 4–59 에 썼다 (2.1 의 고침과 같은 법).
-- 평가는 super 의 RTX 3060 에서 2026-12-08T20:27:27Z 에 끝났다 (22절의 04:00Z 안).
+- 평가는 remote host 의 RTX 3060 에서 2026-12-08T20:27:27Z 에 끝났다 (22절의 04:00Z 안).
 - 표시는 4.1 의 표 (0.10, 0.05) 이고, 구간은 group 마다 `default_rng(0)` 의 episode bootstrap (10,000 번, OoD group 먼저) 이다.
 - Designer 의 계산: `designer_calc/pour_calc.py` (sha256 `db12d52af8698ab7`), 출력 `pour_calc.json` (`17c32bd4b85c6dc0`).
 

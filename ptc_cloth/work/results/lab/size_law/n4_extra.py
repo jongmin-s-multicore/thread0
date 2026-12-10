@@ -25,7 +25,7 @@ import numpy as np
 import n3_stats as S
 import n4_core as C
 
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 fl, bnd = S.fl, S.band
 
 

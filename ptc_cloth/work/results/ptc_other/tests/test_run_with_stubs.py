@@ -1,4 +1,4 @@
-"""Test of run_with_stubs.py and py_with_stubs.sh (the fallback for super hosts without gym, wandb, submitit, skimage; Lab 2026-12-08; Coder2). CPU, lab
+"""Test of run_with_stubs.py and py_with_stubs.sh (the fallback for remote hosts without gym, wandb, submitit, skimage; Lab 2026-12-08; Coder2). CPU, lab
 machine (where the four packages are installed, so the runs with and without the stubs can be compared). Outputs in a temporary folder. Only pass / fail
 and key names are printed, never a value.
   1 SHA256SUMS_run_with_stubs holds the new files; the passed Push Sand sets unchanged; bash -n of the shim

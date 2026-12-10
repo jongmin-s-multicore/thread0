@@ -129,7 +129,7 @@
 
 ## 8 Hosts, cost, order
 
-- 생성: super host 의 GPU (FleX). 2.1 의 calibration 이 먼저다. 생성 시간 규칙: 고른 S 로 학습 1,800 + 시험 450 + decoder 720 episode (300 frame) 와 mp4 인코딩이 host 하나에서 36 시간 안 (300 frame 이라 sand 의 24 시간보다 넓힘, Coder 의 bench). 넘으면 그 S 를 빼고, 남은 S 가 없으면 Lab 에 알린다.
+- 생성: remote host 의 GPU (FleX). 2.1 의 calibration 이 먼저다. 생성 시간 규칙: 고른 S 로 학습 1,800 + 시험 450 + decoder 720 episode (300 frame) 와 mp4 인코딩이 host 하나에서 36 시간 안 (300 frame 이라 sand 의 24 시간보다 넓힘, Coder 의 bench). 넘으면 그 S 를 빼고, 남은 S 가 없으면 Lab 에 알린다.
 - 학습: 행 넷. 측정 decoder 는 생성 뒤. ACWM 칸의 평가는 ACWM frame 과 `train_pw_h1f5` 가 있는 이 머신에서.
 - 마감은 없다 (사용자, 2026-12-09).
 

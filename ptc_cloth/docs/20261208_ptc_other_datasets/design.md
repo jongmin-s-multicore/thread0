@@ -2,7 +2,7 @@
 
 - 부탁: Lab 의 message (2026-12-08). 사용자가 (사용자 요청) 는 뜻의 말을 했고, 그 뒤에 (사용자 요청) 라고 했다. 처음 맡긴 축 하나의 초안을 dataset 여럿의 실행 설계로 넓힌다.
 - 이 결과로 논문의 주장이 정해진다. PT-C 의 recipe 로 학습한 model 의 이득 (cloth mid4 후속의 판정: 학습 크기를 네 개로 좁히면 큰 쪽 범위 밖 크기의 천 크기를 DINO-WM 보다 잘 지킨다) 이 다른 dataset 의 범위 밖 양에서도 나오면 주장이 넓어진다. 나오지 않으면 "이득은 cloth_sim 의 크기에서만 보였다" 는 경계가 정해진다. 어느 쪽이든 논문에 쓴다.
-- 이 설계는 2026-12-08T04:59:11 UTC 에 썼다. 새 run 의 값은 없다. 0 CU 이고 super host 의 RTX 3060 에서 돌린다.
+- 이 설계는 2026-12-08T04:59:11 UTC 에 썼다. 새 run 의 값은 없다. 0 CU 이고 remote host 의 RTX 3060 에서 돌린다.
 - 원칙: PT-C 의 recipe 를 dataset 마다 고치지 않는다 (과제 하나에 맞춘 방법이 아닌지 보려는 시험이다). data 가 정하는 칸 (frameskip, action 의 차원, 학습 목록, 표준화 통계) 만 dataset 을 따르고, 그 칸은 3절에 값 전에 적는다.
 
 ## 0 Exposure
@@ -248,7 +248,7 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 
 | 행 | 학습 | seed | card |
 |---|---|---|---|
-| PT-C (pour) | 새로 (3절의 바꾸지 않는 칸) | 0 (예비) | Hardware 가 정하는 super host 의 RTX 3060 |
+| PT-C (pour) | 새로 (3절의 바꾸지 않는 칸) | 0 (예비) | Hardware 가 정하는 remote host 의 RTX 3060 |
 | DINO-WM (pour) | 없음, 저장 run `train_pw_h1f5` 를 평가만 (10월의 평가에 쓴 checkpoint, 검증 loss 가 가장 낮은 step 560k) | 저장 run 하나 | 평가만, 같은 card |
 
 - data 가 정하는 칸 (3절의 표에 더함): frameskip 5 와 history 1 (기준 run 과 같음), 원본 300 frame 의 episode 에서 clip 13 (원본 61), action 은 기준 run 의 action 을 같은 정규화로, 학습 목록은 기준 run 의 학습 split 과 같은 episode (깨진 `episode_60`–`79` 를 뺀 `valid_episodes.json`), 표준화 통계는 그 학습 목록의 token 에서, token 은 host 에서 ACWM-Phys 의 mp4 를 같은 transform 과 DINOv2 로 다시 낸다. action 의 차원이 기준 run 에서 정해지지 않으면 Coder 가 hydra.yaml 과 dataset code 에서 읽어 값 전에 알린다.

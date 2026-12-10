@@ -1091,7 +1091,7 @@ Manifold 세션이 보낸 사실 셋 (`notes/manifold_discussion.md` 14절) 에 
 - 비용: 힘 하나를 낼 때마다 V 의 기울기 (PT-B 와 같음) 에 더해 M 의 JVP 와 이차형식의 기울기가 더해진다. PT-B 의 한 step 의 2–4 배로 어림한다. PT-B 꼴 run 이 RTX 3090 에서 약 14 시간이었으므로 LG 는 RTX 3090 계열에서 30–55 시간, RTX 3060 에서 그 2–3 배다 (Hardware 의 bench 로 고친다). GPU memory 는 JVP 의 graph 로 PT-B 의 1.5–2.5 배로 어림한다 (Hardware 의 bench).
 - 정함 (값 전, bench 로만): 이 머신의 card 에서 500 step bench 로 61,170 step 의 어림이 48 시간 이하면 r = 16 으로 한다. 넘으면 r = 4 로 bench 해 48 시간 이하면 r = 4. 넘으면 U 를 빼고 대각 질량 (r = 0) 으로 bench 한다. 그것도 48 시간을 넘으면 LG 를 하지 않고 Lab 에 알린다. 정한 r 을 판정 문장에 적는다.
 - card: 이 머신의 card 둘은 하루 넘게 차 있다 (Lab). 줄에 넣는 자리: GPU 0 (RTX 3090 Ti) 의 R1b 뒤, T1-p8 앞. RTX 3090 Ti 에서 4.2 배의 u 를 C seed 0 과 같은 card 종류로 견줄 수 있다.
-- super 3060 의 길 (Lab 이 낸 길): host 가 공개 dataset `hanbin5/cloth-sim` 에서 mid4 의 token cache 를 다시 만들고 (3060 에서 30–45 분), 이 머신 cache 의 표본과 V-token (상대 1e-2) 으로 견준다. 학습 card 가 다르면 20절의 규칙 (card 와 torch 를 판정 문장에, 평가는 이 머신의 RTX 3090 Ti) 을 쓴다. 3060 에서 48 시간 규칙을 넘을 가능성이 커서, 이 머신의 줄을 먼저 권한다.
+- remote RTX 3060 의 길 (Lab 이 낸 길): host 가 공개 dataset `hanbin5/cloth-sim` 에서 mid4 의 token cache 를 다시 만들고 (3060 에서 30–45 분), 이 머신 cache 의 표본과 V-token (상대 1e-2) 으로 견준다. 학습 card 가 다르면 20절의 규칙 (card 와 torch 를 판정 문장에, 평가는 이 머신의 RTX 3090 Ti) 을 쓴다. 3060 에서 48 시간 규칙을 넘을 가능성이 커서, 이 머신의 줄을 먼저 권한다.
 
 ### 34.5 Checks added
 
@@ -1343,7 +1343,7 @@ checkpoint 다섯마다, 평가의 one step 과 rollout 에서 Γ 항이 낸 값
 | 20.4 | 한계 17 (바깥 card 의 행은 card, torch, 난수 차례가 다름) | 한계에서 뺀다 |
 | 20.5 | 두 판의 표시가 다르면 "다른 card 판은 X" 를 판정 문장에 붙임 | "같은 recipe 의 다른 run 은 X" 로 적는다 (card 라는 말을 쓰지 않는다). 판정에 쓰는 판을 고르는 법 (먼저 끝나 확인을 넘은 판, 값 전에 file 시각으로) 은 바뀌지 않는다 |
 | 28 | R2 seed 0 의 단서 "A100 에서 학습하고 RTX 3090 Ti 에서 평가" | 붙이지 않는다. run 기록에만 |
-| 34.4 | super 3060 의 길에서 "card 와 torch 를 판정 문장에" | run 기록에만 |
+| 34.4 | remote RTX 3060 의 길에서 "card 와 torch 를 판정 문장에" | run 기록에만 |
 
 - 바뀌지 않는 것: 20.1 (recipe 의 칸: seed, batch, 정밀도, step, 학습 목록, code 의 sha), 20.3 의 V-out-recipe, V-out-token, V-out-ckpt. 이 셋은 card 와 상관없이 recipe 와 data 의 같음을 보는 확인이다. 평가는 6.1 대로 이 머신의 RTX 3090 Ti 에서 한다 (측정 도구를 하나로 한다).
 - 정밀도: fp32 행 (PT 류, E3, E6, R 행, LG, F2, F2c, T1) 을 바깥 card 에서 돌릴 때는 TF32 를 끈 fp32 다 (`torch.backends.cuda.matmul.allow_tf32 = False`, `torch.backends.cudnn.allow_tf32 = False`). 이것은 20.1 의 정밀도 칸이다. B 류 (E5, E4) 는 B 와 같은 TF32 와 bf16 이다.

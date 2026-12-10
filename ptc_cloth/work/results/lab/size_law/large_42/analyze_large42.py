@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """analyze_large42.py: the values of the 4.2x run (design results/lab/design/20261126_size_law_large_42/design.md 5 R1-R11, 9.4, 9.9, 9.10; Engineer's criteria results/lab/shared/engineer/20261126_size_law_large_42.md 2, 5, 6; Coder 2026-11-26).
 It is analyze_large.py of 2026-11-25 (sha256 47bde78b...) with the additions below and nothing else changed (analyze_large42.py.diff): the same measures (n3_stats.py, n4_core.py, not changed), the same pair draw (weights(n, size): a420 has the
-index 15 of SIZE_ORDER, R1), the same rules. Inputs: the parts of super3 (--eval_dir: E and E-pc, RTX 3060), the C1 parts of the old 3.5x pair (--c1_dir: all9-lr), the old values_large_2/large_values.json (--old_values: read only, d of the sizes
+index 15 of SIZE_ORDER, R1), the same rules. Inputs: the parts of the remote host (--eval_dir: E and E-pc, RTX 3060), the C1 parts of the old 3.5x pair (--c1_dir: all9-lr), the old values_large_2/large_values.json (--old_values: read only, d of the sizes
 2.65-3.2 and the 2026-11-25 verdict beside), the V-gpu record (--vgpu) and the C2/C3 numbers (--c2c3). Nothing of 2026-11-25 is written. Additions (compute42 = compute + extend):
-  c1_3p5            the 3.5x pair evaluated on super3 (C1 part): d, g_rel and u_rel of all9-lr with their seed intervals, B2 of that pair, beside the 2026-11-25 d
+  c1_3p5            the 3.5x pair evaluated on a remote host (C1 part): d, g_rel and u_rel of all9-lr with their seed intervals, B2 of that pair, beside the 2026-11-25 d
   U_prime           the sizes whose d counts (R2): 2.65, 2.8, 3.2 (d of 2026-11-25), 3.5 (C1) and 4.2 (this run, when it passed Stage 0 and has its parts); the farthest size = the largest d (R10: the new size only when its d is GREATER
                     than that of 3.5x); class sizes: d >= 0.30 and V-neg passed (only 4.2x has V-neg in this run). When the farthest size is not 4.2x the marks of H-large-toward, H-law-large and V-pc read not_judged and the
                     2026-11-25 verdict stands (verdict_2026_11_25 beside)
-  r4                the V-gpu record of C1 (design 9.9 Q2: on super3 C1 is the comparison of R4)
+  r4                the V-gpu record of C1 (design 9.9 Q2: on a remote host C1 is the comparison of R4)
   r7                u_rel(all9-lr) - u_rel(PC-true) of the arm values at 4.2x; the sentence flag when the class is kept and the difference is over 1/3 (strict)
   r8                per seed the 95 % interval of u_rel at 4.2x against that at 3.5x (C1): larger when both seeds' lower ends are above the 3.5x upper end, smaller when both upper ends are below the 3.5x lower end (strict), else cannot_tell;
-                    the machines (3.5x episodes made on this machine, 4.2x on super3) and the C2 numbers are beside (G4)
+                    the machines (3.5x episodes made on this machine, 4.2x on a remote host) and the C2 numbers are beside (G4)
   r11               the run-checkpoints with u_rel below -1/3 (strict) and the sentence flag
 Output (--out_dir, default results/lab/size_law/large_42/values_42): large42_values.json, tables_large42.md, figures_large/*.png (--no_figures: none), large42_run.json. No verdict sentence.
 usage: python analyze_large42.py [--eval_dir D] [--c1_dir D] [--selection S] [--final_pairs F] [--vpair V] [--second_dirs d1,d2,d3] [--old_values J] [--vgpu J] [--c2c3 J] [--out_dir D] [--no_figures]    The selftest is test_ls42_analysis.py.
@@ -559,7 +559,7 @@ def extend(V, c1_parts, old, second_dirs, c2c3=None, vgpu=None):
         pc = new.get("pc_true") or {}
         V["r7"] = r7_of(a9["u_rel"]["arm"]["value"] if a9 else None, (pc.get("arm") or {}).get("value"), a9["class_u_rel"] if a9 else None)
         newb, oldb = (seed_bands(a9) if a9 else {}), seed_bands(c1["all9lr"]) if c1.get("all9lr") else {}
-        V["r8"] = {**r8_of(newb, oldb), "episodes": {"a350": "the 2026-11-25 episodes of this machine, evaluated on super3 (C1)", "a420": "made and evaluated on super3"},
+        V["r8"] = {**r8_of(newb, oldb), "episodes": {"a350": "the 2026-11-25 episodes of this machine, evaluated on a remote host (C1)", "a420": "made and evaluated on a remote host"},
                    "c2_numbers": {k: c2c3["c2"][k] for k in ("a_old_vs_first", "b_first_vs_second")} if c2c3 else None,
                    "old_2026_11_25_intervals_of_3p5": {sd: [b["lo"], b["hi"]] for sd, b in old["sizes"]["a350"]["arms"]["all9lr"]["u_rel"]["seeds"].items()} if old and "a350" in old.get("sizes", {}) else None}
         labs = sorted(a9["u_rel"]["labels"], key=lambda t: (int(t.split("_")[0][1:]), int(t.split("_e")[1]))) if a9 else []
@@ -583,7 +583,7 @@ def tables42(V):
     c1 = V.get("c1_3p5")
     if c1:
         a = c1["all9lr"]
-        L += ["### The 3.5x pair of C1 (the 2026-11-25 episodes evaluated on super3, all9-lr)", "", _md(["d (C1)", "d (2026-11-25)", "difference", "g_rel", "u_rel", "class of u_rel"],
+        L += ["### The 3.5x pair of C1 (the 2026-11-25 episodes evaluated on a remote host, all9-lr)", "", _md(["d (C1)", "d (2026-11-25)", "difference", "g_rel", "u_rel", "class of u_rel"],
                                                                                                              [[fmt(c1["d"]), fmt(c1["d_2026_11_25"]), fmt(c1["d_difference_c1_minus_2026_11_25"]), from_b(a["g_rel"]["arm"]), from_b(a["u_rel"]["arm"]), a["class_u_rel"]]]), ""]
     if V.get("r4"):
         L += ["### R4 / C1: the V-gpu record", "", _md(["condition", "largest difference", "cell", "limit", "pass"], [[k, v["largest_difference"], v["largest_cell"], v["limit"], v["pass"]] for k, v in V["r4"]["conditions"].items()]), "", "record pass: %s" % V["r4"]["pass"], ""]
@@ -598,7 +598,7 @@ def tables42(V):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--eval_dir", default=EVAL_DIR)
-    ap.add_argument("--c1_dir", default=C1_DIR, help="the C1 parts of the old 3.5x pair (all9-lr) on super3")
+    ap.add_argument("--c1_dir", default=C1_DIR, help="the C1 parts of the old 3.5x pair (all9-lr) on a remote host")
     ap.add_argument("--selection", default=os.path.join(VALUES, "selection.json"))
     ap.add_argument("--final_pairs", default=os.path.join(VALUES, "final_pairs.json"))
     ap.add_argument("--vpair", default=os.path.join(VALUES, "vpair.json"), help="vpair.json of ls_select.py (the V-pair numbers of K_s go into the values and the tables); '' leaves them out")

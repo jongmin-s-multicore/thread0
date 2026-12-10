@@ -1,5 +1,5 @@
 {
- "file": "/home/hanbin5/Research/machine/data_ssd/cloth_mid4/token_stats.npz",
+ "file": "$DINO_WORK/data_ssd/cloth_mid4/token_stats.npz",
  "sha256": "29ad454f6fe6a6ec7ba8e8e0793211546fe869bc17b3c237245673d34b798ef7",
  "frames": 247000,
  "token_rows": 48412000,

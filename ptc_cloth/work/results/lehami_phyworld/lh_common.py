@@ -12,7 +12,7 @@ per-episode step). The LeHami repository is only read: `ROOT/lehami`.
 State: q (96) from the projector, p (96) = Savitzky-Golay derivative of q (causal at the anchor, centred for targets).
 Clip: 14 frames, anchor at frame 3, 8 self-fed steps (frames 4..11), SIGReg on q of frames 2..11.
 
-Paths can be moved with LH_ROOT (default /home/hanbin5/Research/machine) and LH_DATA. The le-wm-phyworld evaluation scripts
+Paths can be moved with LH_ROOT (default $DINO_WORK) and LH_DATA. The le-wm-phyworld evaluation scripts
 used by eval_lehami.py and reeval_lewm.py have the absolute paths of this machine inside.
 """
 import hashlib
@@ -21,7 +21,7 @@ import os
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("LH_ROOT", "/home/hanbin5/Research/machine"))
+ROOT = Path(os.environ.get("LH_ROOT") or os.environ.get("DINO_WORK", "<ROOT>"))
 LEHAMI = ROOT / "lehami"  # github.com/rominay/LeHami at f90a3b1, read only
 LEWM = ROOT / "le-wm-phyworld"  # JEPA, MLP, Embedder, SIGReg, ARPredictor, utils.py, phyworld/
 DATA = Path(os.environ.get("LH_DATA", ROOT / "data_ssd" / "lewm_phyworld"))

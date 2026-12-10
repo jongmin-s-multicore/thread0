@@ -22,7 +22,7 @@ Data layout (new root /data/dinowm/data/cloth_sim_pairs_42; nothing of cloth_sim
 """
 import os
 
-ROOT = "/home/hanbin5/Research/machine"
+ROOT = os.environ.get("DINO_WORK", "<ROOT>")
 CLOTHSIM = f"{ROOT}/thread0-clothsim/repro/cloth_sim"
 RES = f"{ROOT}/results/lab/size_law"
 LS = f"{RES}/large_42"

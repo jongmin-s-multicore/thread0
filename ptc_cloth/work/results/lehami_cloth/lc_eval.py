@@ -31,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path("/home/hanbin5/Research/machine")
+ROOT = Path(os.environ.get("DINO_WORK", "<ROOT>"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "results" / "lehami_phyworld"))
 import lc_common as L  # noqa: E402
