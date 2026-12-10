@@ -212,3 +212,4 @@ work/results/water_sim/acwm_match/run_wacwm_look.sh	0ed2dc52f11b863b	89f0666ac69
 work/results/water_sim/acwm_match/run_wacwm_look_v2.sh	ca3397e39b2bea20	270944f753b978b9
 work/results/water_sim/acwm_match/tests/test_gen_wacwm_v4.py	fdd087008b439083	d42849d3501434fe
 docs/20261210_p_state_vs_aux/result.md	1df9dd873bc3d327	5d22c13236a2e75a
+docs/20261210_p_state_vs_aux/design.md	a77bb70f3460f9aa	84e1ed850bd87645
