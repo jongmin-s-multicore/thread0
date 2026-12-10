@@ -469,6 +469,82 @@
 - 같은 값에서 하나 더 고친다. 13.0 의 "두 seed 의 값이 0.015 안에서 같다" 는 "0.016 안에서" 다. DINO-WM multi 의 두 seed 차가 0.0156 이다 (PT-C single 0.0126, DINO-WM single 0.0056, PT-C multi 0.0018).
 - D 는 report 의 반올림 전 값에서 냈으므로 바뀌지 않는다 (H-model +0.0433 = 0.5756 − 0.5323).
 
+## 16 sand_sim PT-C-TF multi with two seeds: H-TF-sand (multi), H-TF-hold-sand (multi) (2026-12-10T11:13:45 UTC, Lab 의 부탁, Engineer 값 V 와 봉인 읽기 뒤)
+
+- 노출: 이 절은 봉인 읽기와 따로 낸 값이 아니다. Designer 는 쓰기 전에 다음을 열었다.
+  - Engineer 기록 `shared/engineer/20261209_multi_amount.md` 80–91절 (이 기록과 `20261208_ptc_other_datasets.md` 는 절 번호를 함께 세므로 아래에서 "multi_amount §89" 처럼 적는다).
+  - report v2 `runs/multi_amount/sand/report_tf_seeds_v2/` (outputs `9fa046c5`: `tables.md` 77c3ec08, `values.json` d15701c5; multi_amount §89 값 V 통과).
+  - Analyst 의 `analysis/multi_amount/reading_tf_sand_seeds.md` (`b2d37ed4`), 읽기 출력 `ma_read_tf_seeds_v1_sand_20261210T105901Z.json` (`c97ec911`), `result_compare_tf_sand_seeds.md` (`3dcc0fe8`). code V 와 값 V 는 multi_amount §91 (`9f565ba3`) 에서 통과했다.
+  - seed 0 의 값과 판정은 11–12절에서 이미 보았다.
+- Analyst 의 노출 (그 읽기 글이 적음): script 를 쓰기 전에 Engineer 기록을 검색하다가, producer 의 첫 report 의 두 판정이 "가르지 못함 (두 seed)" 라는 한 줄 (multi_amount §85) 을 보았다. 값은 보지 않았다. 판정 규칙은 설계 36.2, 38.3, 42.1, 43, 44절에 값 전에 정해져 있다.
+- 규칙: 36.2 (두 seed 표시와 seed 조건), 43 (PT-C-TF multi seed 1), 44 (단서 줄은 seed 평균, 한 행의 seed 가 빠질 때의 법), 38.3 과 42.1 (단서 줄과 W2 줄).
+
+### 16.0 Sentences for Paper (두 seed, PyFleX 로 만든 sand_sim)
+
+- H-TF-sand (multi): 가르지 못함 (두 seed). 2.0 배 W1 의 R̄ 은 PT-C-TF multi 0.964 (seed 0.967, 0.960), PT-C multi 0.909 (0.908, 0.911), D +0.054 [+0.032, +0.079] 이다. "다르지 않다" 의 0.05 를 조금 넘고 "더 지킨다" 의 0.10 에 닿지 않는다. seed 0 하나의 D (+0.059, 11절) 와 같은 쪽, 비슷한 크기다.
+- H-TF-hold-sand (multi): 가르지 못함 (두 seed). 42.1 의 W2 줄은 hold 가 참일 때만 붙으므로 붙지 않는다.
+- 긴 창 (43절: seed 마다 적음): PT-C-TF multi 의 1.0 배 G-long W2 는 seed 0 이 넘지 못하고 (1 / 5, 11절의 문턱에 아주 가까운 실패) seed 1 이 넘는다 (5 / 5). W3 는 두 seed 모두 넘지 못한다 (0 / 5). 짝 PT-C multi 는 두 seed 모두 W2, W3 를 넘는다. W2 칸은 PT-C-TF 의 seed 1 하나와 PT-C 의 두 seed 로 읽고 (44절의 법), W3 칸은 읽지 않는다.
+- 38.3 의 단서 둘은 두 판정 칸 (2.0 배 W1) 에 붙지 않는다. 그 칸이 "더 지킨다" 가 아니다.
+- seed 0 의 판정 (11절: 둘 다 가르지 못함) 은 지우지 않는다. 예측 13–18 은 seed 0 으로 읽은 대로 남는다 (43절). H-width-TF 는 PT-C-TF single 이 seed 하나라 seed 0 의 판정 (11절, 참) 으로 남는다.
+
+### 16.1 Gate and long windows (seed 마다)
+
+| 행 | seed | gate (checkpoint) | G-long W2 | G-long W3 |
+|---|---|---|---|---|
+| PT-C-TF multi | 0 | 5 / 5 | 1 / 5 (넘지 못함) | 0 / 5 |
+| PT-C-TF multi | 1 | 5 / 5 | 5 / 5 | 0 / 5 |
+| PT-C multi | 0 | 5 / 5 | 5 / 5 | 5 / 5 |
+| PT-C multi | 1 | 5 / 5 | 5 / 5 | 5 / 5 |
+
+- V-read: 0.993–1.003 (일곱 양).
+
+### 16.2 Marks by amount (PT-C-TF multi − PT-C multi, rollout R̄, D [95 %])
+
+읽기 글과 읽기 출력의 칸마다 표시를 옮겼다. report v2 의 18 칸과 같다 (multi_amount §91, Analyst 대조).
+
+| 양 | W1 (step 4–12) | W2 (13–28; PT-C-TF 는 seed 1 하나) | W3 (29–53) |
+|---|---|---|---|
+| 0.5 배 | +0.002 [−0.025, +0.034] 다르지 않다 | −0.005 [−0.066, +0.063] 다르지 않다 | 읽지 않음 (PT-C-TF multi 의 범위 안 gate, W3) |
+| 0.75 배 (학습) | −0.052 [−0.113, +0.027] 가르지 못함 | −0.121 [−0.293, +0.077] 가르지 못함 | 읽지 않음 (같음) |
+| 1.25 배 | −0.007 [−0.069, +0.082] 다르지 않다 | −0.112 [−0.238, +0.045] 가르지 못함 | 읽지 않음 (같음) |
+| 1.5 배 (학습) | +0.018 [−0.022, +0.066] 다르지 않다 | −0.033 [−0.122, +0.082] 가르지 못함 | 읽지 않음 (같음) |
+| 2.0 배 (판정) | +0.054 [+0.032, +0.079] 가르지 못함 | +0.095 [+0.045, +0.151] 가르지 못함 | 읽지 않음 (같음) |
+| 3.0 배 | +0.074 [+0.058, +0.090] 가르지 못함 | +0.140 [+0.108, +0.175] TF 가 더 지킨다, 단서 "덜 움직여 양이 남는 것과 가르지 않음" | 읽지 않음 (같음) |
+
+- 셈: 다르지 않다 4, 가르지 못함 7, TF 가 더 지킨다 1, 읽지 않음 6.
+- 3.0 배 W2 의 "더 지킨다" 는 판정 칸이 아니다 (서술). PT-C-TF 의 값이 seed 1 하나 (0.887) 이고, PT-C 의 두 seed (0.767, 0.727) 보다 크다. 38.3 의 m 단서가 붙는다. PT-C-TF multi 의 m(W1) 은 2.0 배에서 0.497 (seed 평균; seed 0.523, 0.471) 로 0.5 아래다. b 의 단서 줄은 붙지 않는다 (PT-C-TF 의 b 가 학습 양 모두에서 음수).
+- 2.0 배 W2 는 D +0.095 로 "더 지킨다" 의 0.10 에 닿지 않아 가르지 못함이다.
+- R̄ (2.0 배, seed 0 / seed 1): PT-C-TF multi W1 0.967 / 0.960, W2 0.978 (G-long 으로 뺌) / 0.888, W3 1.032 / 0.856 (둘 다 뺌). PT-C multi W1 0.908 / 0.911, W2 0.808 / 0.778, W3 0.660 / 0.556.
+
+### 16.3 Attachments of 42.1 and 38.3 (서술)
+
+| 행, seed | b W1 (0.75 / 1.0 / 1.5 배) | b W2 (1.0 배) | b W3 (1.0 배) | m W1 / W2 / W3 (2.0 배) | G-long W2, W3 |
+|---|---|---|---|---|---|
+| PT-C-TF multi 0 | −0.061 / −0.062 / −0.041 | −0.198 | −0.339 | 0.523 / 0.334 / 0.397 | 넘지 못함, 넘지 못함 |
+| PT-C-TF multi 1 | −0.058 / −0.059 / −0.044 | −0.186 | −0.235 | 0.471 / 0.404 / 0.525 | 넘음, 넘지 못함 |
+| PT-C multi 0 | +0.004 / +0.002 / +0.000 | +0.006 | +0.028 | 0.504 / 0.467 / 0.446 | 넘음, 넘음 |
+| PT-C multi 1 | +0.005 / +0.003 / +0.001 | +0.035 | +0.107 | 0.507 / 0.478 / 0.470 | 넘음, 넘음 |
+
+- PT-C-TF multi 는 두 seed 모두 학습 양에서 모래를 Enc-Dec 보다 4–6 % 작게 그리고 (b W1), 창이 길수록 더 작게 그린다. W2 의 G-long 은 1.0 배 |b(W2)| ≤ 0.20 인데, seed 0 은 −0.198 (checkpoint 마다 0.193–0.204) 로 문턱에 붙어 넘지 못했고 seed 1 은 −0.186 으로 넘었다. 두 seed 가 같은 쪽으로 같은 크기만큼 치우치고, 갈린 것은 문턱의 어느 쪽에 놓였는지다.
+- seed 1 의 m(W1) 은 2.0 배에서 0.471 로 seed 0 (0.523) 보다 작다.
+
+### 16.4 Limits
+
+- card 와 함께 쓴 card (multi_amount §84 의 문장): "sand PT-C-TF multi s1 was evaluated on an RTX 3090 Ti while a training shared the card. An alone rerun of e30 gave identical tokens and 2 of 5,500 pixel cells 1 pixel apart (rel ≤ 1.2e-4); verdict quantities moved by < 1e-6. Against the RTX 3060 (s0 rows), pixel cells differ up to 1e-2 and verdict quantities up to 1e-4 (§80)."
+- PT-C multi 의 m (multi_amount §87 의 문장): "PT-C multi's m comes from motion runs on an RTX 3060 (seed 0) and an RTX 3090 Ti (seed 1); on the shared arrays the seed-1 motion run is within 1.6e-3 of the RTX 3060 eval (§87), and on one checkpoint the card kind moved m by < 1e-4 (§80)."
+- seed 1 의 PT-C multi 와 seed 0 의 모든 행은 host5 의 RTX 3060 에서 평가했다. 판정 칸의 D (+0.054) 는 card 가 움직인 크기 (1e-4) 보다 훨씬 크고, 표시의 문턱 (0.05, 0.10) 에서도 멀다.
+- PyFleX 로 만든 sand_sim 이고 ACWM 장면이 아니다. 41절의 접촉 단서 (모든 양 E_c = 1.000) 는 바뀌지 않는다.
+
+## 17 Corrections to 16 (2026-12-10T11:17:05 UTC, Analyst 의 대조 `analysis/multi_amount/result_compare_tf_sand_seeds_design.md` 94650b70, Lab 의 부탁)
+
+16절의 값, 표시, 판정은 바뀌지 않는다. 글 네 곳을 고친다. 16절은 지우지 않는다.
+
+- 16.3 의 G-long: "G-long 은 1.0 배 |b(W2)| ≤ 0.20 인데, seed 0 은 −0.198 … 로 문턱에 붙어 넘지 못했고 seed 1 은 −0.186 으로 넘었다" 는 틀렸다. G-long 의 양은 b 가 아닌 checkpoint 마다의 e(W) = |ln(Σ px_roll ÷ Σ px_EncDec)| 다 (설계 12.2). 1.0 배 e(W2) 는 seed 0 이 0.2001, 0.2043, 0.1934, 0.2029, 0.2002 (0.20 이하 하나, 1 / 5), seed 1 이 0.1843–0.1887 (5 / 5) 다. e(W3) 는 seed 0 이 0.318–0.352, seed 1 이 0.231–0.240 (둘 다 0 / 5) 다 (읽기 출력 c97ec911). 11.0 은 이 양을 맞게 e 로 적었다. 설계 42.1 의 괄호 "(1.0 배 |b(W2)| ≤ 0.20)" 가 G-long 을 b 로 적은 것이 잘못의 근원으로 보인다. 42.1 은 12.2 의 e(W) 로 읽는다.
+  - 고친 글: "seed 0 의 e(W2) 는 0.193–0.204 로 문턱 0.20 에 붙어 넘지 못했고 (1 / 5), seed 1 은 0.184–0.189 로 넘었다 (5 / 5). 두 seed 의 b(W2) 는 −0.198 과 −0.186 으로 같은 쪽, 비슷한 크기다."
+- 16.4 의 "판정 칸의 D (+0.054) 는 … 표시의 문턱 (0.05, 0.10) 에서도 멀다" 는 틀렸다. D 는 "다르지 않다" 의 0.05 에서 0.004 떨어져 있다. 맞는 것은 "card 가 움직인 크기 (1e-4) 보다 크다" 까지다. D 가 0.05 아래였다면 표시는 다르지 않다가 될 수 있었다 (구간도 ±0.10 안이어야 함).
+- 16.2 의 3.0 배 W2 의 m 단서: 그 칸의 PT-C-TF 값은 seed 1 하나이므로, 설계 44절대로 단서의 m 은 그 칸에 든 seed 의 값 0.471 (seed 1 의 2.0 배 m(W1)) 이다. 0.497 (두 seed 평균) 이 아니다. 0.5 아래이므로 단서 줄은 바뀌지 않고 붙는다.
+- 16.4 첫 줄의 이름 "card 와 함께 쓴 card" 는 글이 겹쳤다. "card 의 종류와 card 를 함께 쓴 학습" 으로 읽는다.
+
 ## Record
 
 - 2026-12-09T02:44:06 UTC: 이 file 을 만들었다 (1절: sand_sim H-width 두 model 참, H-model 가르지 못함, 네 행 gate 넘음. 봉인 읽기를 열기 전).
@@ -486,3 +562,5 @@
 - 2026-12-09T20:18:40 UTC: 13절을 더했다 (water_sim 두 seed: seed 1 네 행 gate 넘음, H-width (DINO-WM) 참 (D +0.510), H-width (PT-C) 참 (D +0.489), H-model 거짓 (다르지 않다, D +0.043), W2·W3 읽지 않음 (seed 1 은 네 행 모두 G-long 실패), table 밖 물 단서 없음, 예측 2 맞음, 6 맞음, 7 틀림. 봉인 읽기를 열기 전). 앞 판은 sha256 `6ffa8bf44626811f` 다.
 - 2026-12-09T20:20:44 UTC: 14절을 더했다 (water_sim 두 seed 의 봉인 읽기와 견줌: gate, R̄, D, 판정 셋, seed 조건, G-long, 예측 2, 6 맞음과 7 틀림이 같음; 봉인 글의 W2 까닭이 H-width (PT-C) 에는 PT-C single 이라는 글 하나 (판정 밖)). 앞 판은 sha256 `990392ee4f74e9ef` 다.
 - 2026-12-09T20:24:12 UTC: 15절을 더했다 (13.0 의 seed 평균 고침: DINO-WM multi 0.532, PT-C single 0.086, 두 seed 의 폭 0.016 안; D, 구간, 판정은 같음. Engineer 58절, Lab 이 전함). 앞 판은 sha256 `6bdb413a5da30802` 다.
+- 2026-12-10T11:13:45 UTC: 16절을 더했다 (sand_sim PT-C-TF multi 두 seed: H-TF-sand (multi) 가르지 못함 (두 seed, D +0.054), H-TF-hold-sand (multi) 가르지 못함 (두 seed), G-long W2 는 seed 0 못 넘음 · seed 1 넘음, W3 두 seed 못 넘음, 양마다 18 칸의 표시 (읽기 출력에서; 3.0 배 W2 만 TF 가 더 지킨다, m 단서), 42.1 · 38.3 의 병기, card 한계 §84 · §87, Analyst 의 노출. Lab 의 부탁, Engineer 값 V 와 봉인 읽기 뒤). 앞 판은 sha256 `9f25ea2f36fd2f0b` 다.
+- 2026-12-10T11:17:05 UTC: 17절을 더했다 (16절의 글 고침 넷: G-long 의 양은 e(W) (seed 0 0.193–0.204 1 / 5, seed 1 0.184–0.189 5 / 5), 42.1 의 |b(W2)| 괄호는 12.2 의 e(W) 로 읽음, 판정 칸 D 는 0.05 에서 0.004, 3.0 배 W2 의 m 단서는 seed 1 의 0.471, 16.4 첫 줄의 겹친 글. Analyst 의 대조 94650b70, Lab 의 부탁). 값과 판정은 바뀌지 않았다. 앞 판은 sha256 `64908c78879ce183` 다.
