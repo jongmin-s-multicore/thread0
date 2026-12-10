@@ -211,5 +211,8 @@ work/results/water_sim/acwm_match/run_gen_wacwm_v4.sh	fd817923837efc3d	90a0917df
 work/results/water_sim/acwm_match/run_wacwm_look.sh	0ed2dc52f11b863b	89f0666ac698130e
 work/results/water_sim/acwm_match/run_wacwm_look_v2.sh	ca3397e39b2bea20	270944f753b978b9
 work/results/water_sim/acwm_match/tests/test_gen_wacwm_v4.py	fdd087008b439083	d42849d3501434fe
-docs/20261210_p_state_vs_aux/result.md	1df9dd873bc3d327	5d22c13236a2e75a
+docs/20261210_p_state_vs_aux/result.md	991ca01712a5868a	206a3102db85bba5
 docs/20261210_p_state_vs_aux/design.md	a77bb70f3460f9aa	84e1ed850bd87645
+reports/p_state_vs_aux/report_tf_stage3_v2/psa_values.json	8beea814bf1fce92	a66a079a985e0a97
+reports/p_state_vs_aux/report_tf_stage4/psa_values.json	fc55a752d004392b	613a5aa96a476bc1
+reports/p_state_vs_aux/report_tf_stage3/psa_values.json	7dbb01abc5805b4b	a8099b2a0b48a8c2
