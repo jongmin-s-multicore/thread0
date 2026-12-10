@@ -175,9 +175,9 @@ figures/mid4/fig_size_readout_v2.json	fe7d7632bf09b40e	25de74376cdeab57
 figures/mid4/fig_u_k.json	3b47ddd1aefe32ad	d1e21f46c2f0c37f
 figures/mid4/fig_u_k_long.json	f36fa0cbe48e04c0	e4daf33cc9110c1e
 figures/mid4/fig_u_k_v2.json	0e360112d916afac	ef7f42c62e354c0f
-docs/20261208_ptc_other_datasets/result.md	eb3bf21e70969c2e	209f87794a6ff02b
+docs/20261208_ptc_other_datasets/result.md	5f31a3bf4c2503f4	51ccf0068cadb42c
 docs/20261209_multi_amount/result.md	9f4efb4f258a6bd9	ea7b28759bd091a1
-docs/20261208_ptc_other_datasets/design.md	fdcbe6437ef6b2f7	c52afe92470897aa
+docs/20261208_ptc_other_datasets/design.md	8ffe749aae4d0809	3beb24a5c7e6196c
 docs/20261209_multi_amount/design.md	1a66212717b5441a	0706924885ca168e
 docs/20261209_water_acwm_match/design.md	84b71ff258db3350	c8c24f50bc81fe59
 docs/20261209_sand_acwm_match/design.md	286e3c5fe225a42f	c2efded3a1bc8945
@@ -216,3 +216,4 @@ docs/20261210_p_state_vs_aux/design.md	a77bb70f3460f9aa	84e1ed850bd87645
 reports/p_state_vs_aux/report_tf_stage3_v2/psa_values.json	8beea814bf1fce92	a66a079a985e0a97
 reports/p_state_vs_aux/report_tf_stage4/psa_values.json	fc55a752d004392b	613a5aa96a476bc1
 reports/p_state_vs_aux/report_tf_stage3/psa_values.json	7dbb01abc5805b4b	a8099b2a0b48a8c2
+reports/ptc_other_datasets/report_seeds02/values.json	25b41926ab5fdb0b	8d4119ff34d65764

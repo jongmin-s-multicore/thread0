@@ -301,6 +301,96 @@
 - 8.3 의 고침: "괄호의 글이 틀렸다" 는 느슨했다. `tables.md` 1절의 괄호는 확인하는 조건 ("행마다 모든 checkpoint 가 0") 을 적고, 그 뒤에 행마다의 값을 적는다. seed 1 은 이 조건에 맞지 않는다 (최대 3 px, card 차이). b 판 대조의 2 와 같은 말이다.
 - 1–8절의 판정, 값, 표시는 바뀌지 않는다.
 
+## 10 Pour Water, seeds 0 and 2 (2026-12-10T18:24:23 UTC, Lab 의 부탁, Engineer 값 V 뒤, 봉인 읽기를 열기 전)
+
+- 입력: 보고 `runs/ptc_other/pour_s2/report_seeds02/` (`values.json` 25b41926, `tables.md` d662aabf; outputs list d2098a30, inputs 7d5b4ebf). Engineer 기록 108–110절 (110절 1e37eb2a: 끝 확인과 값 V, PASS). 아래 값은 `values.json` 에서 옮겼다.
+- 규칙: 설계 31절 (31.2 의 세 경우와 꼬리), 32절, 33–35절 (`8ffe749a`). 6절 (seed 0) 과 8절 (seed 0 만, seed 1 은 gate) 은 지우지 않고, 이 절을 그 옆에 적는다.
+- 노출: Designer 는 seed 0 과 seed 1 의 모든 값을 8절을 쓸 때 보았다. seed 2 의 값은 이 보고와 Engineer 110절에서 처음 보았다. Analyst 의 봉인 읽기 (`analysis/ptc_other_datasets/reading_pour_rtf_seeds02.md`, 363dafcb) 는 이 절이 lab-snap 에 들어간 뒤에 연다.
+
+### 10.0 Sentences for Lab and Paper
+
+- 31.2 의 경우는 "한 행만 넘음" 이다. PT-C (pour) seed 2 는 gate 를 넘었고, R-TF (pour) seed 2 는 넘지 못했다. PT-C 의 값은 seed 0 과 2 의 평균, R-TF 의 값은 seed 0 이다. 같은 seed 번호끼리의 차는 seed 0 으로만 본다. 꼬리는 "(seed 2 는 PT-C 만 gate 를 넘음; seed 1 은 gate)" 다.
+  - `H-tf-pour-R` (물 많음): 거짓. R-TF 가 덜 지킨다 (seed 2 는 PT-C 만 gate 를 넘음; seed 1 은 gate; 원본의 물 많음 시험은 처음부터 컵 밖 물이 있다 (5.6 %)). D (R-TF − PT-C) −0.254 [−0.390, −0.068].
+  - `H-tf-pour-R-hold`: 물 많음 못 미침, 물 적음 가르지 못함 (seed 2 는 PT-C 만 gate 를 넘음; seed 1 은 gate). 물 적음 D +0.095 [−0.073, +0.320].
+  - `H-tf-pour-early-hold` (물 많음): 참. 다르지 않다 (seed 2 는 PT-C 만 gate 를 넘음; seed 1 은 gate; 원본의 물 많음 시험은 처음부터 컵 밖 물이 있다 (5.6 %)). Δ_r −0.011 [−0.018, −0.005].
+- 세 판정은 6절, 8절의 seed 0 판정과 같다. 바뀐 점은 PT-C 의 두 번째 seed 가 들어온 일이다. R-TF 에는 아직 gate 를 넘은 두 번째 seed 가 없다 (seed 1 과 seed 2 모두 G2 에서 걸림). 이 판정은 R-TF 쪽에서 두 seed 확인이 아니다.
+- 25.3 의 단서 둘은 붙지 않는다 ("R-TF 가 더 지킨다" 가 나온 경우에만 붙음, 6.0 과 같음).
+- 29.3 대로 PT-C 대 DINO-WM 의 판정 (4–5절), 예측 10–17, 24절의 서술은 seed 0 으로 남는다.
+
+### 10.1 Gate (`ind_test`, 문턱 G1 0.90–1.10, G2 ≤ 0.20, G3 ≤ 0.80)
+
+| 행, seed | 넘은 checkpoint | G1 | G2 | G3 | card |
+|---|---|---|---|---|---|
+| PT-C s0 | 5 / 5 | 0.996 | 0.046–0.068 | 0.690–0.691 | RTX 3060 |
+| PT-C s2 | 5 / 5 | 0.996 | 0.027–0.094 | 0.689–0.690 | RTX 3090 (GPU 1) |
+| R-TF s0 | 5 / 5 | 0.996 | 0.170–0.183 | 0.597–0.598 | RTX 3060 |
+| R-TF s2 | 0 / 5 | 0.996 | 0.253–0.344 (넘지 못함) | 0.599–0.600 | RTX 3090 (GPU 1) |
+| DINO-WM (e6) | 1 / 1 | 0.996 | 0.042 | 0.464 | RTX 3060 |
+
+- R-TF 는 seed 1 (G2 0.261–0.366) 과 seed 2 (0.253–0.344) 가 같은 G2 에서 걸렸다. seed 0 도 G2 가 0.170–0.183 으로 문턱에 가까웠다. seed 2 의 gate 항 가운데 문턱에 가장 가까운 것은 R-TF G2 의 0.053 위다 (Engineer 110절). card 효과 (2e-4) 보다 훨씬 크다.
+- 32.1 의 발산은 없었다.
+
+### 10.2 Values
+
+| group | R-TF (s0) | PT-C (s0, s2 평균) | DINO-WM | D (R-TF − PT-C) [95 %] | 표시 | PT-C seed 마다 | 같은 seed 의 차 (s0) |
+|---|---|---|---|---|---|---|---|
+| 물 많음 (판정) | −0.238 | 0.015 | 0.094 | −0.254 [−0.390, −0.068] | R-TF 가 덜 지킨다 | s0 0.055, s2 −0.024 | −0.293 |
+| 물 적음 | 0.228 | 0.133 | −0.009 | +0.095 [−0.073, +0.320] | 가르지 못함 | s0 0.127, s2 0.139 | +0.101 |
+
+- 물 많음의 seed 조건 (31.2 의 한 행 규칙): R-TF 의 seed 0 값 (−0.238) 이 PT-C 의 두 seed 값 (0.055, −0.024) 모두보다 작아 겹치지 않는다. 같은 seed 의 차 (s0) −0.293 도 같은 쪽이다.
+- 6절의 seed 0 값 (D −0.293 [−0.442, −0.108], 물 적음 +0.101 [−0.077, +0.327]) 과 견주면, PT-C 의 물 많음 R̄ 이 0.055 에서 0.015 로 내려가 D 가 0.039 작아졌다. 표시는 같다.
+- PT-C 의 seed 차 (물 많음 R̄): s0 과 s2 는 0.079 떨어져 있다. 8.2 의 s0 과 s1 (gate 밖) 의 0.446 보다 작다.
+- 서술 견줌 (판정 밖, PT-C 는 두 seed 평균): 물 많음 R-TF − DINO-WM −0.332 [−0.491, −0.160] (R-TF 가 덜 지킨다), PT-C − DINO-WM −0.079 [−0.222, +0.024] (가르지 못함). 물 적음 R-TF − DINO-WM +0.237 [+0.073, +0.441], PT-C − DINO-WM +0.142 [+0.092, +0.186] (두 행 모두 더 지킨다). PT-C 대 DINO-WM 의 판정은 29.3 대로 seed 0 으로 남는다.
+- 이른 채움 (r_early, 행의 seed 평균): 물 많음 R-TF s0 0.001 / s2 0.001 (s2 는 gate 밖), PT-C s0 0.011 / s2 0.012, DINO-WM 0.546. Δ_r −0.011 [−0.018, −0.005], 같은 seed 의 차 (s0) −0.011. 물 적음 −0.009 [−0.011, −0.006], 범위 안 −0.001 [−0.002, −0.001], 모두 다르지 않다.
+- 범위 안 치우침 b_ind(50–59): PT-C s0 −0.054, s2 −0.045 (평균 −0.050). R-TF 는 s0 −0.178 (s2 −0.290 은 gate 밖). 움직임 비율 m(50–59) 범위 안: PT-C s0 0.163, s2 0.164. R-TF s0 0.051. 6.0 의 서술 (R-TF 는 미리 그리지 않고 늦게 그린다, m 이 PT-C 의 약 3 분의 1) 은 PT-C s2 를 더해도 같은 꼴이다.
+- gate 밖의 R-TF s2 값 (서술, 판정에 넣지 않음): 물 많음 R̄ −1.116, 물 적음 0.329, b_ind(20–29) −3.804.
+
+### 10.3 Card (31.3, 32.2, 33–35절)
+
+- 세 판정 표시의 조건 가운데 문턱에서 1e-3 안인 것은 없다. 문턱까지 가장 가까운 거리 (반올림 전 값, Engineer 110절):
+  - `H-tf-pour-R` (물 많음): 0.068 (구간 위 끝과 0).
+  - `H-tf-pour-R-hold` 물 적음 (가르지 못함): 0.0048 (D 와 0.10).
+  - `H-tf-pour-early-hold`: 0.039.
+- seed 2 의 gate 항의 가장 작은 거리는 0.053 이다. gate 의 flag 는 없다.
+- 보고 code 는 card_margin 항목 2 개를 세웠다. 둘 다 범위 안 (ind) 이른 채움의 "다르지 않다" 견줌에서 Δ_r 의 위 끝을 0 과 견준 항목이다: R-TF vs PT-C 7.96e-4, PT-C vs DINO-WM 4.60e-4. 이 둘은 판정 표시에 닿지 않는다 (early-hold 판정은 물 많음만 읽는다). 32.2 가 버리는 flag 라 34절 (1) 로 버린다. 34절 (2), (3) 과 35절은 쓰이지 않았다. 판정 문장에 "(card 차 안)" 은 붙지 않는다.
+- 때: flag 를 버리는 규칙 (32.2, Engineer 108절) 과 34–35절은 seed 2 의 값을 보기 전에 정했다. Engineer 는 110절에 적은 대로 34절의 규칙이 lab 기록 에 적힌 때 (18:12:30Z) 앞뒤에 `values.json` (gate, card_margin 항목, 판정) 을 열었고, 그 순서를 더 정확히 가를 수 없다. Engineer 는 34–35절이 쓰이기 전에 항목이나 표시를 누구에게도 보내지 않았다. 이 결과는 34절과 상관없이 나온다. 두 항목은 run 전에 이름이 붙은 32.2 의 버림 규칙 (Engineer 108절) 에 해당한다.
+
+### 10.4 Predictions (31.5, seed 2 의 값 전)
+
+| # | Quantity | 예상 | 결과 |
+|---|---|---|---|
+| 18 | PT-C (pour) seed 2 가 gate 를 넘는다 | 55 % | 맞음 (5 / 5) |
+| 19 | R-TF (pour) seed 2 가 gate 를 넘는다 | 45 % | 틀림 (0 / 5, G2) |
+| 20 | 두 행 모두 넘고, 두 seed (0, 2) 의 `H-tf-pour-R` 표시가 "R-TF 가 덜 지킨다" 다 | 20 % | 틀림 (R-TF 가 넘지 못함. 표시는 한 행 규칙으로 "R-TF 가 덜 지킨다" 지만, 예측이 말한 두 seed 의 표시가 아니다) |
+
+### 10.5 Limits
+
+- card (Engineer 109절의 문장, [x] = 3 px): "PT-C s2, R-TF s2 and PT-C s2 motion were evaluated on this host's RTX 3090 (GPU 1), s0 and DINO-WM on host4's RTX 3060; Enc-Dec band counts differ by ≤ 3 px per cell between the cards (rule widened after the result: rel ≤ 5e-2 or ≤ 5 px); verdict quantities moved by ≤ 2e-4 on seed 0 (§79)." 보고의 encdec_max_abs_px_vs_DINOWM 은 s2 file 3.0, s0 file 0 이다 (Engineer 110절).
+- 보고 `tables.md` 1절의 Enc-Dec 줄 괄호 "행마다 모든 checkpoint 가 0" 은 s2 의 3.000 과 맞지 않는다 (8.3 과 같은 글). 통과한 code 의 글이라 고치지 않는다.
+- 행 값은 학습 seed 가 R-TF 하나, PT-C 둘이다. bootstrap 구간은 episode 를 다시 뽑아 내므로 학습 seed 의 흔들림이 들어 있지 않다.
+- R-TF 는 세 seed 가운데 하나만 gate 를 넘었다. R-TF 쪽 값은 그 seed 하나에서 나온다.
+
+## 10 정정: corrections to 10 (2026-12-10T18:29:27 UTC, Analyst 의 대조 `analysis/ptc_other_datasets/result_compare_pour_rtf_seeds02_s10.md` 9b9dffa6, Engineer 기록 111절 31c4915d, Lab 의 부탁)
+
+10절은 고치지 않는다. 판정, 표시, 꼬리, 예측 결과는 바뀌지 않는다.
+
+1. 10.2 의 "D 가 0.039 작아졌다" 는 "D 의 크기가 0.039 작아졌다" 로 읽는다. D 는 −0.293 에서 −0.254 가 되었다.
+2. 10.3 의 물 적음 R-hold 표시 (가르지 못함) 에서 문턱에 가장 가까운 조건은 D 와 0.10 (0.0048) 이 아니다. 29.2 의 같은 seed 끼리의 차 |·| 와 0.10 이다.
+   - 31.2 의 한 행 규칙대로 seed 0 만 본다: 같은 seed 의 차 (s0) +0.101 (R-TF s0 0.228 − PT-C s0 0.127, 반올림 전 0.101300). 0.10 까지 0.0013 이다.
+   - 1e-3 보다 멀어 flag 는 없다. 보고의 이 견줌의 card_margin 도 비어 있다.
+   - 두 항 모두 RTX 3060 에서 평가한 seed 0 값이라 seed 2 의 card 는 이 항에 닿지 않는다. PT-C s2 는 PT-C 행 평균에만 들어간다.
+   - 이 항 하나가 문턱을 넘어도 표시는 바뀌지 않는다. "다르지 않다" 에는 |D| < 0.05 (0.045 떨어짐) 와 위 끝 < +0.10 (0.22 떨어짐) 도 필요하다. 35절 (b) 로도 가르지 못함은 바뀌지 않는다.
+   - 10.3 의 0.0048 은 이 항을 빠뜨린 값이다. Engineer 도 110절의 같은 곳을 111절에서 고쳤다. 10.3 의 결론 (1e-3 안인 조건 없음, 판정 문장에 "(card 차 안)" 없음) 은 바뀌지 않는다.
+3. 10.2 의 이른 채움에 Real 과 Enc-Dec 의 r_early 를 더한다. 29.2 대로 V-early-read 와 이 두 값은 seed 0 의 값이다. 값 V 를 통과한 seed 0 보고 v4 (Engineer 57절의 사본) 에서 옮겼다 (6.1 의 표와 같음):
+
+| group | Real | Enc-Dec |
+|---|---|---|
+| 물 많음 | 0.007 | 0.004 |
+| 물 적음 | 0.004 | 0.001 |
+| 범위 안 | 0.004 | 0.002 |
+
+   - s2 의 RTX 3090 file 에서 낸 물 많음 Enc-Dec 도 소수 셋째 자리에서 같다 (Engineer 111절). report_seeds02 에는 이 두 값이 없다.
+
 ## Record
 
 - 2026-12-08T15:02:42 UTC: 이 file 을 만들었다 (1절: Push Sand, PhyWorld, 4.3 의 말).
@@ -312,3 +402,5 @@
 - 2026-12-09T19:50:50 UTC: 7절을 더했다 (Pour R-TF 의 봉인 읽기 판 b 와 견줌: gate, R̄, 판정 넷, 이른 채움, b_ind, 예측 13–17 이 같음, 구간 끝 0.001–0.004 차, reader 의 PT-C vs DINO-WM 물 적음 표시 글 잘못 (판정 밖, 봉인 file 은 고치지 않음), 6.0 의 m 비 글 고침 (서술)). 앞 판은 sha256 `b4aa3ee27654bf7d` 다.
 - 2026-12-10T10:40:50 UTC: 8절을 더했다 (Pour Water R-TF seed 0 과 1: seed 1 은 두 행 모두 gate 를 넘지 못함 (PT-C G3, R-TF G2, 0 / 5), 판정은 6절의 seed 0 판정과 같고 두 seed 확인이 아님, 두 행 모두 빠지는 경우의 읽기는 결과를 본 뒤에 정함 (29.2 에 없음), card 탓이 아님 (Engineer 85절), 바꿀 seed 의 글은 설계에 없음 (Lab 이 정함), seed 1 값은 서술, 한계. Lab 의 부탁, 값과 Analyst 읽기 뒤). 앞 판은 sha256 `3ae42bf55ec640f7` 다.
 - 2026-12-10T10:42:43 UTC: 9절을 더했다 (8절의 Analyst 읽기를 Engineer 86절 덧붙임에서 통과한 b 판 (b68c6f2a, 054e312a) 으로 읽음, b 판의 고침 셋은 8절의 값과 같음, 8.3 의 Enc-Dec 괄호 글 고침. Lab 과 Analyst 의 알림). 앞 판은 sha256 `793ff84b8749a205` 다.
+- 2026-12-10T18:24:23 UTC: 10절을 더했다 (Pour seed 0 과 2: 31.2 의 '한 행만 넘음' (PT-C s2 5/5, R-TF s2 0/5 G2), 세 판정은 seed 0 과 같음 (R-TF 가 덜 지킨다 D −0.254, 물 적음 가르지 못함, early-hold 참), 꼬리 '(seed 2 는 PT-C 만 gate 를 넘음; seed 1 은 gate)', card: 판정 flag 없음, 코드 flag 둘은 32.2/34절 (1) 로 버림, 예측 18 맞음 19 틀림 20 틀림, limits 3 px, R-TF 는 gate 를 넘은 둘째 seed 없음. 봉인 읽기를 열기 전). 앞 판은 sha256 `eb3bf21e70969c2e` 다.
+- 2026-12-10T18:29:27 UTC: '10 정정' 절을 더했다 (Analyst 의 대조 9b9dffa6, Engineer 111절: 'D 의 크기가 0.039 작아졌다', 물 적음 R-hold 의 가장 가까운 조건은 같은 seed 의 차 0.101 과 0.10 (0.0013, flag 없음, seed 0 의 3060 값), 이른 채움의 Real·Enc-Dec r_early 를 seed 0 보고 v4 에서 더함). 판정은 바뀌지 않았다. 앞 판은 sha256 `a8d2fd872f53f991` 다.

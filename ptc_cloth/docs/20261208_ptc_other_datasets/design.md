@@ -528,6 +528,119 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 - 짝의 조건: `PT-C (pour)` seed 1 과 `R-TF (pour)` seed 1 은 같은 seed 라 같은 나눔을 쓴다. `V-pair-pour-tf` 가 이것도 확인한다 (나눔의 clip 목록이 bit 같음). 나눔에서 나오는 다른 칸 (표준화 통계를 학습 clip 에서 내면 그 값) 도 짝의 두 행에 같아야 한다.
 - 1–29절의 판정, 문턱, 예측은 바뀌지 않는다.
 
+## 31 Pour Water seed 2: a replacement seed for both rows (2026-12-10T10:46:01 UTC, Lab 의 결정, seed 1 의 gate 결과 뒤, seed 2 의 값 전)
+
+1–30절의 판정, 문턱, 예측은 바뀌지 않는다. 이 설계에는 gate 를 넘지 못한 seed 를 바꾸는 글이 없었다 (result 8.0). 이 절이 Pour Water 의 seed 2 를 정한다.
+
+- 노출과 때: 이 규칙은 seed 1 의 gate 결과 (두 행 모두 0 / 5, PT-C 는 G3, R-TF 는 G2) 와 seed 1 의 서술 값 (result 8.2) 을 본 뒤에 정했다. seed 2 의 값은 아직 없다. Designer 는 seed 0 과 seed 1 의 모든 값을 보았다.
+- 까닭 (Lab): 같은 행 안의 seed 차 (물 많음 R̄ 에서 PT-C 0.446, R-TF 0.519) 가 seed 0 의 D (−0.293) 보다 크다. seed 0 판정이 다른 seed 에서도 남는지 보려면 seed 하나가 더 필요하다.
+
+### 31.1 The pair (a)
+
+- 행: `PT-C (pour)` seed 2, `R-TF (pour)` seed 2. config 는 seed 0, 1 의 같은 행과 같고 seed 칸만 2 다 (29.1). 30절대로 학습·검증 clip 의 나눔도 seed 2 를 따른다.
+- `V-pair-pour-tf` 를 seed 2 끼리 본다 (29.1, 30절: 학습 방식 칸 하나만 다름, 처음 weight, batch 차례, clip 나눔이 bit 같음, frame 4 의 loss 항이 bit 같음).
+- 이 머신의 card 에서 학습한다 (RTX 3090 Ti, RTX 3090). Colab 을 쓰지 않는다 (0 CU). 학습 card 의 차이는 14, 20, 29.4 절대로 무시하고 run 기록에 적는다.
+- seed 3 은 없다.
+
+### 31.2 Gate and reading (b)
+
+- gate 는 seed 마다 17절의 G1–G3 이다 (G1 0.90–1.10, G2 ≤ 0.20, G3 ≤ 0.80, checkpoint 다섯).
+- seed 1 은 두 행 모두 gate 로 빠진다 (result 8절). 판정에 쓰는 seed 는 0 과 2 다.
+- 한 행의 seed 2 가 gate 를 넘으면 그 행의 값은 seed 0 과 2 의 평균이다. 29.2 의 표시 조건 (seed 값이 겹치지 않음, 같은 seed 번호끼리의 차) 에서 "seed 1" 을 "seed 2" 로 읽는다.
+- 두 행 모두 seed 2 가 넘으면 판정은 두 seed (0, 2) 판정이다. 꼬리는 "(두 seed: 0, 2; seed 1 은 gate)" 다.
+- 한 행만 넘으면 29.2 의 한 행 규칙 (여러 양 설계 44절의 법) 을 쓴다. 넘은 행은 두 seed 평균, 다른 행은 seed 0 이다. 같은 seed 번호끼리의 차는 seed 0 으로만 본다. 꼬리는 "(seed 2 는 <행> 만 gate 를 넘음; seed 1 은 gate)" 다.
+- 두 행 모두 넘지 못하면 result 8절의 seed 0 판정이 남는다. 꼬리는 "(seed 0 만; seed 1, 2 는 gate; 두 seed 확인이 아니다)" 다.
+- 다시 읽는 판정은 29.2 와 같다 (`H-tf-pour-R`, `H-tf-pour-R-hold`, `H-tf-pour-early-hold`). 이른 채움, 25.3 의 단서, V-read 는 29.2 의 법대로다. seed 0 의 판정 (result 6절) 과 seed 0 만의 판정 (result 8절) 은 지우지 않고 새 절로 나란히 적는다.
+- 29.3 은 바뀌지 않는다. 예측 10–17 과 PT-C 대 DINO-WM 판정은 seed 0 으로 남는다.
+
+### 31.3 Card for the evaluation (c)
+
+- 두 행의 seed 2 평가는 이 머신의 RTX 3090 (GPU 1) 이나 RTX 3090 Ti (GPU 0) 에서 한다. 79절 덧붙임의 같음 규칙 (band pixel 칸은 상대 5e-2 또는 5 px) 과 84절의 limits 문장을 쓴다.
+- 79절의 card 확인은 RTX 3090 에서만 했다. RTX 3090 Ti 에서 평가하면 Engineer 가 먼저 그 card 에서 DINO-WM 을 다시 만들어 host4 의 RTX 3060 file 과 견준다 (82절과 같은 법). 그 확인을 통과해야 seed 2 의 값을 읽는다. 한 행의 checkpoint 다섯은 한 card 에서 평가한다.
+- seed 1 과 달리 seed 2 의 값은 판정에 들어간다. 79절에서 card 는 판정 양을 2e-4 안에서 움직였다. 표시를 정하는 조건 (D 와 0.10, 0.05, 구간 끝과 0, ±0.10, seed 값의 겹침, gate 문턱) 가운데 하나가 문턱에서 1e-3 안이면, 표시 옆에 "(card 차 안)" 을 적고 Lab 에 알린다. 그 표시는 Lab 이 정한다.
+
+### 31.4 GPU hours and place (d)
+
+- seed 0, 1 의 학습 log (`log.jsonl`, RTX 3060): 61,170 step, sec_per_step 중앙값 0.388–0.390 (PTC_pour_s0, PTC_pour_s1, RTF_pour_s1), 한 run 6.6 시간, gpu_peak 3.7 GiB. R-TF 와 PT-C 의 속도는 같다.
+- 이 머신의 같은 network 와 step 수 (`train_runs/multi_amount/PTC_water_*`, 61,170 step): 0.151–0.163 s/step. 이것으로 보면 한 run 은 2.6–2.8 시간이다. 다른 학습 옆에서 실행하면 더 느릴 수 있으므로 위 끝은 0.25 s/step (4.3 시간) 으로 잡는다.
+- 평가 (seed 1 의 기록, Engineer 82–83절): PT-C 약 15 분, R-TF 와 motion 약 20 분. 보고는 CPU 몇 초다.
+- 합: 학습 2 run × 2.6–4.3 시간 = 5.2–8.6 GPU 시간, 평가 약 0.6 GPU 시간.
+- 자리: psa stage 4 가 끝나 card 둘이 비는 13:15Z (Lab 의 예상) 에 두 학습을 두 card 에 하나씩 함께 시작한다. 학습은 15:55Z–17:35Z 에 끝나고, 평가와 보고는 그 뒤 1 시간 안이다.
+- Hardware 가 볼 것 (판정 규칙은 아님): Pour store (`train_tokens.npy`, 39.8 GB) 는 지금 HDD 의 archive 사본 하나다 (INDEX 의 "하나 남은 사본"). 이 머신의 RAM 은 46 GB 다. 처음 1,000 step 의 sec_per_step 이 0.30 을 넘으면 store 의 자리 (SSD 사본) 를 Lab 과 정한다. 사본을 만들면 sha (`b773fc43`) 를 확인한다. archive 사본은 지우지 않는다.
+
+### 31.5 Predictions (seed 2 의 값 전)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 18 | PT-C (pour) seed 2 가 gate 를 넘는다 | 55 % |
+| 19 | R-TF (pour) seed 2 가 gate 를 넘는다 | 45 % |
+| 20 | 두 행 모두 넘고, 두 seed (0, 2) 의 `H-tf-pour-R` 표시가 "R-TF 가 덜 지킨다" 다 | 20 % |
+
+- 까닭: seed 0 은 두 행 모두 넘었고 seed 1 은 두 행 모두 넘지 못했다. R-TF 는 seed 0 에서도 G2 가 0.170–0.183 으로 문턱 0.20 에 가까웠다. 예측 20 은 두 seed 조건 (seed 값이 겹치지 않음) 이 seed 차 0.4–0.5 앞에서 맞기 어렵다는 것을 넣었다.
+
+### 31.6 Chain
+
+- Coder: seed 2 의 학습과 평가 launcher (seed 인자만 2, 바뀌지 않은 runner), 두 seed (0, 2) 보고 (31.2 의 꼬리와 세 경우). 통과한 file 은 고치지 않고 새 이름으로 낸다.
+- Engineer: 학습 전 `V-pair-pour-tf` (seed 2), 학습 끝 확인, 31.3 의 card 확인, 보고의 값 V.
+- Analyst: 봉인 읽기를 seed 2 의 값 전에 준비한다 (31.2 의 세 경우).
+- Hardware: 31.4 의 자리와 store 확인.
+
+## 32 Two gaps in 31: a diverging seed 2, and which conditions raise "(card 차 안)" (2026-12-10T10:58:47 UTC, Coder1 의 물음과 Lab 의 결정, seed 1 의 gate 결과 뒤, seed 2 의 값 전)
+
+1–31절의 판정, 문턱, 예측은 바뀌지 않는다. 이 절의 두 규칙은 seed 1 의 gate 결과를 본 뒤, seed 2 의 값이 나오기 전에 정했다.
+
+### 32.1 A seed 2 that diverges (a)
+
+- seed 2 의 학습이 발산하면 그 행은 gate 를 넘지 못한 것으로 센다. 발산은 loss 가 유한하지 않거나 학습의 멈춤 규칙이 학습을 멈춘 경우다. 그 행은 31.2 대로 "seed 0 만" 이다. checkpoint 가 몇 개 저장되었어도 읽지 않는다.
+- 다시 학습하지 않는다. 같은 seed 는 같은 run 을 되풀이한다. seed 3 도 없다 (31.1).
+- (0, 2) 보고가 발산에서 멈추면 Lab 이 이 규칙을 손으로 적용한다. 보고 code 는 바꾸지 않는다.
+- 한 행만 발산하면 다른 행의 seed 2 는 gate 로 따로 보고, 31.2 의 세 경우 가운데 맞는 것을 쓴다.
+
+### 32.2 Which conditions raise "(card 차 안)" (b)
+
+- 31.3 의 "(card 차 안)" 은 그 표시를 정하는 조건이 문턱에서 1e-3 안일 때만 센다. 조건이 반대쪽으로 넘어가면 표시가 바뀌는 경우다.
+  - "R-TF 가 더 지킨다", "R-TF 가 덜 지킨다" (참 / 거짓을 정하는 표시): D 의 문턱 (±0.10) 과 쪽을 정하는 구간 끝 (더 지킨다는 아래 끝과 0, 덜 지킨다는 위 끝과 0).
+  - "다르지 않다": |D| < 0.05 와 구간이 −0.10 … +0.10 안 (끝 제외).
+  - "다르지 않다" 에서 0 에 가까운 구간 끝은 표시를 정하지 않는다. 그것 하나로 선 flag 는 버린다.
+- Designer 의 덧붙임 (Lab 확인 필요): 29.2 의 seed 조건도 표시를 정한다. "더 / 덜 지킨다" 에서는 seed 값의 겹침, "다르지 않다" 에서는 같은 seed 끼리의 차 |·| < 0.10 이다. gate 의 문턱 (31.3) 은 seed 2 를 행에 넣을지 정한다. 이 셋이 1e-3 안이면 flag 를 센다.
+- code 는 더 넓게 flag 를 세워도 된다. Lab 은 이 규칙으로 flag 를 읽는다.
+
+## 33 Lab confirms the 32.2 addition; s2 evals on GPU 1 (2026-12-10T16:01:30 UTC, Lab 확인 lab 기록 16:00:19Z, seed 2 의 값 전)
+
+1–32절의 판정, 문턱, 예측은 바뀌지 않는다.
+
+- Lab 이 32.2 의 Designer 덧붙임을 seed 2 의 값이 나오기 전에 확인했다. "(card 차 안)" flag 를 세우는 조건은 32.2 의 첫 목록과 다음 셋이다:
+  - 29.2 의 seed 조건: "더 / 덜 지킨다" 에서는 seed 값의 겹침, "다르지 않다" 에서는 같은 seed 끼리의 차 |·| < 0.10.
+  - 31.3 의 gate 문턱: seed 2 를 행에 넣을지 정한다.
+  - 이 가운데 하나라도 문턱에서 1e-3 안이면 flag 를 세운다. 32.2 의 "Lab 확인 필요" 는 이 확인으로 닫는다.
+- 평가 card: 사용자가 Hardware 에 (사용자 요청) 라고 부탁했고 (lab 기록 15:59:33Z), Hardware 가 GPU 0 을 비우기로 했다. 두 s2 평가 (PT-C, R-TF) 는 모두 GPU 1 (RTX 3090) 에서 한다. 31.3 은 3090 Ti 의 평가에만 DINO-WM 견줌을 먼저 요구하므로, GPU 0 의 견줌은 필요 없다 (Engineer ptc_other 103절). 한 행의 checkpoint 다섯은 한 card 에서 평가하고, 79절의 덧붙인 같음 규칙과 84절의 한계 문장은 바꾸지 않고 쓴다.
+
+## 34 How Lab decides the "(card 차 안)" marks (2026-12-10T18:12:40 UTC, Lab 의 결정 lab 기록 18:12:30Z, seed 2 의 값을 보기 전)
+
+1–33절의 판정, 문턱, 예측은 바뀌지 않는다. 31.3 의 "그 표시는 Lab 이 정한다" 의 법을 적는다.
+
+- 때: report_v2 (`runs/ptc_other/pour_s2/report_seeds02`) 는 18:12:02Z 에 돌았고, launcher 가 card_margin 항목 2 개를 세었다. Lab 은 그 항목과 values.json, tables.md 를 열지 않았다. 이 규칙은 어느 표시에 flag 가 붙었는지 누구도 보기 전에 lab 기록 에 적혔다 (18:12:30Z). Designer 도 s2 의 값을 보지 않고 이 절을 썼다.
+- 규칙:
+  1. 32.2 가 버리는 flag 는 버린다: "다르지 않다" 표시에서 구간 끝과 0 을 견준 것 (Engineer ptc_other 108절, 79611f55).
+  2. 남은 flag 마다 문턱까지의 거리를 본다. 2e-4 는 79절에서 card 가 seed 0 의 판정 양을 움직인 범위다 (31.3).
+     - 거리 > 2e-4 (그리고 1e-3 안): 표시는 바뀌지 않고, 옆에 "(card 차 안)" 을 적는다.
+     - 거리 ≤ 2e-4: 표시는 가르지 못함이 된다. card 하나로 표시가 뒤집힐 수 있기 때문이다.
+  3. gate 문턱의 flag 가 2e-4 안이면, 그 행을 s2 를 넣은 것과 뺀 것 두 가지로 읽는다. 뺀 쪽은 31.2 의 "seed 0 만" 이다. 두 읽기의 표시가 같을 때만 표시가 남고 ("(card 차 안)" 과 함께), 다르면 가르지 못함이다.
+- Designer 의 덧붙임 (뜻을 하나로 하려고, Lab 확인 필요):
+  - 한 표시에 flag 가 여럿이면 가장 엄한 결과를 쓴다 (하나라도 2 나 3 에서 가르지 못함이면 가르지 못함).
+  - 표시가 이미 가르지 못함이면 2, 3 은 그 표시를 바꾸지 않는다. "(card 차 안)" 만 적는다.
+  - 거리는 보고가 낸 반올림 전 값으로 계산한다. 반올림한 표의 값으로 다시 내지 않는다.
+
+## 35 Lab confirms the three 34 additions (2026-12-10T18:14:59 UTC, Lab 확인, seed 2 의 값을 보기 전)
+
+1–34절의 판정, 문턱, 예측은 바뀌지 않는다.
+
+- Lab 이 34절의 Designer 덧붙임 셋을 적힌 대로 확인했다. 확인은 card_margin 항목을 누구도 열기 전에 lab 기록 에 적혔다. 34절의 "Lab 확인 필요" 는 이 확인으로 닫는다.
+  - 한 표시에 flag 가 여럿이면 가장 엄한 결과를 쓴다.
+  - 표시가 이미 가르지 못함이면 34절의 2, 3 은 그 표시를 바꾸지 않고 "(card 차 안)" 만 적는다.
+  - 거리는 보고가 낸 반올림 전 값으로 계산한다.
+- Designer 는 이 절을 쓸 때까지 s2 의 값과 card_margin 항목을 보지 않았다.
+
 ## Record
 
 - 2026-12-08T04:59:11 UTC: 썼다 (사용자의 말 둘, Lab 의 부탁, Hardware 의 사실. 0절의 값을 본 뒤, 새 run 의 값 전).
@@ -550,3 +663,8 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 - 2026-12-09T12:18:23 UTC: 28절을 더했다 ("다르지 않다" 의 구간 끝 ±0.10 은 넣지 않음, po_read_v5 와 같은 법. Engineer 의 기록과 Lab 의 물음, R-TF (pour) 의 값 전). 1–27절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `e66143c3b317d2e1` 다.
 - 2026-12-09T21:01:52 UTC: 29절을 더했다 (Pour Water seed 1: PT-C 와 R-TF 의 짝, V-pair-pour-tf 를 seed 1 끼리, 두 seed 읽기 (seed 조건, 끝 제외, H-tf-pour-R, hold, early-hold), gate 는 seed 마다, 단서는 seed 평균, PT-C 대 DINO-WM 판정과 예측 10–17 은 seed 0, 학습 card 는 무시하되 평가는 3060. Lab 의 물음, seed 1 의 값 전). 1–28절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `fc3f0fead59d8945` 다.
 - 2026-12-09T21:04:38 UTC: 30절을 더했다 (seed 1 은 학습·검증 clip 나눔도 바꾼다 (seed 의 한 부분), episode 목록과 시험 set 은 같음, 짝의 두 행은 같은 나눔과 그에서 나오는 칸을 쓰고 V-pair-pour-tf 가 확인. Coder1 의 사실, seed 1 의 값 전). 1–29절의 판정, 문턱, 예측은 바뀌지 않았다. 앞 판은 sha256 `4fe87aa30f505d0c` 다.
+- 2026-12-10T10:46:01 UTC: 31절을 더했다 (Pour Water seed 2: PT-C 와 R-TF 의 바꿀 seed, 같은 config, 이 머신의 card, 0 CU, seed 3 없음, gate G1–G3, 판정 seed 0 과 2 (세 경우의 꼬리), 평가 card 와 79절 규칙, 3090 Ti 면 card 확인 먼저, 문턱 1e-3 안이면 Lab 이 정함, GPU 시간 5.2–8.6 + 0.6, 13:15Z 시작, store 확인, 예측 18–20. Lab 의 결정, seed 1 의 gate 결과 뒤, seed 2 의 값 전). 앞 판은 sha256 `fdcbe6437ef6b2f7` 다.
+- 2026-12-10T10:58:47 UTC: 32절을 더했다 (31절의 빈 곳 둘: 발산한 seed 2 는 그 행의 gate 실패 (seed 0 만, 다시 학습 없음, 보고가 멈추면 Lab 이 손으로), "(card 차 안)" 은 표시를 정하는 조건에만 (D 문턱과 쪽을 정하는 구간 끝, 다르지 않다는 |D| < 0.05 와 ±0.10 안), seed 조건과 gate 문턱도 센다는 Designer 의 덧붙임 (Lab 확인 필요). Coder1 의 물음과 Lab 의 결정, seed 1 의 gate 결과 뒤, seed 2 의 값 전). 앞 판은 sha256 `522738618bf0f489` 다.
+- 2026-12-10T16:01:30 UTC: 33절을 더했다 (Lab 이 32.2 의 Designer 덧붙임을 seed 2 의 값 전에 확인: 29.2 의 seed 조건과 31.3 의 gate 문턱도 1e-3 안이면 flag. 사용자의 부탁으로 GPU 0 을 비워 두 s2 평가는 GPU 1 (3090), GPU 0 견줌 필요 없음 (Engineer 103절)). 앞 판은 sha256 `4ef269a4645a22c9` 다.
+- 2026-12-10T18:12:40 UTC: 34절을 더했다 (Lab 이 '(card 차 안)' 표시를 정하는 법, seed 2 의 값을 보기 전 (lab 기록 18:12:30Z): 32.2 가 버리는 flag 를 버림, 거리 > 2e-4 는 표시가 남고 ≤ 2e-4 는 가르지 못함, gate flag 는 s2 를 넣고 빼고 두 읽기가 같을 때만 남음. Designer 덧붙임 셋은 Lab 확인 필요). 앞 판은 sha256 `524e841cb15bcc32` 다.
+- 2026-12-10T18:14:59 UTC: 35절을 더했다 (Lab 이 34절의 Designer 덧붙임 셋 (가장 엄한 결과, 이미 가르지 못함은 바꾸지 않음, 반올림 전 값) 을 확인, seed 2 의 값을 보기 전). 앞 판은 sha256 `40bd866f8496ea62` 다.
