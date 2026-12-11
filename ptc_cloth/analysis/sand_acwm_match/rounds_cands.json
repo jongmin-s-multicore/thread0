@@ -1,0 +1,23 @@
+[
+{"round": 1, "name": "s55_L2_a", "dir": "runs/sand_sim/acwm_match/scenes_v10/s55_L2_a"},
+{"round": 1, "name": "s55_L2_b", "dir": "runs/sand_sim/acwm_match/scenes_v10/s55_L2_b"},
+{"round": 1, "name": "s55_L4_a", "dir": "runs/sand_sim/acwm_match/scenes_v10/s55_L4_a"},
+{"round": 1, "name": "s55_L4_b", "dir": "runs/sand_sim/acwm_match/gate_copies/host5/scenes_v10_v6/s55_L4_b"},
+{"round": 1, "name": "s55_L4_b_surface", "dir": "runs/sand_sim/acwm_match/gate_copies/host1/scenes_v10_v6/s55_L4_b_surface"},
+{"round": 1, "name": "s33_L2_a", "dir": "runs/sand_sim/acwm_match/gate_copies/host2/scenes_v10_v6/s33_L2_a"},
+{"round": 1, "name": "s33_L2_b", "dir": "runs/sand_sim/acwm_match/gate_copies/host4/scenes_v10_v6/s33_L2_b"},
+{"round": 1, "name": "s33_L4_a", "dir": "runs/sand_sim/acwm_match/scenes_v10_v6/s33_L4_a", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_s33_L4_a.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_s33_L4_a_engineer.md"}},
+{"round": 1, "name": "s33_L4_b", "dir": "runs/sand_sim/acwm_match/scenes_v10_v6/s33_L4_b"},
+{"round": 2, "name": "r2_L4_d10_s06", "dir": "runs/sand_sim/acwm_match/scenes_v10_v7/r2_L4_d10_s06", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L4_d10_s06.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L4_d10_s06_engineer.md"}},
+{"round": 2, "name": "r2_L4_f15_d10_s10", "dir": "runs/sand_sim/acwm_match/gate_copies/host1/scenes_v10_v7/r2_L4_f15_d10_s10", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L4_f15_d10_s10.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L4_f15_d10_s10_engineer.md"}},
+{"round": 2, "name": "r2_L4_d15_s06 (first run)", "dir": "runs/sand_sim/acwm_match/scenes_v10_v7/r2_L4_d15_s06"},
+{"round": 2, "name": "r2_L4_d15_s06 (rerun)", "dir": "runs/sand_sim/acwm_match/gate_copies/host2/scenes_v10_v7s/r2_L4_d15_s06", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L4_d15_s06_v7s.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L4_d15_s06_v7s_engineer.md"}},
+{"round": 2, "name": "r2_L4_f15_d15_s10 (first run)", "dir": "runs/sand_sim/acwm_match/gate_copies/host2/scenes_v10_v7/r2_L4_f15_d15_s10"},
+{"round": 2, "name": "r2_L4_f15_d15_s10 (rerun)", "dir": "runs/sand_sim/acwm_match/scenes_v10_v7s/r2_L4_f15_d15_s10", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L4_f15_d15_s10.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L4_f15_d15_s10_v7s_engineer.md"}},
+{"round": 2, "name": "r2_L4_c01_d15 (first run)", "dir": "runs/sand_sim/acwm_match/gate_copies/host4/scenes_v10_v7/r2_L4_c01_d15"},
+{"round": 2, "name": "r2_L4_c01_d15 (rerun)", "dir": "runs/sand_sim/acwm_match/gate_copies/host4/scenes_v10_v7s/r2_L4_c01_d15", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L4_c01_d15_v7s.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L4_c01_d15_v7s_engineer.md"}},
+{"round": 2, "name": "r2_L4_f15_d15 (first run)", "dir": "runs/sand_sim/acwm_match/gate_copies/host5/scenes_v10_v7/r2_L4_f15_d15"},
+{"round": 2, "name": "r2_L4_f15_d15 (rerun)", "dir": "runs/sand_sim/acwm_match/gate_copies/host5/scenes_v10_v7s/r2_L4_f15_d15", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L4_f15_d15_v7s.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L4_f15_d15_v7s_engineer.md"}},
+{"round": 2, "name": "r2_L3_d15_s06", "dir": "runs/sand_sim/acwm_match/scenes_v10_v7/r2_L3_d15_s06", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L3_d15_s06.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L3_d15_s06_engineer.md"}},
+{"round": 2, "name": "r2_L2_f15_d15", "dir": "runs/sand_sim/acwm_match/scenes_v10_v7/r2_L2_f15_d15", "eyes": {"Analyst": "results/lab/analysis/sand_acwm_match/vlook_acwm_analyst_r2_L2_f15_d15.md", "Engineer": "results/lab/shared/engineer/vlook_lock_sand_acwm_v10_r2_L2_f15_d15_engineer.md"}}
+]

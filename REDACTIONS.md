@@ -63,3 +63,18 @@ The `SHA256SUMS*` lists record the files as they were run, so for an edited file
 | `ptc_cloth/work/results/pusht_planning_ptc/run_pp_eval_v3.sh` | `45dd0ecd0f1dc810c088bc0b5378d88322b006e7569aeb4b43e71f8ff337f841` | `3098e420c43ff3ba0c8af70c358cb1038c546330bdd60edb96c42c6ef6007933` | A |
 | `ptc_cloth/work/results/pusht_planning_ptc/run_pp_eval_v4.sh` | `7f69aa5e1c3c110aa4da7f7072af0149d4d47b1c909ff0d4d47c3e910abe747a` | `f4765609c2b198a9408d9a3059640b1cd111902f9513d0f2c20c8df0b90bfee6` | A |
 | `ptc_cloth/work/results/uwm_jepa_phyworld/common.py` | `e73ac447a402884f6a44d1e0e4219ee446cdbf908e3d3ce1073cf6d33dd95b66` | `2f085a9d6e41b97479f9458a5f8495e37306b67125db56fe4337bacf07131660` | C |
+
+## sand_acwm_match files (2026-12-11)
+
+These copies were redacted when they were added. Here "sha256 before" is the original on the lab machine, which is unchanged. In addition to rule A, host names with a number are written as host0 to host5, the lab machine's name in a device record is written as "local" (rule B), and:
+
+- E: quoted requests are written as "(사용자 요청)".
+
+In `rounds_cands.json` the folder names in the paths changed with the host names, so they do not match the folders on the lab machine.
+
+| file | sha256 before | sha256 after | rule |
+|---|---|---|---|
+| `ptc_cloth/docs/20261209_sand_acwm_match/result.md` | `31490476c992d4050131066f3b3aca79786bf4889fbdff410ae910ce79976e6d` | `670bf9c763b03ae2580dcf9c732ede1886f5b1e4166603cbfec230f663c39afa` | A |
+| `ptc_cloth/docs/20261209_sand_acwm_match/design.md` | `d686cf66fb45b3502d20b6b06798b4870121ba3de63227efe9d14114ae927f86` | `166d102a440e52d017d1cad0577f2d7f4c9ccec8c6b5ce87941b852ef143dbf7` | A, E |
+| `ptc_cloth/analysis/sand_acwm_match/result_rounds1_2_analyst.md` | `118984b43525c0bf2c202a262a388766afeb4195d09c87a2ee1e818efc945edc` | `cc59a1ff7dbba3f6c7714355cdc8458ff81ca05e53ff7aab42e63ed361504147` | A |
+| `ptc_cloth/analysis/sand_acwm_match/rounds_cands.json` | `fe1d59b2310a2a4779119e61923c6c1d71d2aad784482ad903f1f8962b6065d1` | `227baac42486a8373028019bf817d200a0e2b376a278b6fbe8134634da4fcd2f` | A |

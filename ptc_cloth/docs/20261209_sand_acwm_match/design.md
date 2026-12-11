@@ -520,6 +520,452 @@ Part 1 (ACWM 맞춤 `sand_sim`, 판정 양 `a ∈ {2.0, far}`, `far` 는 20·30.
 - 비용 어림: `R-TF` 두 행은 teacher forcing 이라 PT-C 의 절반 안팎 (각 2–4 시간, 3–4 GiB, 총 4–8 GPU 시간, 0 CU).
 - 요청: Coder0/1 은 `R-TF` 두 행 학습·평가 (`b`, `m`, copy `R̄` 포함, 기존 통과 file 수정 금지), Engineer 는 `V-pair-TF`·`V-tf` 와 값 V, Hardware 는 최종 data 생성 뒤 네 행과 함께 투입, Analyst 는 예측 12–16 기록과 봉인 읽기 및 영상 비교 (`GT | PT-C multi | R-TF multi`).
 
+## 35 Restart on gen_acwm_v10: the look against the original, the covered area, and the gates run again (2026-12-11T09:49:30 UTC, 사용자의 말 (사용자 요청) (Lab 을 거쳐), Lab 의 부탁, v10 의 data 와 model 의 값 전)
+
+1–34절의 판정 꼴 (5절, 34.2), 판정 양의 규칙 (20, 25, 27절), 표시와 문턱은 바뀌지 않는다. 이 절은 v10 장면을 고르는 차례와 그 전에 넘을 확인을 정한다. 30.4 의 고름 차례 가운데 4 (frame 0 V-look 과 zoom V-look) 를 35.1 로 바꾼다.
+
+### 35.0 Why, and exposure
+
+- 2026-12-09T10:54Z 에 생성을 멈추었다 (Paper 가 본 차: 원본은 유체 표면처럼 그린 매끈한 막과 뭉친 굵은 덩어리, v3 는 낱알 점, 약한 응집, 약 3 배 덮음). Coder0 이 `gen_acwm_v10` 에서 렌더, 응집, 덮는 넓이를 고친다 (v9 는 고정). action 법과 camera 는 바꾸지 않는다.
+- 노출: Designer 는 이 절을 쓰기 전에 v3 의 두 장면 (r0.035_L1_mu0.5, r0.05_L2_mu1.0) 의 smoke 값을 보았다. 장면의 값이고 model 의 값은 아니다.
+  - 1.0 배 frame 0 모래 pixel 의 중앙값은 4,774.5 와 4,658 (원본 ind_train 4,719 에 대해 1.012, 0.987) 이다.
+  - 2.2 배는 10,275 와 9,833.5 (원본 ood_test 10,158 에 대해 1.012, 0.968) 이다.
+  - v3 의 접촉 gate 값 (Lab 의 기록, F_c 0.616–0.675 대 원본 0.799) 도 보았다.
+- 읽기: 지금의 mask 로 센 frame 0 의 pixel 수는 v3 에서도 원본과 4 % 안이었다. Paper 의 "3 배" 가 어느 frame 의 무엇을 본 값인지는 기록에 없다. frame 0 의 pixel 수만 보면 v3 도 넘는다. 이 때문에 35.2 에 모래가 덮은 범위 (빈틈을 메운 넓이) 와 끝 frame 을 더한다.
+
+### 35.1 V-look-acwm (두 사람이 따로 봄, 고름의 조건)
+
+- 그림 (Coder0 의 나란히 그리는 도구, 원본 | 우리):
+  - 2.2 의 calibration 20 episode (원본 ind_train 의 action 을 바꾸지 않고 다시 씀, 1.0 배): frame 0, 12, 32, 63.
+  - 같은 20 episode 의 frame 0 과 frame 32 를 같은 자리에서 3 배로 키운 그림 (30.4 의 zoom).
+  - 2.2 배: 우리 smoke 의 a220 과 원본 ood_test 의 앞 20 episode 의 frame 0 과 63 (action 이 달라 짝은 아님).
+- 두 항목을 따로 적는다. 항목마다 "같은 꼴" 또는 "다른 꼴" 과 한두 줄의 까닭을 쓴다.
+  1. 표면: 모래가 매끈한 막으로 보이는가, 낱알 점으로 보이는가 (색, 결, 가장자리).
+  2. 덩어리: 밀린 뒤 모래가 뭉친 덩어리로 남는가, 흩어진 알갱이로 넓게 흩어지는가 (frame 12–63).
+- 통과: Analyst 와 Engineer 둘 모두 두 항목에서 "같은 꼴" 이고, 35.2 의 넓이 비를 넘는다.
+- 차례: 두 사람은 자기 기록을 잠근 (읽기 전용, sha 를 Lab 에 알림) 뒤 상대의 기록을 연다 (28절과 같은 법). 넓이 비의 값은 자기 기록을 잠근 뒤에 본다.
+- 사용자: 통과한 장면의 그림을 Lab 이 사용자에게 보인다 (water_acwm_match 24절과 같은 법). 생성과 학습은 그 답을 기다리지 않는다. 사용자가 "다르다" 고 하면 그 장면의 data 는 판정에 쓰지 않고, 고쳐 만드는 것은 새 절로 정한다.
+
+### 35.2 Covered area against the original (고름의 조건)
+
+- mask: 지금의 모래 mask (12절, B − R > 60 이고 B > 150). 원본과 우리 frame 에 같은 code 를 쓴다.
+- 두 넓이 (frame 하나마다):
+  - A_px: mask 의 pixel 수.
+  - A_ext: mask 를 5 × 5 정사각 요소로 닫고 (closing), 20 pixel 보다 작은 조각을 지우고, 안쪽의 빈 곳을 메운 넓이. 모래가 덮은 범위다. 점으로 흩어진 모래는 A_px 보다 A_ext 가 크다.
+- 비와 띠 (중앙값 ÷ 중앙값):
+
+| 비 | 우리 | 원본 | 띠 |
+|---|---|---|---|
+| A_px, frame 0, 1.0 배 | calibration 20 episode | ind_train 의 중앙값 4,719 | 0.90–1.10 |
+| A_px, frame 0, 2.2 배 | smoke 의 a220 | ood_test 의 중앙값 10,158 | 0.90–1.10 |
+| A_ext, frame 0, 1.0 배 | calibration 20 episode | 같은 20 episode | 0.80–1.25 |
+| A_ext, frame 63, 1.0 배 | calibration 20 episode | 같은 20 episode | 0.80–1.25 |
+
+- Lab 의 띠 (0.8–1.25) 를 A_px 에서 0.90–1.10 으로 좁힌 까닭: 3절에서 양은 frame 0 의 넓이이고 1.0 배는 원본의 중앙값이다. A_px 가 1.25 면 우리 1.0 배가 원본의 1.25 배 양이 되어, 6절의 ACWM 칸 (원본 ind_test) 이 single 행의 학습 양에서 벗어난다. 2.2 의 calibration 도 같은 10 % 를 썼고, 넓이 맞춤 (16절의 2) 은 3 % 안으로 맞추므로 이 띠는 넘기 어렵지 않다.
+- A_ext 에 Lab 의 띠를 쓴 까닭: 닫는 요소의 크기에 따라 값이 바뀌고 원본의 기준 값이 아직 없다. 이 비는 "몇 배 덮는가" 를 겨눈 것이라 넓은 띠로도 3 배 같은 차는 잡힌다.
+- frame 63 을 더한 까닭: 약한 응집으로 밀린 모래가 넓게 흩어지면 frame 0 이 같아도 끝 frame 에서 덮는 넓이가 커진다. 같은 action 의 20 episode 라 frame 63 의 견줌이 짝을 이룬다.
+- 서술: A_px ÷ A_ext (메운 비) 를 원본과 우리 모두 적는다. 양 아홉마다 A_px 와 A_ext 를 적는다.
+
+### 35.3 Gates run again on v10
+
+v3 와 v6 의 확인 결과는 v10 에 쓰지 않는다. 아래를 v10 의 장면마다 다시 한다.
+
+| 확인 | 규칙 | v10 에서 |
+|---|---|---|
+| 생성 시간 | 8절 (인코딩 포함 24 시간 안), 생성할 host 에서 bench | 다시 (렌더가 바뀌어 느려질 수 있음) |
+| V-color | 12절 (모래와 탁자 색의 중앙값, 채널마다 10 안) | 다시 (렌더가 바뀜) |
+| V-cam | 2.3 | 다시 |
+| V-mask | 7절 (양 아홉의 smoke, 상관 0.9 이상) | 다시 (렌더가 바뀌면 mask 가 보는 것이 바뀜) |
+| V-settle | 18절 (판이 먼 상태의 frame 0–3, 2 % 안) | 다시 |
+| V-amount | 16절의 2, 18절 (두 변의 차 1 이하) | 다시 (넓이 맞춤을 v10 으로 다시 함) |
+| V-count | 7절 | 다시 |
+| V-handoff | 21절 | 마찰 나눔을 쓸 때만 |
+| V-action | 2.1 과 25절의 탁자 밖 비 규칙 | 다시 (action code 는 같음, smoke 에서 기록) |
+| C1-contact | 30.2 의 (가) 와 32절의 원본 대비 | 다시 |
+| C2-contact | 32절 (1.0 배에서 2.2 배로의 E_c 증가가 원본 +0.18 과 0.10 안) | 다시 |
+| 넓이 비 | 35.2 | 새로 |
+| V-look-acwm | 35.1 | 새로 (28절과 30.4 의 4 를 바꿈) |
+| 먼 판정 양 | 20, 25절 (판 겹침 10 이상인 episode 비 0.25 이하인 가장 큰 양) | 고른 장면의 smoke 로 다시 |
+| C1 (끝 ÷ frame 0) | 23, 24절의 c1.json | 고른 장면으로 다시, 24절의 단서 규칙 |
+| V-acwm | 13절 | 다시 하지 않음 (평가 code 의 확인, data 와 무관) |
+| V-decode | 여러 양 설계 34절 | 측정 decoder 를 학습한 뒤 |
+
+- 고름 차례 (30.4 를 바꿔 읽음, 앞에서부터, 넘지 못한 장면은 뺌):
+  1. Coder0 이 v10 의 후보 장면 목록 (렌더 설정, 응집, r, L, 마찰) 을 값 전에 Lab 과 Designer 에게 알린다. 목록은 그 뒤 늘리지 않는다.
+  2. 생성 시간.
+  3. smoke 의 V-color, V-cam, V-mask, V-settle, V-amount, V-count, V-action.
+  4. C1-contact 와 C2-contact.
+  5. 35.2 의 넓이 비.
+  6. 35.1 의 V-look-acwm.
+  7. 남은 장면이 둘 이상이면 C1 중앙값이 1.23 에 가까운 것 (30.4 의 5 와 같음).
+- 모든 후보가 떨어지면 Lab 에 알리고 생성하지 않는다. 새 후보는 새 절로 정한다.
+
+### 35.4 Rows, amounts, data
+
+- 행은 5절과 34절대로 여섯이다: DINO-WM, PT-C, R-TF 각각 single 과 multi, seed 0. recipe, gate, 짝 (34.1) 은 바뀌지 않는다.
+- 판정 양: 2.0 배와 먼 판정 양이다. 먼 판정 양은 20절의 규칙을 v10 의 smoke 에 써서 정한다. 3.0 배가 그 규칙 (겹친 episode 비 0.25 이하) 을 넘으면 3.0 배로 판정하고, 넘지 못하면 2.5, 2.2 배의 차례로 내려간다 (20, 25절). 판정 문장의 까닭 글은 27절의 꼴에 v10 의 비를 넣는다. 6절의 ACWM 원본 test 칸은 따로 판정한다.
+  - Lab 의 부탁은 "2.0 배와 3.0 배" 였다. 20절의 규칙을 두는 까닭: 양은 frame 0 의 넓이라 v10 에서도 3.0 배 더미의 반 폭 (약 1.65) 은 같고, 판의 시작 반지름 (1.6–2.0) 도 같다. v6 의 3.0 배는 겹친 episode 가 0.84 였다. 렌더와 응집을 고쳐도 이 겹침은 크게 바뀌지 않을 것으로 본다 (어림).
+- data 의 수는 3절과 29절대로다 (학습 a100 900, a075 300, a150 300; 시험 양 아홉 × 50; decoder 양 아홉 × 150).
+- 예측 5 와 같은 읽기 (20절의 끝) 를 v10 에도 쓴다.
+
+### 35.5 What counts as nothing
+
+- v3 의 열두 장면 (`runs/sand_sim/acwm_scenes_v3/`, `scenes_all12.sha256` 50dde9d4) 과 v6 의 생성 data (지운 HF dataset `hanbin5/sand-sim-acwm`, 이 머신의 `data_ssd/sand_acwm`) 는 장면 고름, gate, 측정 decoder, 학습, 판정, 서술 어디에도 쓰지 않는다. 문턱을 정하는 근거로도 쓰지 않는다 (35.0 에 적은 노출은 남김).
+- 이 머신의 v6 data 는 지우지 않는다 (30절과 같음).
+- 예측 9–11 (30.6) 은 v3 와 v6 장면을 두고 한 예측이라 "읽지 않음 (35절, 그 장면은 셈하지 않음)" 이다. v10 의 예측은 아래 35.7 과 Analyst 의 새 기록이다.
+
+### 35.6 Hosts
+
+- 장면 시험과 생성: 이 머신의 GPU 1, host1, host2, host4. host0, host3, host5 와 이 머신의 GPU 0 (사용자가 씀) 은 쓰지 않는다.
+- 8절의 생성 시간 규칙은 생성할 host 에서 bench 한 값으로 본다 (host 마다 GPU 가 다름).
+- 6절의 ACWM 칸 평가는 이 머신의 GPU 1 에서 한다.
+
+### 35.7 Predictions (Designer, 35.0 의 값을 본 뒤, Analyst 가 기록한다)
+
+| # | Quantity | 예상 |
+|---|---|---|
+| 17 | v10 의 후보 가운데 하나 이상이 35.3 의 1–6 을 모두 넘는다 | 50 % |
+| 18 | 고른 장면이 C1-contact 를 넘는다 (35.3 의 4) | 45 % |
+| 19 | 처음 V-look-acwm 에서 두 사람이 두 항목 모두 "같은 꼴" | 40 % |
+| 20 | 고른 장면의 먼 판정 양이 3.0 배가 아니다 | 85 % |
+| 21 | 고른 장면의 C1 중앙값이 1.07 이상 (24절의 단서가 붙지 않음) | 45 % |
+
+- 까닭: 응집을 높이면 뭉친 덩어리가 판에 밀려 원본처럼 갈고리 꼴로 넓어질 수 있다. v3 의 접촉 F_c 는 원본보다 0.12–0.18 낮았고, 렌더와 응집만으로 그 차가 닫힐지는 반반으로 본다. 3.0 배의 겹침은 넓이와 시작 반지름이 정하므로 바뀌지 않을 것으로 본다.
+
+### 35.8 Limits added
+
+15. v10 의 렌더 (유체 표면) 와 응집은 원본의 그림을 보고 맞춘 값이다. 원본이 FleX 의 어떤 렌더와 응집을 썼는지는 모른다 (한계 2).
+16. 35.2 의 A_ext 는 닫는 요소의 크기 (5 × 5) 와 작은 조각의 문턱 (20 pixel) 에 따라 바뀐다. 원본과 우리에 같은 값을 써서 견줌에만 쓴다.
+17. 35.1 의 V-look-acwm 은 사람의 눈으로 정한 조건이다. 두 사람이 따로 보고 잠그지만, 문턱의 숫자는 없다.
+
+## 36 Corrections to 35: prediction 18, the start-radius fallback, and the order of the area ratio and the look (2026-12-11T09:52:40 UTC, Analyst 의 짚음 (predictions_v10.md 14917fa2), v10 의 data 와 model 의 값 전)
+
+1–35절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 35절의 세 곳을 이 절로 바꿔 읽는다.
+
+- 예측 18 (Designer 의 잘못): 35.3 의 차례로는 고른 장면이 이미 4 를 넘었으므로, 35.7 의 18 은 늘 맞음이 된다. 뜻은 "v10 의 후보 가운데 하나 이상이 35.3 의 1–4 를 넘는다" 였다. 그 뜻이면 18 은 17 (1–6 을 모두 넘음) 보다 작을 수 없는데, 35.7 은 18 45 %, 17 50 % 로 적었다. 두 값을 아래로 고친다 (v10 의 값 전).
+
+| # | Quantity | 예상 (35.7 의 값) |
+|---|---|---|
+| 17 | v10 의 후보 가운데 하나 이상이 35.3 의 1–6 을 모두 넘는다 | 35 % (50 %) |
+| 18 | v10 의 후보 가운데 하나 이상이 35.3 의 1–4 를 넘는다 | 50 % (45 %) |
+
+  - 까닭: 접촉 (v3 는 열두 장면 모두 판정 양에서 떨어짐) 을 반반으로 보고, 그 뒤 넓이 비와 두 사람의 눈 (예측 19, 40 %) 을 함께 넘을 가능성을 곱하면 17 은 18 보다 꽤 작다.
+- 시작 반지름 (30.3, 32절의 "따진다"): v10 에서는 시작 반지름을 양에 맞추지 않는다. C2-contact 를 넘지 못한 장면은 35.3 의 차례대로 뺀다. 까닭: 이번 다시 시작의 목적은 원본의 모습에 맞춤이다. 시작 반지름을 바꾸면 action 법이 원본 (2.1) 과 6절의 ACWM 칸 (원본 action) 에서 멀어진다. 20절의 먼 판정 양의 규칙도 원본 법의 시작 반지름을 바탕으로 한다. 모든 후보가 C2-contact 하나로만 떨어지면 Lab 에 알리고, 시작 반지름을 바꿀지는 새 절로 값 전에 정한다.
+- 넓이 비와 V-look-acwm 의 차례 (35.3 의 5 와 6): 1–4 를 넘은 장면은 모두 35.1 의 그림을 두 사람에게 보낸다. 넓이 비 (35.2) 는 같은 때 내되, 두 사람이 자기 V-look 기록을 잠근 뒤에 그 값을 본다. 그림을 받았다는 것만으로 넓이 비의 넘음을 알 수 없게 한다 (Analyst 의 제안). 통과는 35.1 과 35.2 를 모두 넘는 것으로 바뀌지 않는다. 넓이 비에서 떨어질 장면도 보게 되어 눈의 일이 늘 수 있다.
+
+## 37 Hosts: this machine's GPU 1 only (2026-12-11T09:56:05 UTC, Lab 의 고침, v10 의 data 와 model 의 값 전)
+
+1–36절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 35.6 을 이 절로 바꿔 읽는다.
+
+- 사실 (Lab): 사용자의 2026-12-10 규칙 (remote host 에서 더 실행하지 않음) 이 이어진다. 35.6 의 host1, host2, host4 는 Lab 이 잘못 적어 보낸 것을 Designer 가 그 목록을 옮겨 적었다.
+- 정함:
+  - 장면 시험, smoke, 생성, 측정 decoder, 여섯 행의 학습과 평가, 6절의 ACWM 칸 평가는 모두 이 머신의 GPU 1 (RTX 3090) 에서 한다. remote host 와 GPU 0 (RTX 3090 Ti, 사용자가 씀) 은 쓰지 않는다.
+  - card: 여섯 행의 학습과 평가, 측정 decoder 는 모두 같은 card (GPU 1 의 RTX 3090) 다. 34.1 의 짝 (R-TF 와 PT-C 의 처음 weight 와 batch 차례 bit 같음) 도 같은 card 에서 본다.
+  - 8절의 생성 시간 규칙 (24 시간 안) 은 GPU 1 에서 bench 한 값으로 본다. GPU 1 은 생성과 학습을 차례로 하므로, 생성이 GPU 1 을 오래 차지하면 Lab 이 차례를 정한다.
+- 서술: 6절의 ACWM 으로 학습한 DINO-WM 과 PT-C 의 저장 값 (다른 dataset result 2절) 은 다른 card 에서 낸 값일 수 있다. 이 값은 판정에 쓰지 않으므로 card 의 차는 판정에 닿지 않는다.
+
+## 38 The v10 candidate list, the surface item of V-look-acwm, and Coder0's readings (2026-12-11T10:01:28 UTC, Coder0 의 알림 (README_gen_acwm_v10.md, render_gap_v10.md), v10 의 값 전)
+
+1–37절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 35.1 의 항목 1 의 글을 이 절로 바꿔 읽는다.
+
+- 노출: Designer 는 `render_gap_v10.md` 의 장면 값 (frame 0 모래 안쪽의 3 × 3 high-pass 밝기 표준편차: 원본 Push Sand 8.1, 원본 Pour Water 0.8, v3 22–28; v3 a100 smoke 의 끝 ÷ 처음 pixel 비 0.96) 을 보았다. v10 의 값과 model 의 값은 없다.
+
+### 38.1 Candidate list (35.3 의 1)
+
+- 받는다. 마찰 1.0, FleX 유체 입자 장면 (36), 점 렌더 여덟 (간격 {0.055, 0.033} × 층 {2, 4} × {a: 점성 2, 응집 0.025; b: 점성 30, 응집 0.1}) 과, s55_L4_b 에 유체 표면 렌더를 쓴 s55_L4_b_surface 하나, 모두 아홉이다. 이 목록은 늘리지 않는다.
+- 두 렌더를 함께 두는 까닭: 35.0 의 "원본은 유체 표면 렌더" 는 Paper 의 그림 읽기였다. Coder0 의 측정으로는 원본의 결 (8.1) 이 원본 Pour Water 의 유체 표면 (0.8) 보다 10 배 거칠다. 어느 쪽이 원본과 같은 꼴인지는 V-look-acwm 이 가른다.
+- 아홉이 모두 떨어지면 35.3 의 끝대로 Lab 에 알리고, 새 후보는 새 절로 정한다.
+
+### 38.2 The surface item of V-look-acwm (35.1 의 항목 1 을 바꿈)
+
+- 35.1 의 항목 1 은 "매끈한 막인가, 낱알 점인가" 라고 원본의 꼴을 미리 적었다. 이 꼴이 틀렸을 수 있으므로 (38.1), 항목 1 을 아래로 바꾼다.
+  1. 표면의 결: 우리 모래의 결 (점의 크기와 빽빽함, 점 사이 틈, 광택, 가장자리) 이 원본과 같은 꼴인가.
+- 항목 2 (덩어리), 통과 조건, 잠금 차례는 바뀌지 않는다.
+- 서술: 후보마다 Coder0 의 결 측정 (frame 0 모래 안쪽의 3 × 3 high-pass 밝기 표준편차, 원본과 같은 code) 을 적는다. gate 는 아니다 (원본과 v3 의 값을 본 뒤라 문턱을 정하지 않음). 두 사람은 이 값도 자기 V-look 기록을 잠근 뒤에 본다.
+
+### 38.3 Coder0's readings of 35
+
+- mask 는 원본과 우리 모두 mp4 인코딩을 거친 frame 에서 센다. 받는다 (원본의 기준 4,719 와 10,158 도 mp4 frame 의 값이고, 접촉 gate 와 같다).
+- "smoke 의 a220" 은 smoke 와 같은 seed 의 20 episode 를 sheet 도구가 다시 생성한다. 받는다. 같은 GPU 에서도 frame 이 bit 까지 같지 않을 수 있다 (FleX). A_px 의 2.2 배 비는 sheet 가 다시 만든 20 episode 로 낸다.
+- 3 배 zoom 은 `sand_acwm_videos.py` 의 고정 자리다. 받는다.
+- A_ext 의 조각은 8-연결, 안쪽 빈 곳은 그림 가장자리와 이어지지 않은 빈 곳이다. 받는다. 원본의 큰 더미 가운데 빈 곳도 넓이에 들어가지만, 원본과 우리에 같은 code 를 쓴다.
+- 두 사람이 잠근 뒤에 볼 값: `sheet/areas/areas.json` 과 함께 `c1` 단계의 출력과 38.2 의 결 측정. c1 (끝 ÷ 처음 pixel) 은 frame 63 의 A_ext 비와 가까운 양이라 같이 가린다.
+- host: README 의 "이 머신의 GPU 1, host1, host2, host4 (35.6)" 는 37절대로 이 머신의 GPU 1 만으로 읽는다.
+
+### 38.4 Limits added
+
+18. 장면 36 은 설정으로 바꿀 수 없는 값이 v3 와 다르다: damping 0 (v3 0.14), solver 반복 4 (v3 12), vorticity confinement 40, adhesion 0, surface tension 0. 원본이 이 값을 썼는지는 모른다. 반복이 적어 입자 사이 제약이 덜 맞을 수 있고, 그 영향은 V-settle, V-count, V-amount 가 본다.
+
+## 39 Hosts again: host0, 1, 2, 4, 5 and both local GPUs; card rules for scenes, generation, and the six rows (2026-12-11T10:41:48 UTC, 사용자의 말 (사용자 요청) (Lab 을 거쳐), Lab 의 물음, v10 의 data 와 model 의 값 전)
+
+1–38절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 37절 (이 머신의 GPU 1 만) 은 이 절로 바꾼다. host3 은 쓰지 않는다.
+
+- 쓸 card: host0, host1, host2, host4, host5 의 RTX 3060 다섯, 이 머신의 GPU 0 (RTX 3090 Ti) 과 GPU 1 (RTX 3090).
+- 사실: FleX 는 같은 머신, 같은 seed 에서도 frame 8 부터 frame 이 다르다 (2026-11-26 cloth 재생성에서 확인). 평가 값은 card 종류에 따라 1e-4 크기로 다를 수 있다 (Engineer 기록 ptc_other 79절, multi_amount 80절: 3060 과 3090 계열 사이).
+
+### 39.1 Scene candidates (Lab 의 (a))
+
+- 후보 하나의 모든 단계 (colors, vcam, settle, tuneamt, bench, smoke, contactgate, c1, texture, sheet) 는 한 card 에서 한다. 넓이 맞춤의 알갱이 수가 그 card 의 가라앉힘으로 정해지고, 뒤의 확인이 그 수를 쓰기 때문이다.
+- 후보마다 그 후보를 실행한 card 에서 gate 를 읽는다. 후보끼리 card 가 달라도 된다. FleX 의 frame 은 같은 card 에서도 같지 않으므로, card 의 차는 이 흔들림과 같은 종류로 본다. 각 후보의 card 를 `scene.json` 과 run 기록에 적는다.
+- 35.3 의 7 (C1 이 1.23 에 가까운 것) 은 다른 card 의 후보끼리 견줄 수 있다. 두 후보의 C1 차가 0.02 안이면 (12절의 "같은 거리") card 의 차로 가를 수 없으므로, 12절대로 넓이 비, 그래도 같으면 빠른 쪽으로 고른다.
+- 8절의 생성 시간 규칙은 후보를 실행한 card 의 bench 로 본다. 생성은 여러 card 로 나눌 수 있으므로 (39.2), 이 규칙은 너무 느린 장면을 빼는 데만 쓴다.
+
+### 39.2 Generation across cards (Lab 의 (b))
+
+- 한 data set 을 여러 card 와 여러 card 종류로 나누어 생성해도 된다. 한 종류의 card 가 꼭 필요하지는 않다. 아래를 지킨다.
+  1. 나눔: 각 (split, 양) group 의 episode 를 모든 생성 card 에 같은 비로 나눈다 (group 안의 episode 번호를 card 수로 돌려 가며 나눔). 한 양이나 한 split 이 한 card 에 몰리면 card 의 차가 양의 차나 학습과 시험의 차와 섞인다.
+  2. 29절의 "multi 의 1.0 배 300 = single 900 의 앞 300" 은 바뀌지 않는다. 앞 300 도 1 의 나눔을 따른다.
+  3. 측정 decoder split (양 아홉 × 150) 도 같은 법으로 나눈다.
+  4. episode 마다 생성 card 와 host 를 metadata 에 적는다.
+  5. card 마다 그 card 가 생성한 episode 로 확인한다 (생성 기록에서 CPU 로): (split, 양) 마다 frame 0 의 넓이가 V-amount (16절의 2, 5 % 안), 생성 기록의 V-count 와 판이 먼 상태의 V-settle. 넘지 못한 card 의 episode 는 넘은 card 에서 다시 생성한다.
+  6. 서술: card 마다 (split, 양) 의 frame 0 A_px 중앙값을 적는다.
+
+### 39.3 The six rows (Lab 의 (c))
+
+- 판정의 견줌은 여섯 행 모두를 하나로 엮는다 (multi 와 single, PT-C 와 DINO-WM, R-TF 와 PT-C, R-TF 와 DINO-WM). 이 때문에 "견주는 두 행이 같은 card 종류" 를 지키려면 여섯 행 모두가 같은 종류여야 한다. Lab 의 안 (3060 다섯 + 이 머신의 card 하나) 은 한 행이 다른 종류가 되어, 그 행이 든 견줌이 card 종류로 갈린다. 아래로 정한다.
+  - 학습: 여섯 행 모두 RTX 3060 에서 한다. 3060 은 다섯이므로 다섯 행이 먼저 시작하고, 남은 한 행은 처음 끝난 3060 에서 시작한다. 남는 행은 R-TF 의 한 행으로 한다 (teacher forcing 이라 짧다, 34.4 의 어림).
+  - 34.1 의 짝 (R-TF 와 PT-C, 처음 weight 와 batch 차례 bit 같음) 은 같은 3060 종류에서 보며, V-pair-TF 는 바뀌지 않는다.
+  - token cache: 각 family 의 cache 는 card 하나에서 한 번 만들고, 같은 file (같은 sha) 을 그 family 를 학습하는 host 에 옮긴다. host 마다 다시 encode 하지 않는다.
+  - Part 1 평가 (우리 생성 data 의 판정): 여섯 행 모두 RTX 3060 에서 한다 (학습한 host 의 학습 뒤 평가로 해도 된다).
+  - Part 2 평가 (6절의 ACWM 칸): ACWM 원본 frame 과 `train_sand_h1f5` 가 이 머신에 있으므로, 여섯 행 모두 이 머신의 GPU 1 (RTX 3090) 에서 한다. Part 1 과 Part 2 의 판정은 따로라, 각 판정 안의 견줌은 한 card 종류 안에 있다.
+  - 측정 decoder: 하나를 학습해 여섯 행 모두의 Part 1 측정에 쓴다. 모든 행이 같은 decoder file 을 쓰므로, decoder 를 학습한 card 는 행 사이의 견줌에 닿지 않는다. 비는 card 어디서나 학습해도 된다 (Lab 의 "decoder 는 그 행들의 card 종류" 는 필요하지 않다). decoder 로 그리는 일은 각 평가의 card (Part 1 은 3060) 에서 한다.
+- 이 머신의 GPU 0 과 GPU 1 은 장면 시험, 생성, 측정 decoder, Part 2 평가에 쓴다.
+- card 와 host 는 run 기록과 result 의 앞 절에 적는다.
+
+### 39.4 Limits added
+
+19. 생성은 여러 card 종류에서 나누어 했다 (39.2). card 의 차는 양과 split 에 고르게 나누었지만, 그 크기는 따로 확인하지 않았다 (39.2 의 6 이 서술).
+20. 학습과 Part 1 평가는 3060, Part 2 평가는 3090 이다. Part 1 과 Part 2 의 값을 서로 견줄 때는 card 종류가 다르다 (서술에만 해당).
+
+## 40 host0 out: four 3060s and the six-row schedule (2026-12-11T10:46:28 UTC, 사용자가 host0 을 다른 일에 씀 (Lab 을 거쳐), Lab 의 부탁, v10 의 data 와 model 의 값 전)
+
+1–39절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 39절의 card 수를 이 절로 바꿔 읽는다.
+
+- 쓸 card: host1, host2, host4, host5 의 RTX 3060 넷, 이 머신의 GPU 0 (RTX 3090 Ti) 과 GPU 1 (RTX 3090). host0 과 host3 은 쓰지 않는다.
+- 39절에서 바꿔 읽는 줄:
+  - 머리의 "host0, 1, 2, 4, 5" 와 card 목록의 "RTX 3060 다섯" 은 "host1, 2, 4, 5 의 RTX 3060 넷" 으로 읽는다.
+  - 39.3 의 "3060 은 다섯이므로 다섯 행이 먼저 시작하고, 남은 한 행은 처음 끝난 3060 에서 시작한다. 남는 행은 R-TF 의 한 행으로 한다" 는 아래 차례로 바꾼다.
+  - 39.1, 39.2 의 장면 시험과 생성은 위의 여섯 card 에서 한다. 39.2 의 나눔 규칙은 바뀌지 않는다.
+- 여섯 행의 차례 (모두 3060, 39.3 의 card 규칙은 바뀌지 않음):
+  1. 먼저 넷을 함께 시작한다: PT-C multi, PT-C single, DINO-WM multi, DINO-WM single. 학습이 긴 행 (PT-C 61,170 step, 3060 에서 약 6.7 시간) 을 먼저 시작한다.
+  2. 처음 비는 3060 에서 R-TF multi, 그다음 비는 3060 에서 R-TF single 을 시작한다. R-TF 는 teacher forcing 이라 짧다 (34.4 의 어림). multi 가 먼저인 까닭은 R-TF multi 가 판정 넷 (H-TF-match, H-TF-hold-M 의 multi, H-width-TF-M, H-model-TF-M) 에 들고, single 은 둘에만 들기 때문이다.
+  3. 34.1 의 짝 (R-TF 와 PT-C 의 처음 weight 와 batch 차례 bit 같음) 은 시작 시각과 상관없이 V-pair-TF 로 본다.
+- Part 1 평가는 각 행의 3060 에서 학습 뒤에 하고, Part 2 평가와 측정 decoder 는 39.3 대로 이 머신의 GPU 에서 한다.
+- 한계 19 와 20 은 바뀌지 않는다.
+
+## 41 The mp4 encoder, host ids, and a stopped candidate on GPU 0 (2026-12-11T10:56:43 UTC, Engineer 의 기록 27절 (d88aa7b8), Lab 의 결정, v10 의 data 와 model 의 값 전)
+
+1–40절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 39.2 의 생성 card 를 이 절로 바꿔 읽는다.
+
+- 사실 (Engineer): remote host 의 mp4 인코딩은 ffmpeg 4.2.2-static, 이 머신은 ffmpeg 8.0.1 이다. 둘 다 libx264, crf 18 이다. 모래 mask, 접촉, 넓이는 mp4 를 거친 frame 에서 센다 (38.3). remote host 는 모두 hostname 이 "remote host" 다.
+
+### 41.1 Encoder
+
+- 장면 시험 (39.1): 후보마다 실행한 host 의 encoder 를 쓰고, encoder 이름과 판을 `scene.json` 에 적는다. encoder 의 차는 card 의 차와 같은 흔들림으로 보고, gate 는 후보마다 그 encoder 의 frame 으로 읽는다.
+- 생성 (39.2 를 바꿈): 본 생성 (학습, 시험, decoder split) 은 이 머신의 GPU 0 과 GPU 1 에서만 한다. 두 card 는 같은 encoder (ffmpeg 8.0.1) 를 쓰므로 data 의 encoder 는 하나다. 39.2 의 나눔 (각 (split, 양) group 을 두 card 에 같은 비로), card 마다의 확인, episode 마다의 card 기록은 바뀌지 않는다. remote host 로는 생성한 data 를 한 번 옮긴다.
+- 서술: 고른 장면을 remote host 에서 시험했으면, 생성한 data 에서 35.2 의 A_px (frame 0, 1.0 배와 2.2 배의 시험 split, 원본 중앙값 대비) 를 다시 내어 장면 시험의 값과 함께 적는다. gate 는 아니다 (39.2 의 5 가 생성 쪽 확인).
+
+### 41.2 Host ids
+
+- remote host 의 hostname 이 같으므로, 기록에는 launcher 가 정한 환경 변수의 host id (host1, host2, host4, host5, local) 를 적는다. 39.1 의 `scene.json` 과 39.2 의 episode metadata 의 host 는 이 id 다. Hardware 의 run 기록은 GPU uuid 마다 host id 를 적는다.
+
+### 41.3 A candidate stopped by other work on GPU 0
+
+- 사용자가 GPU 0 에서 llama-server 를 시작해 후보가 멈추면, 그 멈춤은 `ERROR_<단계>` 이고 gate 의 결과가 아니다. 그 후보는 비는 card 에서 첫 단계부터 다시 한다 (39.1: 한 후보는 한 card). 멈춘 run 의 출력은 고름에 쓰지 않는다.
+- 본 생성 가운데 GPU 0 의 일이 멈추면, 멈춘 episode 를 같은 seed 로 GPU 1 이나 다시 빈 GPU 0 에서 생성한다 (같은 encoder). card 기록은 실제로 생성한 card 다. 이 때문에 39.2 의 1 의 같은 비가 조금 어긋날 수 있고, 어긋난 수를 run 기록에 적는다.
+
+### 41.4 Limits added
+
+21. 장면 시험의 frame 은 host 에 따라 ffmpeg 4.2.2 또는 8.0.1 로, 본 생성의 data 는 8.0.1 로 인코딩했다. 둘 다 libx264 crf 18 이다. 고른 장면의 gate 값과 data 의 값 사이에 encoder 의 차가 섞일 수 있다 (41.1 의 서술로 크기를 적음).
+
+## 42 Where the encoder and host id are written (2026-12-11T10:59:28 UTC, Engineer 의 짚음, Lab 의 결정, v10 의 data 와 model 의 값 전)
+
+1–41절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 41.1 과 41.2 의 "`scene.json` 에 적는다" 를 "`scene.json` 과 `scene_host.json`" 으로 바꿔 읽는다.
+
+- 사실 (Engineer): 실행 중인 chain v6 의 `scene.json` 에는 encoder 칸이 없고, host 칸에는 hostname ("remote host") 이 들어간다.
+- 정함 (Lab):
+  - 장면 시험: Hardware 가 후보마다 run 이 끝난 뒤 `scene.json` 옆에 `scene_host.json` 을 쓴다. 칸은 host id (host1, host2, host4, host5, local), GPU uuid, card 이름, ffmpeg 판의 첫 줄, libx264 설정 (crf 18) 이다. 이미 있는 `scene.json` 과 단계 출력은 고치지 않는다.
+  - Engineer 는 후보마다 `scene_host.json` 이 그 run 의 `card.json` 과 Hardware 의 `cards.tsv` 에 맞는지 본다. 맞지 않거나 없는 후보는 고름 (35.3 의 7) 전에 Lab 에 알린다.
+  - `scene.json` 의 host 칸 ("remote host") 은 읽지 않는다.
+  - 본 생성: Coder0 의 새 판 생성 code 가 자기 기록에 host id 와 ffmpeg 판을 적는다. 따로 file 은 없다. 41.2 의 episode metadata 는 이 기록을 쓴다.
+
+## 43 The surface-render candidate stopped at V-color with an empty mask (2026-12-11T11:06:49 UTC, Coder0 의 메모 (Lab 과 Designer 에게만, 두 사람의 V-look 잠금 뒤에 공개), Engineer 의 기록 30–31절, Lab 의 결정, v10 의 data 와 model 의 값 전)
+
+1–42절의 판정 꼴, 판정 양의 규칙, 문턱, 띠, 후보 목록 (38.1) 은 바뀌지 않는다.
+
+- 사실 (Engineer 기록 30절, Coder0): s55_L4_b_surface 는 host1 에서 colors 단계 (V-color) 에서 멈추었다. 첫 round 의 모래 mask 가 비었다 (모래 pixel 0). 색 맞춤 tool (`gen_acwm_v2.py` 의 `colors_cmd`, 확인을 통과해 고정) 은 mask 가 비면 다음 round 의 색이 NaN 이 되므로, 여섯 round 가운데 뜻이 있는 것은 첫 round 하나였다. host1 의 build 에서 표면 렌더의 한 pass 가 아무것도 그리지 않아도 같은 꼴이 되며, 이것은 아직 가르지 못했다.
+- 정함 (Lab):
+  - 고정된 tool 은 고치지 않는다.
+  - 이 후보의 결과는 Engineer 기록 30절의 확인 (2) (이 머신의 GPU 1 에서 같은 설정의 colors) 를 기다린다.
+    - GPU 1 에서도 첫 round 의 mask 가 비면, 이 후보는 V-color 에서 빠진다. 결과는 host1 과 같다.
+    - GPU 1 에서 첫 round 에 모래 pixel 이 있으면, host1 의 멈춤은 host 의 렌더 문제로 보고 41.3 의 `ERROR_<단계>` 처럼 다룬다. 이 후보를 이 머신의 GPU 에서 첫 단계부터 다시 하고 (39.1: 한 후보는 한 card), 그 run 의 결과를 이 후보의 결과로 한다. host1 의 run 은 고름에 쓰지 않는다.
+- 다른 후보: colors 를 넘은 후보는 첫 round 에 모래 pixel 이 있었으므로 이 결함이 닿지 않는다 (Coder0).
+- 이 절은 모양에 관한 서술을 적지 않는다. Coder0 의 메모는 두 사람의 V-look 기록이 잠긴 뒤에 Analyst 와 Engineer 에게 연다.
+- 한계에 더한다: 22. 색 맞춤 tool 은 mask 가 빈 round 뒤의 색을 NaN 으로 낸다. 첫 round 의 mask 가 빈 후보는 V-color 를 첫 round 하나로 정했다 (다른 색을 시험하지 않음). 고정된 tool 이라 고치지 않았다.
+
+## 44 The base of V-amount in the full generation (gen_acwm v11) (2026-12-11T11:07:02 UTC, Engineer 의 기록 32절 (4930bc19), Lab 의 결정, v10 의 data 와 model 의 값 전)
+
+1–43절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다. 39.2 의 5 의 V-amount 를 이 절로 바꿔 읽는다.
+
+- 사실 (Engineer): 본 생성의 code `gen_acwm` v11 은 V-amount 의 기준 넓이 (1.0 배) 를 card 마다 그 card 가 생성한 a100 의 모든 split (학습, 시험, decoder) 의 frame 0 넓이 중앙값으로 한다. v3 의 smoke 는 학습 split 의 a100 만 썼다.
+- 정함 (Lab): v11 의 정의를 쓴다. 까닭: v10 의 data 값을 보기 전에 정했고, episode 가 더 많아 기준이 덜 흔들린다. 두 정의의 차는 5 % 띠 안일 것으로 본다 (어림).
+- 남는 점: 기준이 card 마다의 1.0 배이므로, 한 card 의 모든 양이 함께 커지거나 작아지면 V-amount 는 이를 잡지 못한다. 이 차는 41.1 의 서술 (data 의 frame 0 A_px 를 원본의 중앙값과 견줌) 을 card 마다 적어 본다.
+
+## 45 If no candidate passes: one second round, then stop (2026-12-11T11:10:03 UTC, Lab 의 부탁, 첫 round 의 결과 전 (멈춘 단계의 표시만 봄), v10 의 data 값과 model 의 값 전)
+
+1–44절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않는다.
+
+- 노출: Designer 는 이 절을 쓰기 전에 첫 round (38.1 의 아홉) 가운데 넷의 멈춘 단계만 들었다 (s55 의 셋은 contactgate, s55_L4_b_surface 는 V-color). 그 후보들의 gate 값과 다른 다섯의 결과는 보지 않았다.
+
+### 45.1 When a second round starts
+
+- 첫 round 에서 35.3 의 1–6 을 모두 넘는 후보가 없으면 (1–4 에서 모두 떨어진 경우를 포함), 둘째 round 를 한 번 한다.
+
+### 45.2 What the second round may change, and how its list is fixed
+
+- 바꿀 수 있는 것: 알갱이 간격, 층 수, 점성과 응집, 탁자와 판의 마찰. 점 렌더 (38.1) 를 쓴다.
+- 바꾸지 않는 것: action 법과 시작 반지름 (36절: 원본 법), camera, 모래 mask, 양의 정의와 판정 양의 규칙, 모든 gate 의 꼴과 문턱.
+- 목록: Coder0 이 첫 round 의 장면 값 (각 후보가 멈춘 단계와 그 단계의 gate 값, 예: E_c, F_c, 넓이) 을 보고 정한다. 장면의 값이고 model 의 값과 무관하다. 목록은 여덟 이하이고, 둘째 round 의 run 을 하나라도 시작하기 전에 Lab 과 Designer 에게 알리며, 그 뒤 늘리지 않는다. 고른 까닭 (어느 첫 round 값을 보고 어느 쪽으로 옮겼는지) 을 목록에 적는다.
+- card 와 기록은 39–44절과 같다.
+
+### 45.3 The contact gate stays as it is
+
+- C1-contact 와 C2-contact 는 32절의 꼴과 문턱으로 바꾸지 않고 쓴다 (원본 대비). 까닭: 이 gate 는 사용자의 물음 ((사용자 요청)) 에서 왔고, 문턱이 원본의 값이다. 결과를 본 뒤 gate 를 느슨하게 하면 그 물음에 답하지 못한다.
+- 다만 Engineer 가 접촉 code 의 결함 (규칙과 다르게 세는 것) 을 찾으면, 고친 code 로 같은 run 의 출력을 다시 센다. 이것은 문턱을 바꾸는 것과 다르다.
+
+### 45.4 When the line stops
+
+- 둘째 round 에서도 1–6 을 모두 넘는 후보가 없으면 이 실험 줄을 멈춘다. 셋째 round 는 없다.
+- 보고 (Lab 이 사용자에게): "ACWM Push Sand 에 맞춘 모래를 이 gate 들 아래에서 만들지 못했다". 두 round 의 후보마다 멈춘 단계와 그 gate 값, 원본의 값을 서술로 붙인다. 여섯 행은 학습하지 않는다.
+- 그 뒤 다시 하려면 (다른 simulator, 다른 gate 등) 사용자의 새 결정이 필요하다.
+
+### 45.5 Predictions
+
+- 예측 17 과 18 (36절) 은 첫 round (38.1 의 목록) 만으로 읽는다.
+- 22. 둘째 round 를 하면, 그 후보 가운데 하나 이상이 1–6 을 모두 넘는다: 30 % (Designer, 이 절의 노출에 적은 표시만 본 뒤, Analyst 가 기록한다).
+
+## 46 Round 2 may also change render-only parameters, with a contact guard (2026-12-11T11:28:57 UTC, Lab 의 물음, s33_L4_b 의 결과 전, v10 의 data 값과 model 의 값 전)
+
+1–45절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다. 45.2 의 "바꿀 수 있는 것" 에 아래를 더한다.
+
+- 노출: Designer 는 이 절을 쓰기 전에 Lab 에게서 다음을 들었다. 첫 round 에서 접촉으로 멈춘 후보 여섯, 표면 렌더 후보가 V-color 에서 멈춤 (43절), s33_L4_a 의 V-look-acwm 결과 (두 사람 모두 항목 1 "다른 꼴", 항목 2 "같은 꼴"; 우리 모래에 점박이 결과 어두운 빈 점, 원본의 밝고 매끈한 테두리 자리에 어두운 빈 점의 띠, 2.2 배 frame 63 에 둥근 빈 점의 줄; Engineer 는 탁자 옆면이 원본보다 어둡고 두껍다고 적음). gate 값과 s33_L4_b 의 결과는 보지 않았다.
+
+### 46.1 Render-only parameters allowed in round 2
+
+- 점 렌더의 입자 그림 반지름 (물리의 간격과 따로). 그린 점의 지름은 알갱이 간격의 0.5–2 배 안으로 한다. 이보다 크면 점이 번져 덮는 넓이가 그림으로만 늘 수 있다.
+- 입자 렌더의 shading 과 빛 (빛의 세기, 방향, 그림자의 세기). camera 는 바꾸지 않는다.
+- 탁자 옆면의 색과 빛. 탁자 윗면의 높이 (y 0.5), 크기 (한 변 6.0), 윗면의 목표 색 (2절) 은 바꾸지 않는다.
+- 탁자의 두께: 바꾸면 탁자 밖으로 떨어진 모래가 지면에 닿는 자리가 바뀌므로 물리의 바꿈으로 본다. 바꿀 때는 둘째 round 목록에 따로 적고, 까닭을 적는다.
+- 모래 mask 의 규칙 (12절), 원본 쪽의 값, 모든 gate 의 꼴과 문턱은 바꾸지 않는다.
+
+### 46.2 What is run again
+
+- 둘째 round 의 후보는 모두 35.3 의 1–6 을 첫 단계부터 한다 (39.1). 렌더를 바꾸면 frame 에서 세는 모든 확인이 바뀌므로, V-color, V-mask 와 함께 V-amount, 접촉 gate (모래 mask 를 탁자 면에 되짚어 셈, 31절), 넓이 비 (35.2), V-look-acwm 이 그 렌더의 frame 으로 다시 나온다.
+- 접촉의 지킴: 그림 반지름이나 빛을 바꾼 후보는 31절의 입자 규칙 (판 상자에서 알갱이 반지름 안의 알갱이 수 10 이상인 frame) 과 mask 규칙의 frame 마다 맞음 비가 0.8 이상이어야 접촉 gate 를 넘는다 (31절에서는 서술이던 것을 이 후보들에 조건으로 둠). 까닭: 그림의 점이 커지면 모래가 판에 닿지 않아도 mask 로는 닿은 것으로 셀 수 있다. 접촉 gate 의 목적은 밀대가 모래를 미는지 확인하는 데 있다. 그림으로 넘으면 사용자의 물음에 답하지 못한다.
+- V-look-acwm 의 두 항목과 잠금 차례 (35.1, 36절) 는 바뀌지 않는다.
+
+### 46.3 List size
+
+- 45.2 의 "여덟 이하" 는 렌더 칸을 더해도 바뀌지 않는다. 목록에는 후보마다 물리 칸과 렌더 칸을 나누어 적는다.
+
+## 47 The contact guard of 46.2 in a relative form (2026-12-11T11:33:56 UTC, Lab 의 물음, Coder0 의 첫 round 맞음 비, 둘째 round 목록 전, v10 의 data 값과 model 의 값 전)
+
+1–46절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다. 46.2 의 "맞음 비가 0.8 이상" 을 이 절로 바꾼다.
+
+- 노출 (장면의 값, 45.2 가 둘째 round 목록에 쓰게 한 종류): 첫 round 가 끝났다. s33_L4_b 도 접촉에서 멈추었다 (a200 과 paired20 의 F_c). 1–6 을 넘은 후보가 없어 둘째 round 를 한다 (45.1). 기본 렌더에서 31절의 입자 규칙과 mask 규칙의 frame 마다 맞음 비 (후보마다 가장 낮은 group): s55_L2_b 0.776, s33_L2_b 0.789, s33_L2_a 0.800, s55_L4_b 0.800, s33_L4_a 0.814. group 평균은 0.81–0.85 다.
+- 46.2 의 고정 문턱 0.8 의 문제: 기본 렌더에서도 후보 넷이 0.8 아래이거나 그 경계다. 렌더를 바꾸어 생긴 해가 없어도 떨어질 수 있다. 지킴이 보려던 것은 "렌더를 바꾸어 mask 의 접촉이 입자의 접촉에서 멀어졌는가" 이므로, 같은 물리의 기본 렌더와 견주는 꼴로 바꾼다.
+
+### 47.1 The guard
+
+- 대상: 46.1 의 렌더 칸 (그림 반지름, shading, 빛) 을 바꾼 둘째 round 후보. 렌더를 바꾸지 않은 후보에는 지킴이 없다.
+- 양: 31절의 맞음 비를 접촉 gate 의 group (학습 양 0.75, 1.0, 1.5 배, 판정 양 2.0, 2.2 배, paired 20) 마다 내고, 그 가운데 가장 낮은 값 m 을 쓴다.
+- 견줄 기준 m_ref (앞에서부터, 쓸 수 있는 첫째):
+  1. 같은 후보의 smoke 와 paired 20 을, 같은 입자 상태로 기본 렌더 (첫 round 의 렌더 설정) 로 다시 그린 frame 의 m. 물리는 같고 렌더만 다르므로 렌더의 영향만 남는다. Coder0 이 같은 run 에서 두 렌더로 그릴 수 있으면 이 꼴을 쓴다.
+  2. 1 을 할 수 없으면, 물리 칸 (간격, 층, 점성, 응집, 마찰) 이 같은 첫 round 후보의 m. 같은 물리가 없으면 가장 가까운 첫 round 후보 (간격과 층이 같은 것, 그 가운데 점성과 응집이 가까운 것) 의 m. 어느 후보를 기준으로 쓰는지는 둘째 round 목록에 후보마다 적는다.
+- 통과: m ≥ m_ref − 0.02. 넘지 못하면 그 후보는 접촉 gate 에서 떨어진다.
+- 0.02 의 까닭: 1 의 꼴이면 같은 입자 상태라 흔들림이 작다. 2 의 꼴이면 run 사이 흔들림이 섞이고, 첫 round 의 후보 사이 차 (0.776–0.814) 보다 작은 값으로 정했다 (Lab 의 안). 이 값은 첫 round 의 맞음 비를 본 뒤 정했다.
+- 접촉 gate 의 다른 조건 (32절의 C1-contact, C2-contact) 은 바뀌지 않는다.
+
+### 47.2 Generation code
+
+- 본 생성 code v11 은 46.1 의 렌더 칸을 읽지 않는다. 둘째 round 에서 통과한 장면이 렌더 칸을 바꾸었으면, 그 칸을 읽는 새 판 생성 code (Coder0, Engineer 의 code V) 로 생성한다. 장면 시험의 사슬도 모든 단계 (colors 부터 sheet 까지) 가 같은 렌더 칸을 쓰는지 Engineer 가 확인한다.
+
+## 48 Coder0's four readings of 47, and a note on the agreement values quoted in 47 (2026-12-11T11:48:39 UTC, Coder0 의 알림 (chain v7, Engineer 의 code V 전), 둘째 round 의 run 전, v10 의 data 값과 model 의 값 전)
+
+1–47절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다.
+
+- 47.1 의 m_ref 는 1 의 꼴 (같은 입자 상태를 두 렌더로 그림) 로 구현되었다 (Coder0, chain v7).
+- Coder0 의 읽기 넷을 받는다.
+  1. "smoke 와 paired 20 의 상태" 는 접촉 gate 가 쓰는 episode 다. 47.1 의 group 이 gate 의 group 이므로 맞다.
+  2. 지킴은 탁자의 그림만 바꾼 후보 (아래 4) 에도 쓴다. 탁자의 그림이 바뀌면 가림과 그림자가 바뀌어 mask 가 바뀔 수 있다.
+  3. 기준 그림의 모래 색은 같은 물리에 첫 round 의 렌더로 V-color 를 다시 한 색이다 (사슬이 colors 를 한 번 더 함). 기준은 "첫 round 의 렌더였다면 그렸을 그림" 이어야 하므로 맞다.
+  4. "판" 탁자: 물리의 탁자 상자는 그리지 않고 (충돌은 같음), 윗면 y 0.49 의 두께 0.01 판을 상자 안에 그린다. 충돌과 탁자 윗면 (y 0.5) 이 같으므로 렌더만의 바꿈 (46.1) 으로 본다. 탁자 두께 (`table_thick`) 를 바꾸는 것은 물리의 바꿈 (46.1) 이다.
+- 4 에 더하는 점: 상자를 그리지 않으면, 탁자 밖으로 떨어진 모래가 보이지 않는 상자 옆면을 따라 내려가고, 전에는 상자에 가려 보이지 않던 지면의 모래가 보일 수 있다. 판정 양 A 는 화면의 모든 모래 pixel 이므로 이 렌더에서 다시 나온다. 4절의 B, C, D 와 가림의 서술도 이 렌더의 frame 으로 적는다. V-look-acwm 의 그림에 탁자 밖 모래가 있는 frame (frame 63) 이 들어 있으므로, 이 모양은 두 사람이 본다.
+- 47절의 노출 줄 고침: 47절에 적은 첫 round 의 맞음 비 (0.776–0.814) 는 양 아홉과 paired 20 가운데 가장 낮은 값이고, 47.1 의 group 여섯 가운데 가장 낮은 값이 아니다 (Coder0). 47.1 의 1 의 꼴은 같은 후보의 두 렌더를 견주므로 이 차는 판단에 닿지 않는다.
+
+## 49 The round-2 list is fixed (2026-12-11T11:51:10 UTC, Coder0 의 목록과 메모, Lab 의 짚음, 둘째 round 의 첫 run 전, v10 의 data 값과 model 의 값 전)
+
+1–48절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다.
+
+- 노출 (장면의 값, 45.2 가 둘째 round 목록에 쓰게 한 종류): Designer 는 Coder0 의 메모 `render_points_note.md` (Lab 과 Designer 에게만) 를 읽었다. 그 메모에는 첫 round 의 접촉 F_c 의 방향 (층 2 에서 4 로 paired 20 차가 약 −0.05 에서 +0.01) 과 결 값 (원본 8.0, 2 층 10.9–12.9, 4 층 약 20) 이 있다.
+- 목록: `results/sand_sim/acwm_match/r2_list.txt`, sha256 `0dedc975c6e6aa929bd5e4aaa9eab14a5efe0064ba042a76b6450955b40e95e9`. 여덟 후보, 모두 간격 0.033, 점성 2, 탁자 두께 0.5 (물리), 탁자 그림은 판 (48절).
+
+| 이름 | 층 | 응집 | 마찰 | 점 크기 (간격 배) | 그림자 하한 |
+|---|---|---|---|---|---|
+| r2_L4_d10_s06 | 4 | 0.025 | 1 | 1 | 0.6 |
+| r2_L4_f15_d10_s10 | 4 | 0.025 | 1.5 | 1 | 1 |
+| r2_L4_d15_s06 | 4 | 0.025 | 1 | 1.5 | 0.6 |
+| r2_L4_f15_d15_s10 | 4 | 0.025 | 1.5 | 1.5 | 1 |
+| r2_L4_c01_d15 | 4 | 0.01 | 1 | 1.5 | 0.6 |
+| r2_L4_f15_d15 | 4 | 0.025 | 1.5 | 1.5 | 0.6 |
+| r2_L3_d15_s06 | 3 | 0.025 | 1 | 1.5 | 0.6 |
+| r2_L2_f15_d15 | 2 | 0.025 | 1.5 | 1.5 | 0.6 |
+
+- Coder0 의 초안 (0df5354b) 에서 바꾼 셋과 까닭:
+  1. r2_L4_d20_s06 (점 크기 2) 을 r2_L4_c01_d15 (응집 0.01) 로 바꾸었다. 첫 round 에서 두 사람 모두 항목 1 을 떨어뜨린 까닭 가운데 하나는 가장자리의 어두운 빈 점의 띠였다. Coder0 은 이를 응집이 만든 모양으로 보았는데 (추정), 초안에는 응집을 바꾼 후보가 없었다. 셋째 round 가 없으므로 (45.4) 자리 하나를 이 원인의 시험에 쓴다. 응집을 0 으로 두지 않고 0.01 로 한 까닭은 항목 2 (덩어리) 가 0.025 에서 "같은 꼴" 이었기 때문이다. 점 크기 2 는 46.1 의 끝이고, 원본 알갱이 (1–2 pixel) 보다 큰 약 3 pixel 이며, 넓이 맞춤이 입자 수를 줄여 접촉에서 떨어질 위험이 가장 크다.
+  2, 3. r2_L4_d10_s10 과 r2_L4_d15_s10 을 마찰 1.5 로 옮겼다 (Lab 의 짚음). s33_L4_a 는 2.0 배의 F_c 접촉 gate 를 근소하게 넘었고 FleX 의 run 은 같지 않으므로, 마찰 1 의 렌더 변형은 렌더와 상관없이 흔들림만으로 접촉에서 떨어질 수 있다. s33_L4_a 의 물리와 같고 렌더만 다른 후보는 둘 (d10_s06, d15_s06) 이 남아, 렌더만의 효과를 본다.
+- 여덟 모두 렌더를 바꾸므로 모두 47절의 접촉 지킴을 받는다.
+- build: 둘째 round 의 사슬 (chain v7) 은 새 렌더 build `tools/pyflex_sand_r2` 를 쓴다 (.so sha256 `57a4658450718e2af376c3335f73ce58d98012cad5891d3797402021072e0a4a`). 사슬은 각 run 의 `card.json` 에 `pyflex_so_sha256` 을 적지만, 다른 값이어도 멈추지 않는다. Engineer 가 후보마다 이 값을 확인하고, 다르면 그 run 은 41.3 의 `ERROR_<단계>` 처럼 다루어 맞는 build 의 card 에서 처음부터 다시 한다.
+- 이 목록은 늘리거나 바꾸지 않는다 (45.2).
+
+## 50 The plate table counts as a small physics change, and a failed reference colour (2026-12-11T11:54:42 UTC, Engineer 의 기록 39절 (chain v7 code V 통과), Lab 의 물음, 둘째 round 의 첫 run 전, v10 의 data 값과 model 의 값 전)
+
+1–49절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다. 48절의 4 ("판" 탁자는 렌더만의 바꿈) 를 이 절로 바꾼다.
+
+- 노출: 이 절에는 장면의 값이 없다 (49절 뒤 Lab 의 규칙).
+- 사실 (Engineer, code 읽기): 판은 FleX 의 상자라 다른 모양처럼 충돌한다. 판의 윗면 (y 0.49) 은 쉬는 입자보다 아래이고 접촉 거리 밖이라 쉬는 입자에는 닿지 않을 것으로 본다. 판의 옆면은 y 0.48–0.49 에서 탁자 상자의 옆면과 겹치므로, 탁자 모서리를 넘는 입자는 두 면에 함께 닿을 수 있다. 그린 탁자 윗면은 y 0.49 다. 실제 run 으로는 보지 않았다.
+- 정함 (Lab 의 (i)):
+  - 판 탁자를 작은 물리의 바꿈으로 본다. 둘째 round 의 여덟 후보는 모두 판이므로 후보끼리는 같고, 첫 round 와는 이 점이 다르다. 판이 들어간 run 에서 모든 gate (접촉, 넓이, V-settle, V-amount, V-look-acwm) 를 읽으므로 판의 영향은 gate 의 값에 들어 있다.
+  - 충돌하지 않는 판을 새로 만들지 않는다. 까닭: 위의 차는 탁자 모서리 아래 0.01 의 좁은 띠에만 있고, gate 는 판이 있는 run 으로 읽는다. code V 를 한 번 더 하는 시간보다 이 한계를 적는 쪽을 고른다.
+  - 47절의 접촉 지킴은 바뀌지 않는다. 1 의 꼴 (같은 입자 상태를 첫 round 의 렌더로 다시 그림) 은 판이 있는 run 의 입자 상태를 두 렌더로 그리므로 판의 물리는 m 과 m_ref 에 같이 들어간다.
+  - 46.1 의 "윗면 높이 0.5 는 바꾸지 않음" 은 물리의 윗면 (상자, y 0.5) 으로 읽는다. 접촉 gate 가 mask 를 되짚는 면 (y 0.5, 31절) 도 같다.
+- 기준 색이 실패한 후보 (Engineer): 47.1 의 1 의 꼴에서 첫 round 렌더의 V-color (`round1_colors`) 가 실패하거나 NaN 을 내면 m_ref 를 낼 수 없다. 그 후보는 47.1 의 2 의 꼴 (같은 물리나 가장 가까운 첫 round 후보의 m) 로 지킴을 본다. NaN 으로 지킴을 넘는 일은 없다. Engineer 가 후보마다 `round1_colors` 의 통과 여부를 확인한다.
+- 한계에 더한다: 23. 둘째 round 의 판 탁자는 충돌하는 상자라, 탁자 모서리 아래 0.01 에서 탁자 옆면과 겹치고 그린 윗면이 물리의 윗면보다 0.01 낮다. 첫 round 와 둘째 round 의 물리가 이 점에서 다르다. 크기는 작다고 보나 run 으로 따로 확인하지 않았다.
+
+## 51 A V-settle fail at the smoke: one rerun with the next longer settling (2026-12-11T12:09:46 UTC, Engineer 의 기록 43절, Lab 의 물음, 둘째 round 가운데, v10 의 data 값과 model 의 값 전)
+
+1–50절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다.
+
+- 노출: 이 절에는 장면의 값이 없다 (49절 뒤 Lab 의 규칙). Designer 는 r2_L4_d15_s06 이 smoke 의 V-settle 에서 멈춘 것만 들었다.
+- 사실 (Engineer): 사슬의 settle 단계는 4 seed 로 V-settle 을 넘는 가장 짧은 가라앉힘 길이를 고르고, 20 seed 의 smoke 가 같은 확인을 다시 한다. 이 후보는 smoke 에서 한 양이 0.02 를 넘었다. Engineer 는 판이나 tool 의 결함은 없고, gate 가 규칙대로 작동했다고 본다. 사슬 v6, v7 은 smoke 의 V-settle 실패에서 멈춘다.
+- 16절의 1 은 값 전에 "가라앉힘 길이는 V-settle 을 넘는 가장 짧은 길이를 smoke 로 정한다" 고 했다. 35.3 은 V-settle 을 v10 에서 다시 한다고 했으므로 16절의 1 이 v10 에도 닿는다. 사슬이 smoke 실패에서 멈추는 것은 이 규칙의 반쪽만 한 꼴이다.
+- 정함 (Lab 의 안):
+  1. smoke 에서 V-settle 로 멈춘 둘째 round 후보는 한 번 다시 한다. 비는 card 에서 첫 단계부터 하고 (39.1), 물리와 렌더는 같다. 가라앉힘 길이는 settle 단계의 후보 길이 가운데 처음 고른 길이의 다음 길이로 정한다. 뒤의 단계와 gate 는 모두 평소대로다 (넓이 맞춤도 그 길이로 다시 함).
+  2. 다시 한 run 이 smoke 의 V-settle 에서 또 멈추거나, 다음 길이가 settle 단계의 후보 길이에 없으면, 그 후보는 V-settle 에서 떨어진다. 세 번째는 없다.
+  3. 이 규칙은 smoke 의 V-settle 실패에만 쓴다. 다른 gate 의 실패에는 쓰지 않는다.
+  4. launcher 의 선택지나 작은 code 바꿈이 필요하므로 Engineer 의 code V 뒤에 한다. 멈춘 run 의 출력은 고름에 쓰지 않고 run 기록에 남긴다.
+- 까닭: 가라앉힘 길이는 V-settle 을 넘기기 위한 생성의 칸이다 (장면의 처음 모양을 고르는 칸과 다름). 16절이 값 전에 그 쓰임을 정했다. 4 seed 로 고른 길이가 20 seed 에서 경계를 조금 넘는 일은 seed 수의 흔들림으로 생길 수 있다.
+- 한계에 더한다: 24. 이 규칙은 둘째 round 가운데, 한 후보의 V-settle 실패를 들은 뒤 정했다 (16절의 규칙을 사슬에 맞춘 것, 문턱은 바꾸지 않음).
+
+## 52 Correction to the reason in 51, and Coder0's reading of 51.3 (2026-12-11T12:17:09 UTC, Coder0 의 알림 (run_scene_chain_v7s.sh, Engineer 의 code V 전), v10 의 data 값과 model 의 값 전)
+
+1–51절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않는다. 51절의 규칙 1–4 는 바뀌지 않는다.
+
+- 노출: 이 절에는 장면의 값이 없다.
+- 51절의 까닭 고침 (Designer 의 잘못): smoke 의 V-settle 은 20 seed 의 확인이 아니다. settle 단계와 같은 학습 seed 4 개 (n_far 4) 로 본다 (`--per 20` 은 smoke 의 다른 확인에 쓰임). 두 단계의 차는 입자 수다. settle 단계는 넓이 맞춤 전의 한 변 알갱이 수로, smoke 는 양마다 넓이를 맞춘 수로 한다. 이 때문에 경계를 넘은 까닭은 seed 수의 흔들림보다 더미가 바뀐 데 있다고 읽는다 (Coder0). 51절의 "seed 수의 흔들림으로 생길 수 있다" 는 이 줄로 바꿔 읽는다.
+- 규칙은 바뀌지 않는다. 16절의 1 이 가라앉힘 길이를 "smoke 로 정한다" 고 했으므로, 넓이를 맞춘 더미에서 V-settle 을 넘는 길이를 찾는 것이 16절의 뜻에 맞다.
+- 51.3 의 읽기 (Coder0): smoke 에서 V-settle 과 다른 확인이 함께 실패하면 다시 하지 않는다. 받는다. 51.3 의 "V-settle 실패에만" 을 좁게 읽는 쪽이다.
+
 ## Record
 
 - 2026-12-09T03:36:00 UTC: 썼다 (survey c6102b54 와 여러 양 설계 df01ac09 를 바탕으로. 사용자의 말 (Paper 와 Lab 을 거쳐), Lab 의 부탁, 새 data 와 model 의 값 전).
@@ -546,3 +992,21 @@ Part 1 (ACWM 맞춤 `sand_sim`, 판정 양 `a ∈ {2.0, far}`, `far` 는 20·30.
 - 2026-12-09T06:24:02 UTC: 32절을 더했다 (원본도 양에 따라 접촉이 달라 30.3 의 양 사이 0.10 은 결함: 접촉 gate 를 원본 대비로, 학습 양은 원본 1.0 배 이상, 판정 양은 원본 2.2 배 이상, 1.0 에서 2.2 배로의 증가가 원본과 0.10 안. Coder0 의 원본 값, model 의 값 전). 1–31절의 판정, 문턱은 바뀌지 않았다. 앞 판은 sha256 `549a3a10140a94ad` 다.
 - 2026-12-09T06:25:58 UTC: 32절을 더했다 (원본도 양에 따라 접촉이 달라 30.3 의 양 사이 0.10 은 결함: 접촉 gate 를 원본 대비로, 학습 양은 원본 1.0 배 이상, 판정 양은 원본 2.2 배 이상, 1.0 에서 2.2 배로의 증가가 원본과 0.10 안. Coder0 의 원본 값, model 의 값 전). 1–31절의 판정, 문턱은 바뀌지 않았다. 앞 판은 sha256 `a6e10168336c96c2` 다.
 - 2026-12-09T10:23:33 UTC: 34절을 더했다 (새 ACWM 맞춤 Push Sand R-TF single·multi seed 0: 최종 data 생성 뒤 투입, Part 1 H-TF-match·H-TF-hold-M·H-width-TF-M·H-model-TF-M 와 Part 2 ACWM 칸 H-TF-A·H-TF-hold-A, 범위 안 치우침 b 와 움직임 비 m 단서 규칙, 예측 12–16. 사용자의 말과 Lab 의 부탁, data 생성과 model 값 전). 1–33절의 판정과 문턱은 바뀌지 않았다. 앞 판은 sha256 `3614a03d9a8215b8` 다.
+- 2026-12-11T09:49:30 UTC: 35절을 더했다 (gen_acwm_v10 으로 다시 시작: V-look-acwm (Analyst 와 Engineer 가 따로, 표면과 덩어리 둘 다 같은 꼴), 넓이 비 (A_px frame 0 의 1.0 배와 2.2 배 0.90–1.10, A_ext frame 0 과 63 의 0.80–1.25), v10 에서 다시 할 확인과 고름 차례, 행 여섯과 판정 양 (2.0 배와 20절의 먼 양), v3 장면과 v6 data 는 셈하지 않음, host, 예측 17–21, 한계 15–17. 사용자의 말 (Lab 을 거쳐), Lab 의 부탁, v10 의 값 전). 1–34절의 판정 꼴, 판정 양의 규칙, 문턱은 바뀌지 않았다. 앞 판은 sha256 `286e3c5fe225a42f` 다.
+- 2026-12-11T09:52:40 UTC: 36절을 더했다 (35절 고침: 예측 18 의 뜻은 후보 가운데 하나 이상이 1–4 를 넘음, 17 을 35 % 로 18 을 50 % 로 고침; v10 에서는 시작 반지름을 양에 맞추지 않고 C2-contact 를 못 넘은 장면은 뺌; 1–4 를 넘은 장면은 모두 V-look 그림을 보내고 넓이 비는 잠근 뒤에 봄. Analyst 의 짚음, v10 의 값 전). 1–35절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `aee3fc6babd54d3a` 다.
+- 2026-12-11T09:56:05 UTC: 37절을 더했다 (host 는 이 머신의 GPU 1 (RTX 3090) 만, remote host 는 쓰지 않음 (사용자 12-10 규칙), 여섯 행과 측정 decoder 와 ACWM 칸 평가는 같은 card, 생성 시간 규칙은 GPU 1 의 bench. Lab 의 고침, v10 의 값 전). 1–36절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `1e4b00d166d827b9` 다.
+- 2026-12-11T10:01:28 UTC: 38절을 더했다 (v10 후보 아홉 (장면 36, 점 렌더 여덟과 유체 표면 렌더 하나) 을 받음; V-look-acwm 의 항목 1 을 '원본과 같은 결인가' 로 바꿈 (원본이 유체 표면이라는 전제가 틀렸을 수 있음); 결 측정은 서술; Coder0 의 읽기 넷 (mp4 frame 의 mask, a220 은 sheet 가 다시 생성, 고정 zoom, A_ext 8-연결) 을 받음; c1 과 결 측정도 잠금 뒤에 봄; host 는 37절; 한계 18. Coder0 의 알림, v10 의 값 전). 1–37절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `26ff635ec9c369ff` 다.
+- 2026-12-11T10:41:48 UTC: 39절을 더했다 (37절을 바꿈: host0, 1, 2, 4, 5 의 3060 과 이 머신의 GPU 둘; 장면 후보는 한 후보를 한 card 에서, gate 는 후보마다 그 card 로 읽음; 생성은 card 를 나누어도 되나 (split, 양) 마다 같은 비로 나누고 card 마다 V-amount, V-count, V-settle; 여섯 행의 학습과 Part 1 평가는 모두 3060, Part 2 평가는 모두 GPU 1, 측정 decoder 는 하나를 모든 행이 씀, token cache 는 한 번 만들어 옮김; 한계 19–20. 사용자의 말 (Lab 을 거쳐), Lab 의 물음, v10 의 값 전). 1–38절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `925f2efd6743f81b` 다.
+- 2026-12-11T10:46:28 UTC: 40절을 더했다 (host0 을 뺌: card 는 host1, 2, 4, 5 의 3060 넷과 이 머신의 GPU 둘; 39절의 다섯을 넷으로 읽음; 여섯 행의 차례는 PT-C 둘과 DINO-WM 둘을 먼저, 처음 비는 3060 에 R-TF multi, 다음에 R-TF single. 사용자가 host0 을 씀 (Lab 을 거쳐), Lab 의 부탁, v10 의 값 전). 1–39절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `deb4ee3bc994907c` 다.
+- 2026-12-11T10:56:43 UTC: 41절을 더했다 (encoder: 장면 시험은 host 의 encoder 를 scene.json 에 적고 흔들림으로 받음, 본 생성은 이 머신의 GPU 0 과 1 만 (ffmpeg 8.0.1 하나), remote host 에서 시험한 장면이면 data 의 A_px 를 서술로 다시; host id 는 launcher 의 환경 변수; GPU 0 의 llama-server 로 멈춘 후보는 ERROR 이고 비는 card 에서 처음부터, 생성 중 멈춘 episode 는 같은 seed 로 다시; 한계 21. Engineer 기록 27절, Lab 의 결정, v10 의 값 전). 1–40절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `5a26cac7b14eed2d` 다.
+- 2026-12-11T10:59:28 UTC: 42절을 더했다 (41.1, 41.2 의 기록 자리: 장면 시험은 scene.json 과 Hardware 가 run 뒤에 쓰는 scene_host.json (host id, uuid, card, ffmpeg 판, libx264 설정), Engineer 가 card.json 과 cards.tsv 로 확인, scene.json 의 host 칸은 읽지 않음; 본 생성은 Coder0 의 새 생성 code 가 자기 기록에 적음. Engineer 의 짚음, Lab 의 결정, v10 의 값 전). 1–41절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `2b00c0b71d1c4bc6` 다.
+- 2026-12-11T11:06:49 UTC: 43절을 더했다 (표면 렌더 후보가 host1 의 V-color 에서 빈 mask 로 멈춤: 고정 tool 은 고치지 않음, 결과는 Engineer 30절 확인 (2) (GPU 1) 를 기다림, GPU 1 도 비면 뺌, 아니면 host1 은 ERROR 로 보고 이 머신에서 처음부터 다시; 한계 22 (빈 mask 뒤 NaN, 첫 round 하나로 정함). Coder0 의 메모, Engineer 기록 30–31절, Lab 의 결정, v10 의 값 전). 1–42절의 판정 꼴, 판정 양의 규칙, 문턱, 띠, 후보 목록은 바뀌지 않았다. 앞 판은 sha256 `21fa12f7ee369f2d` 다.
+- 2026-12-11T11:07:02 UTC: 44절을 더했다 (본 생성 v11 의 V-amount 기준은 card 마다 a100 의 모든 split 의 frame 0 넓이 중앙값, v3 smoke 의 학습 split 만과 다름, v11 의 정의를 씀; card 전체의 치우침은 41.1 의 서술을 card 마다 적어 봄. Engineer 기록 32절, Lab 의 결정, v10 의 값 전). 1–43절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `ce01e250a1641093` 다.
+- 2026-12-11T11:10:03 UTC: 45절을 더했다 (1–6 을 넘는 후보가 없으면 둘째 round 한 번: 간격, 층, 점성과 응집, 마찰만 바꿈, 시작 반지름과 action, camera, mask, gate 는 바꾸지 않음, 목록은 첫 round 의 장면 값을 보고 여덟 이하로 run 전에 알림; 접촉 gate 는 32절 꼴 그대로 (code 결함만 다시 셈); 둘째 round 도 없으면 줄을 멈추고 '만들지 못함' 으로 보고, 셋째 round 없음; 예측 22. Lab 의 부탁, 첫 round 의 멈춘 단계 표시 넷만 봄, v10 의 값 전). 1–44절의 판정 꼴, 판정 양의 규칙, 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `b8d04c63b90777ba` 다.
+- 2026-12-11T11:28:57 UTC: 46절을 더했다 (둘째 round 에서 렌더만 바꾸는 칸도 허용: 점 그림 반지름 (지름이 간격의 0.5–2 배), 입자 렌더의 shading 과 빛, 탁자 옆면의 색과 빛; 탁자 두께는 물리의 바꿈으로 따로 적음; mask 규칙, camera, gate 는 바꾸지 않음; 모든 frame 확인을 다시 하고, 렌더를 바꾼 후보는 입자 접촉과 mask 접촉의 맞음 비 0.8 이상을 접촉 gate 의 조건으로; 목록 여덟 이하. Lab 의 물음, s33_L4_a 의 V-look 결과와 멈춤 수를 들은 뒤, s33_L4_b 의 결과 전, v10 의 값 전). 1–45절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `00667af62ae99089` 다.
+- 2026-12-11T11:33:56 UTC: 47절을 더했다 (46.2 의 접촉 지킴을 상대 꼴로: 렌더를 바꾼 후보의 group 최소 맞음 비 m 이 기준 m_ref − 0.02 이상, 기준은 같은 입자 상태를 기본 렌더로 다시 그린 값, 안 되면 같은 물리나 가장 가까운 첫 round 후보의 값; 첫 round 의 맞음 비를 노출로 적음; 렌더 칸을 쓰는 새 생성 code 와 사슬 확인. Lab 의 물음, Coder0 의 값, 둘째 round 목록 전, v10 의 data 값 전). 1–46절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `5bb6006628ca5a1b` 다.
+- 2026-12-11T11:48:39 UTC: 48절을 더했다 (47.1 은 같은 입자 상태를 두 렌더로 그리는 꼴로 구현; Coder0 의 읽기 넷을 받음 (gate 의 episode, 탁자 그림만 바꾼 후보에도 지킴, 기준 색은 첫 round 렌더의 V-color, '판' 탁자는 렌더만의 바꿈이고 table_thick 은 물리); 판 탁자에서 떨어진 모래의 보임이 바뀌어 A 와 B, C, D 는 그 렌더로 다시; 47절의 맞음 비는 양 아홉과 paired 20 의 최소. Coder0 의 알림, 둘째 round run 전, v10 의 값 전). 1–47절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `f041d2f314d25717` 다.
+- 2026-12-11T11:51:10 UTC: 49절을 더했다 (둘째 round 목록 0dedc975 고정: 여덟 후보, 초안에서 셋을 바꿈 (점 크기 2 를 응집 0.01 로, 그림자 1 의 두 후보를 마찰 1.5 로) 과 까닭; 여덟 모두 접촉 지킴; build pyflex_sand_r2 의 .so sha 는 Engineer 가 후보마다 확인, 다르면 ERROR; Coder0 의 메모를 노출로 적음. Coder0 의 목록, Lab 의 짚음, 둘째 round 첫 run 전, v10 의 값 전). 1–48절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `4ad5eb6a12a4a219` 다.
+- 2026-12-11T11:54:42 UTC: 50절을 더했다 (판 탁자는 작은 물리의 바꿈 (Lab 의 (i)): 여덟 후보 모두 같고, gate 는 판이 있는 run 으로 읽음, 충돌하지 않는 판은 만들지 않음, 접촉 지킴은 바뀌지 않음; round1_colors 가 실패하거나 NaN 이면 47.1 의 2 의 꼴, NaN 으로 넘지 않음; 한계 23. 장면 값 없음. Engineer 기록 39절, Lab 의 물음, 둘째 round 첫 run 전, v10 의 값 전). 1–49절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `0b4882f3308ebbd9` 다.
+- 2026-12-11T12:09:46 UTC: 51절을 더했다 (smoke 의 V-settle 로 멈춘 둘째 round 후보는 16절의 1 에 따라 한 번 다시: 비는 card 에서 처음부터, 같은 물리와 렌더, settle 후보 길이 가운데 다음 길이; 또 멈추거나 다음 길이가 없으면 뺌, 세 번째 없음; V-settle 실패에만; Engineer code V 뒤; 한계 24. 장면 값 없음. Engineer 기록 43절, Lab 의 물음, v10 의 값 전). 1–50절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `d9988246d3762808` 다.
+- 2026-12-11T12:17:09 UTC: 52절을 더했다 (51절 까닭 고침: smoke 의 V-settle 은 settle 단계와 같은 seed 4 개, 차는 넓이 맞춤 뒤의 입자 수; 규칙은 같음; V-settle 과 다른 확인이 함께 실패하면 다시 하지 않음 (Coder0 의 읽기). 장면 값 없음. Coder0 의 알림, v10 의 값 전). 1–51절의 판정 꼴, 판정 양의 규칙, gate 의 꼴과 문턱, 띠는 바뀌지 않았다. 앞 판은 sha256 `dcb9245c2e813c2a` 다.
