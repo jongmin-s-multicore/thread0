@@ -39,7 +39,7 @@
 | Cloth Move | PT-C (clothmove) | 새로 | 0 | host0 의 RTX 3060 (PushT 뒤) |
 | Cloth Move | DINO-WM | 없음 (저장 run) | 하나 | 평가만, 같은 card |
 
-- 기준의 학습 card: ACWM 의 DINO-WM 은 Colab L4 에서 학습했고 (experiment record), PhyWorld 의 기준은 학습 card 의 기록이 없다. 기준의 평가는 PT-C 와 같은 host 의 같은 card 에서 다시 한다 (V-repro 로 저장 값과 견준다). 학습 card 가 다른 것을 판정 문장의 단서로 붙인다.
+- 기준의 학습 card: ACWM 의 DINO-WM 은 RTX 3090 Ti 와 RTX 3090 에서 학습했고 (2026-12-13 에 고침. 전에는 Colab L4 라고 잘못 적었다), PhyWorld 의 기준은 학습 card 의 기록이 없다. 기준의 평가는 PT-C 와 같은 host 의 같은 card 에서 다시 한다 (V-repro 로 저장 값과 견준다). 학습 card 가 다른 것을 판정 문장의 단서로 붙인다.
 
 ## 3 PT-C's recipe and the data-defined cells
 
@@ -158,7 +158,7 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 ## 10 Limits
 
 1. dataset 마다 seed 가 적다 (PhyWorld 둘, ACWM 하나).
-2. 기준 DINO-WM 은 dataset 마다 저장 run 하나이고 학습 card 가 다르다 (ACWM 은 Colab L4).
+2. 기준 DINO-WM 은 dataset 마다 저장 run 하나이고 학습 card 가 다르다 (ACWM 은 RTX 3090 Ti 와 RTX 3090).
 3. 이 dataset 들은 학습 범위를 좁히지 않았다. mid4 후속의 판정과 조건이 다르다.
 4. 측정 decoder 는 기준 DINO-WM 의 decoder 다 (InD frame 으로 학습). V-read 가 OoD 를 그리는지 본다.
 5. PhyWorld 는 PW-patch 의 recipe (tier 2) 라 batch 와 clip 이 cloth 의 C 와 다르다.
@@ -217,7 +217,7 @@ dataset 마다의 문장 (첫 차례 둘이 판정, Cloth Move 는 하면 셋째
 
 - 사용자의 말: (사용자 요청). Lab 은 이 말이 기전 실험 하나에 한정되지 않는다고 전했다 (기전 설계 44–45절과 같은 결정).
 - 바꿔 읽는 줄 (그 절은 고치지 않는다):
-  - 2절 끝의 "학습 card 가 다른 것을 판정 문장의 단서로 붙인다" 는 쓰지 않는다. 기준 DINO-WM 의 학습 card (ACWM 은 Colab L4, PhyWorld 는 기록 없음) 는 run 기록에만 적는다.
+  - 2절 끝의 "학습 card 가 다른 것을 판정 문장의 단서로 붙인다" 는 쓰지 않는다. 기준 DINO-WM 의 학습 card (ACWM 은 RTX 3090 Ti 와 RTX 3090, PhyWorld 는 기록 없음) 는 run 기록에만 적는다.
   - 10절 한계 2 의 "학습 card 가 다르다" 는 한계에서 뺀다. "dataset 마다 저장 run 하나" 는 남는다.
 - 바뀌지 않는 것: 3절의 recipe 칸, 6절의 V-recipe, V-list, V-token, V-repro, V-read, V-decode. V-repro 와 12.2 의 "card 가 다르면 가장 큰 차를 적는다" 는 확인의 기록이라 남긴다. 판정 문장에는 card 를 적지 않는다.
 - card 와 torch 의 판은 run 의 `run.json`, `env.txt` 와 Engineer 의 기록에 남긴다.
