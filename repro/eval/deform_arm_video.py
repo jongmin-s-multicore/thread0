@@ -90,10 +90,9 @@ FlexEnvWrapper.rollout = _rollout
 
 # --- video ------------------------------------------------------------------------------------------------------
 def _compose(e_obs, i_obs, goal):
-    """(c, h, w) tensors in [-1, 1] -> uint8 frame [[real, goal], [model, goal]], as in PlanEvaluator."""
-    top = torch.cat([e_obs, goal - CORRECTION], dim=2) - CORRECTION
-    bottom = torch.cat([i_obs, goal - CORRECTION], dim=2)
-    frame = rearrange(torch.cat([top, bottom], dim=1), "c h w -> h w c").detach().cpu().numpy()
+    """(c, h, w) tensors in [-1, 1] -> uint8 frame [real | model | goal], as in PlanEvaluator."""
+    row = torch.cat([e_obs - CORRECTION, i_obs, goal - CORRECTION], dim=2)
+    frame = rearrange(row, "c h w -> h w c").detach().cpu().numpy()
     frame = frame * 2 - 1 if frame.min() >= 0 else frame
     return (((np.clip(frame, -1, 1) + 1) / 2) * 255).astype(np.uint8)
 

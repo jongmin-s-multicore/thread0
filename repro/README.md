@@ -31,10 +31,10 @@ repro/
 ├── jobs/benchmark.txt         벤치마크 작업 목록 (job 이름, 종류, 선행 작업, hydra 인자. GPU·메모리 조건은 머신별 overlay)
 ├── eval/
 │   ├── eval_pred_quality.py   검증 분할 전체의 1-step 예측 LPIPS·SSIM
-│   ├── pusht_goal_overlay.py  예전 PushT 평가 영상을 지금 형식으로 (2배 확대): 목표 칸 이미지에서 맞춘 목표 블록 윤곽, Real/Model/Goal 라벨, 회색 프레임 대신 3초 멈춤
-│   ├── pointmaze_goal_overlay.py  예전 PointMaze 평가 영상을 지금 형식으로 (2배 확대): 목표 위치(plan_targets.pkl 의 state_g) 원, Real/Model/Goal 라벨, 회색 프레임 대신 3초 멈춤
-│   ├── reformat_eval_videos.py    예전 평가 영상을 지금 형식으로, 목표 표시 없이 (Wall 등): Real/Model/Goal 라벨, 회색 프레임 대신 3초 멈춤
-│   ├── video_format.py        위 세 도구가 같이 쓰는 함수 (가려진 회색 프레임 세기, 라벨이 이미 있는지)
+│   ├── pusht_goal_overlay.py  예전 PushT 평가 영상을 지금 형식으로 (2배 확대): Real | Model | Ground-truth 한 줄, 목표 칸 이미지에서 맞춘 목표 블록 윤곽, 회색 프레임 대신 3초 멈춤
+│   ├── pointmaze_goal_overlay.py  예전 PointMaze 평가 영상을 지금 형식으로 (2배 확대): Real | Model | Ground-truth 한 줄, 목표 위치(plan_targets.pkl 의 state_g) 원, 회색 프레임 대신 3초 멈춤
+│   ├── reformat_eval_videos.py    예전 평가 영상을 지금 형식으로, 목표 표시 없이 (Wall 등): Real | Model | Ground-truth 한 줄, 회색 프레임 대신 3초 멈춤. 라벨 있는 2x2 영상은 배치와 라벨만 바꾼다
+│   ├── video_format.py        위 세 도구가 같이 쓰는 함수 (2x2 를 한 줄로 바꾸기, 가려진 회색 프레임 세기, 라벨이 이미 있는지)
 │   ├── deform_arm_video.py    Rope·Granular planning 작업을 다시 돌려, 팔(xArm6)이 미는 중간 프레임까지 담은 평가 영상도 쓴다 (<out_dir>/arm_video/)
 │   └── summarize.py           logs.json·epoch_logs·예측 품질을 $DINO_WORK/results/summary.{md,json} 으로
 └── requirements/
@@ -167,8 +167,10 @@ python repro/eval/eval_pred_quality.py $DINO_CKPT pusht $DINO_WORK/results/pred_
 python repro/eval/pusht_goal_overlay.py $DINO_RUNS/pusht_mpc $DINO_RUNS/pusht_gd
 # PointMaze 도 같은 형식으로 (목표는 실행 디렉토리의 plan_targets.pkl 에서 읽는다)
 python repro/eval/pointmaze_goal_overlay.py $DINO_RUNS/pointmaze_mpc $DINO_RUNS/pointmaze_gd
-# 목표 표시가 필요 없는 환경(Wall)은 라벨·3초 멈춤만 -> $DINO_RUNS/<job>/relabeled/
+# 목표 표시가 필요 없는 환경(Wall)은 배치·라벨·3초 멈춤만 -> $DINO_RUNS/<job>/relabeled/
 python repro/eval/reformat_eval_videos.py $DINO_RUNS/wall_mpc $DINO_RUNS/wall_cem30 $DINO_RUNS/wall_gd
+# 라벨 있는 2x2 영상은 어느 환경이든 배치와 라벨만 바꾼다 -> <영상 디렉토리>/relabeled/
+python repro/eval/reformat_eval_videos.py $DINO_RUNS/rope_gd $DINO_RUNS/granular_gd
 # Rope·Granular 평가 영상에서 팔이 움직이게: 원래 작업과 같은 인자·DINO_WM_* 환경으로 다시 돌린다 (run_plan.sh 가 붙이는 ckpt_base_path 를 직접 준다).
 # 같은 시작·목표의 재실행이지만 FleX 결과가 프로세스마다 비트 단위로 같지는 않아 에피소드별 값이 원래 실행과 다를 수 있다
 CUDA_VISIBLE_DEVICES=<gpu> python repro/eval/deform_arm_video.py $DINO_RUNS/rope_mpc_arm --config-name plan.yaml model_name=train_rope \
