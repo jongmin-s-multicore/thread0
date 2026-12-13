@@ -1,10 +1,13 @@
-"""예전 평가 영상을 지금 evaluator 형식으로 다시 쓴다 (목표 표시 없이, 다시 평가하지 않는다). Wall 처럼 목표 표시가 필요 없는 환경용.
+"""예전 평가 영상을 지금 evaluator 형식으로 다시 쓴다 (목표 표시 없이, 다시 평가하지 않는다).
 
-예전 planning/evaluator.py 는 배치에서 가장 긴 롤아웃 길이로 영상을 저장해서, MPC 에서 일찍 성공한 에피소드는 성공 뒤가
-가려진 회색 프레임(evaluator._mask_traj 가 0 으로 채운 프레임)으로 이어진다. 여기서는 가려지기 전 마지막 프레임까지만 쓰고
-그 프레임을 --hold-sec 초 더 보여 준 뒤 끝낸다. 칸마다 라벨(Real = 실제 환경, Model = 월드모델 예측, Goal = 목표)을 단다.
-크기·배치·라벨은 지금 evaluator.py 가 새로 저장하는 영상과 같다 (확대하지 않는다). 프레임 내용은 다시 인코딩하는 것 말고 그대로다.
-목표 표시도 그리는 환경은 pusht_goal_overlay.py, pointmaze_goal_overlay.py 를 쓴다.
+지금 형식은 세 칸을 한 줄로 놓고 칸마다 라벨(Real = 실제 환경, Model = 월드모델 예측, Ground-truth = 목표)을 단 것이다.
+크기(칸)·배치·라벨은 지금 evaluator.py 가 새로 저장하는 영상과 같다 (확대하지 않는다). 예전 영상은 목표 칸이 두 번 나오는 2x2 이고
+(video_format.py), 종류에 따라 처리가 다르다.
+- 라벨 없는 2x2: 배치에서 가장 긴 롤아웃 길이로 저장해서, MPC 에서 일찍 성공한 에피소드는 성공 뒤가 가려진 회색 프레임
+  (evaluator._mask_traj 가 0 으로 채운 프레임)으로 이어진다. 가려지기 전 마지막 프레임까지만 쓰고 그 프레임을 --hold-sec 초 더 보여 준다.
+  Wall 처럼 목표 표시가 필요 없는 환경용이다. 목표 표시도 그리는 환경은 pusht_goal_overlay.py, pointmaze_goal_overlay.py 를 쓴다.
+- 라벨 있는 2x2 (goal_overlay/, relabeled/, arm_video/ 에 있는 영상 포함): 멈춤 프레임이 이미 들어 있다. 프레임 수는 그대로 두고 배치와
+  라벨만 바꾼다. 목표 표시는 남는다. 모든 환경에 쓴다.
 
 usage (cwd = $DINO_WM, env sourced): python repro/eval/reformat_eval_videos.py <run_dir|video.mp4> ... [--glob 'output_final_*.mp4'] [--out-subdir relabeled] [--hold-sec 3]
 출력: <영상 디렉토리>/<out-subdir>/<영상 이름>.mp4, frames.json (영상별 원본·유효·멈춤 프레임 수. 다시 돌리면 항목을 더하거나 갱신한다)
@@ -14,7 +17,7 @@ import imageio
 
 sys.path.insert(0, os.getcwd())
 from planning.evaluator import label_video_panels, VIDEO_HOLD_SEC
-from video_format import is_labeled, count_valid_frames  # repro/eval/video_format.py
+from video_format import is_one_row, to_one_row, is_labeled, count_valid_frames  # repro/eval/video_format.py
 
 
 
@@ -28,12 +31,14 @@ def reformat_video(src, dst, hold_sec=VIDEO_HOLD_SEC):
         fps = reader.get_meta_data().get("fps", 12)
         first = reader.get_data(0)
     h, w = first.shape[:2]
+    if is_one_row(first):
+        return {"skipped": "already one row (current evaluator format)"}
     assert h == w and h % 2 == 0, f"2x2 배치(정사각) 영상이 아니다: {first.shape}"
-    if is_labeled(first):
-        return {"skipped": "already labeled (new evaluator format)"}
     n_valid, n_src = count_valid_frames(src, h // 2)
     if n_valid == 0:
         raise ValueError(f"{src}: 렌더된 프레임이 없다")
+    if is_labeled(first):  # 회색 프레임이 없고 멈춤 프레임이 이미 들어 있다
+        n_valid, hold_sec = n_src, 0
 
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     writer = imageio.get_writer(dst, fps=fps, macro_block_size=1)
@@ -41,7 +46,7 @@ def reformat_video(src, dst, hold_sec=VIDEO_HOLD_SEC):
         for i, frame in enumerate(reader):
             if i >= n_valid:
                 break
-            last = label_video_panels(frame)
+            last = label_video_panels(to_one_row(frame))  # Real | Model | Ground-truth (예전 Goal 라벨은 새 라벨 상자에 가려진다)
             writer.append_data(last)
     n_hold = int(round(hold_sec * fps))
     for _ in range(n_hold):  # 마지막 프레임(성공한 장면 또는 실패로 끝난 장면)에서 멈춘다
