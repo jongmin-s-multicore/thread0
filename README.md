@@ -113,7 +113,7 @@ Limits of these numbers:
 
 ## More training
 
-More training does not fix the out-of-distribution cases. We continued the three num_hist 1 models (Cloth Move, Push Sand, Stack Cube) to 2, 4 and 8 times the original number of optimizer steps. The data, the batch size, the learning rates and the loss are the same as in the original runs. Only the predictor and the action encoder are trained further, because the encoder is frozen and the decoder never sees the predictor: the encoder's features of all frames are computed once and kept on the GPU, and the decoder of the original run is used unchanged.
+More training does not fix the out-of-distribution cases. We continued the three num_hist 1 models (Cloth Move, Push Sand, Stack Cube) to 2, 4 and 8 times the original number of optimizer steps. The data, the batch size, the learning rates and the loss are the same as in the original runs. The arithmetic precision is not: the longer runs use TF32 matrix products and bfloat16 autocast, and the original runs use fp32. The predictors trained with OoD episodes in the next section also use TF32 and bfloat16. Only the predictor and the action encoder are trained further, because the encoder is frozen and the decoder never sees the predictor: the encoder's features of all frames are computed once and kept on the GPU, and the decoder of the original run is used unchanged.
 
 ![Object amount at the last frame against the amount of training: real, model, model on InD episodes](assets/acwm_more_training.png)
 
@@ -141,7 +141,7 @@ The clip is a Cloth Move episode with the larger cloth: the real video, the orig
 - The larger cloth and the doubled sand pile stay at the training size at every amount of training.
 - The smaller cloth moves a little towards the real size (1,129 to 859 pixels) and is still twice the real size (404).
 - Failed stacks are still shown as stacked about three times as often as they really are. On the 17 failed InD episodes the share rises from 24 % to 41 %.
-- In-distribution prediction keeps improving: the validation loss falls in all three environments, and successful stacks are predicted more often (90 % to 94 %).
+- In-distribution prediction keeps improving: the validation loss falls in all three environments, and the 50 successful InD stacks are shown as stacked in 96, 98, 100 and 100 % of the episodes at 1, 2, 4 and 8 times the steps. On the 200 successful OoD stacks the share goes from 90 % to 94 %.
 - Cloth Move starts to overfit. At 8 times the steps its training loss is 0.100 and its validation loss stays at 0.150.
 
 Videos (real, original model, 8× model side by side, ten episodes per group) and the numbers are in [`[acwm-more train] cloth_move`](https://drive.google.com/drive/folders/1m5OJtnoPXLohEzEPHtQsI9KnQJL_4P61), [`[acwm-more train] push_sand`](https://drive.google.com/drive/folders/1SLErnd0E6CFM00rarQrZp00Z9DGNzp83) and [`[acwm-more train] stack_cube`](https://drive.google.com/drive/folders/1FrMpiW1B3STGARi19XV-w_q81lfk1j80). There is one run per environment.
