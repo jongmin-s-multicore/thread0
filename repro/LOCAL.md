@@ -65,7 +65,7 @@
 
 ## 6. 코드 버전과 결과의 대응
 
-결과를 낸 코드는 모두 upstream `0a9492f` + main 공용 수정 + 2절 수정이다. 작업마다 그 코드가 있던 위치만 다르다. `rope_gd`·`granular_gd` 를 뺀 아래 작업이 모두 끝난 뒤 main 의 평가 영상 수정을 merge 했다 (merge `2daa991`). 이 수정의 내용은 칸 라벨, 실행 끝에서 끊고 3초 멈춤, PushT·PointMaze 목표 표시다. 수정한 파일은 `planning/evaluator.py` `plan.py` `env/pusht/goal_outline.py` `env/pointmaze/goal_marker.py` 다. `git diff archive/2026-10-01-pre-split hanbin5/local -- . ':!repro' ':!*.md' ':!.gitignore'` 에는 이 그림·영상 수정만 나온다. 이 수정은 지표를 계산한 뒤 그림·영상만 바꾼다. 표시를 그리는 실행과 그리지 않는 실행에서 `logs.json` 이 같다 (SETTINGS.md §6). 지표를 내는 코드는 아래 모든 경우에 같다.
+결과를 낸 코드는 모두 upstream `0a9492f` + main 공용 수정 + 2절 수정이다. 작업마다 그 코드가 있던 위치만 다르다. `rope_gd`·`granular_gd` 를 뺀 아래 작업이 모두 끝난 뒤 main 의 평가 영상 수정을 merge 했다 (merge `2daa991`). 이 수정의 내용은 칸 라벨, 실행 끝에서 끊고 3초 멈춤, PushT·PointMaze 목표 표시다. 수정한 파일은 `planning/evaluator.py` `plan.py` `env/pusht/goal_outline.py` `env/pointmaze/goal_marker.py` 다. 세 칸(Real, Model, Ground-truth)을 한 줄로 놓는 배치는 아래 작업이 모두 끝난 뒤인 2026-12-13 에 merge 했다 (merge `566131d`). 이 배치도 영상만 바꾼다. `git diff archive/2026-10-01-pre-split hanbin5/local -- . ':!repro' ':!*.md' ':!.gitignore'` 에는 이 그림·영상 수정과, 2026-10-16 에 merge 한 `train.py` 이어 학습 수정(merge `9fca5bb`)만 나온다. 이 수정은 지표를 계산한 뒤 그림·영상만 바꾼다. 표시를 그리는 실행과 그리지 않는 실행에서 `logs.json` 이 같다 (SETTINGS.md §6). 지표를 내는 코드는 아래 모든 경우에 같다.
 
 | 코드가 있던 곳 | 작업 |
 |---|---|
