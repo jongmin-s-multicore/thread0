@@ -14,29 +14,28 @@ from utils import (
 from torchvision import utils
 import cv2  # [repro]
 
-# [repro] one-word labels for the 2x2 eval video frame: [row][col] = [env rollout, goal], [world-model rollout, goal]
-VIDEO_PANEL_LABELS = (("Real", "Goal"), ("Model", "Goal"))
+# [repro] panel labels of an eval video frame, one row, left to right: env rollout, world-model rollout, goal observation
+VIDEO_PANEL_LABELS = ("Real", "Model", "Ground-truth")
 VIDEO_FPS = 12  # [repro] upstream's eval video frame rate
 VIDEO_HOLD_SEC = 3  # [repro] each eval video ends by holding its last executed frame this long
 
 
 def label_video_panels(frame, labels=VIDEO_PANEL_LABELS):
-    """[repro] Write a label in the top-left corner of each panel of a 2x2 video frame (uint8, H x W x 3).
+    """[repro] Write a label in the top-left corner of each panel of a one-row video frame (uint8, H x W x 3).
 
     Returns the labeled frame (drawn in place if frame is already C-contiguous, else on a contiguous copy).
     """
     frame = np.ascontiguousarray(frame)  # frames built from permuted tensors are not C-contiguous; cv2 needs it
-    ph, pw = frame.shape[0] // 2, frame.shape[1] // 2
+    ph, pw = frame.shape[0], frame.shape[1] // len(labels)
     # sized for 224 px panels (font scale 0.45, 1 px stroke, 2 px padding) and scaled with the panel height;
     # repro/eval/video_format.label_boxes recomputes the boxes from this formula
     scale, thick, pad = ph / 500, max(1, round(ph / 224)), max(2, round(ph / 112))
-    for r, row in enumerate(labels):
-        for c, text in enumerate(row):
-            (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, thick)
-            x0, y0 = c * pw, r * ph
-            cv2.rectangle(frame, (x0, y0), (x0 + tw + 2 * pad, y0 + th + base + 2 * pad), (0, 0, 0), -1)
-            cv2.putText(frame, text, (x0 + pad, y0 + pad + th), cv2.FONT_HERSHEY_SIMPLEX, scale,
-                        (255, 255, 255), thick, cv2.LINE_AA)
+    for c, text in enumerate(labels):
+        (tw, th), base = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, thick)
+        x0 = c * pw
+        cv2.rectangle(frame, (x0, 0), (x0 + tw + 2 * pad, th + base + 2 * pad), (0, 0, 0), -1)
+        cv2.putText(frame, text, (x0 + pad, pad + th), cv2.FONT_HERSHEY_SIMPLEX, scale,
+                    (255, 255, 255), thick, cv2.LINE_AA)
     return frame
 
 
@@ -265,13 +264,11 @@ class PlanEvaluator:  # evaluator for planning
                 for i in range(n_frames):
                     e_obs = e_visuals[idx, i, ...]
                     i_obs = i_visuals[idx, i, ...]
-                    e_obs = torch.cat(
-                        [e_obs.cpu(), goal_visual[idx, 0] - correction], dim=2
+                    # [repro] one row: real | model | goal (upstream: a 2x2 grid that shows the goal twice)
+                    frame = torch.cat(
+                        [e_obs.cpu() - correction, i_obs.cpu(), goal_visual[idx, 0] - correction],
+                        dim=2,
                     )
-                    i_obs = torch.cat(
-                        [i_obs.cpu(), goal_visual[idx, 0] - correction], dim=2
-                    )
-                    frame = torch.cat([e_obs - correction, i_obs], dim=1)
                     frame = rearrange(frame, "c w1 w2 -> w1 w2 c")
                     frame = rearrange(frame, "w1 w2 c -> (w1) w2 c")
                     frame = frame.detach().cpu().numpy()
@@ -284,7 +281,7 @@ class PlanEvaluator:  # evaluator for planning
                 for frame in frames:
                     frame = frame * 2 - 1 if frame.min() >= 0 else frame
                     frame = (((np.clip(frame, -1, 1) + 1) / 2) * 255).astype(np.uint8)
-                    video_writer.append_data(label_video_panels(frame))  # [repro] Real / Model / Goal
+                    video_writer.append_data(label_video_panels(frame))  # [repro] Real / Model / Ground-truth
                 video_writer.close()
 
         # pad i_visuals or subsample e_visuals
