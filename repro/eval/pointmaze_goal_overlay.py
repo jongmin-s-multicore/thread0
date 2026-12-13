@@ -1,15 +1,15 @@
 """PointMaze 평가 영상에 목표 위치(state_g[:2])를 겹쳐 그린다 (이미 저장된 영상용, 다시 평가하지 않는다).
 
-PointMaze 환경은 에이전트(초록 점)만 그리고 목표 마커는 화면 밖에 둔다 (with_target=False). 평가 영상
-(planning/evaluator.py)은 [실제 환경 | 목표] / [월드모델 예측 | 목표] 2x2 배치이고, 목표는 오른쪽 칸(목표 상태를 렌더한
-이미지)에서만 보인다. 여기서는 실행 디렉토리의 plan_targets.pkl 에서 state_g 를 읽어(영상 번호 i = 평가 i 번째) 왼쪽 두 칸에
+PointMaze 환경은 에이전트(초록 점)만 그리고 목표 마커는 화면 밖에 둔다 (with_target=False). 예전 평가 영상은
+[실제 환경 | 목표] / [월드모델 예측 | 목표] 2x2 배치이고, 목표는 오른쪽 칸(목표 상태를 렌더한 이미지)에서만 보인다. 여기서는 실행 디렉토리의 plan_targets.pkl 에서 state_g 를 읽어(영상 번호 i = 평가 i 번째) 왼쪽 두 칸에
 목표 위치를 중심으로 성공 반경(0.5) 빨간 원과 안쪽으로 짧은 눈금 넷을 그린다 (env/pointmaze/goal_marker.py, 새로 평가하면
 plan.py 가 같은 표시를 그린다). env 는 물리 하위 스텝(0.01 초) 하나 전 위치를 그리므로, 성공 판정 경계(0.5) 가까이에서 끝난
 에피소드는 마지막 프레임의 초록 점이 원 바로 안팎에 보일 수 있다 (판정은 상태로 한다).
 목표 칸의 초록 점과 첫 프레임 실제 환경 칸의 초록 점을 찾아 state_g·state_0 의 예상 픽셀과 맞는지 확인하고, 어긋나면 멈춘다.
 예전 영상에서는 MPC 에서 성공한 에피소드가 그 뒤 프레임이 가려져(회색) 배치의 가장 긴 길이까지 이어지므로, 가려지기 전 마지막 프레임에서
---hold-sec 초 멈춘 뒤 끝낸다. 칸마다 라벨(Real = 실제 환경, Model = 월드모델 예측, Goal = 목표)을 단다
-(현재 evaluator.py 가 새로 저장하는 영상과 같은 배치·표시·선 굵기 비율이고, 크기만 2배다).
+--hold-sec 초 멈춘 뒤 끝낸다. 세 칸을 한 줄로 놓고 칸마다 라벨(Real = 실제 환경, Model = 월드모델 예측, Ground-truth = 목표)을 단다
+(현재 evaluator.py 가 새로 저장하는 영상과 같은 배치·표시·선 굵기 비율이고, 크기만 2배다). 라벨 있는 2x2 영상에는 표시가 이미
+있으므로 건너뛴다. 그 영상의 배치는 reformat_eval_videos.py 로 바꾼다.
 
 usage (cwd = $DINO_WM, env sourced): python repro/eval/pointmaze_goal_overlay.py <run_dir> ... [--glob 'output_final_*.mp4'] [--out-subdir goal_overlay] [--hold-sec 3]
 출력: <실행 디렉토리>/<out-subdir>/<영상 이름>.mp4 (2배 확대), checks.json (영상별 목표·시작 위치, 초록 점과의 픽셀 오차, 프레임 수.
@@ -23,7 +23,7 @@ import imageio
 sys.path.insert(0, os.getcwd())
 from env.pointmaze.goal_marker import state_to_px, goal_marker_alpha, blend_marker
 from planning.evaluator import label_video_panels, VIDEO_HOLD_SEC
-from video_format import is_labeled, count_valid_frames  # repro/eval/video_format.py
+from video_format import is_one_row, to_one_row, is_labeled, count_valid_frames  # repro/eval/video_format.py
 
 MAX_PX_ERR = 2.0  # 초록 점 무게중심과 예상 픽셀의 허용 오차 (224 칸 기준. 렌더 대조 최대 0.26 px + h264 잡음)
 
@@ -53,10 +53,12 @@ def overlay_video(src, dst, goal_xy, init_xy, up=2, color=(255, 0, 0), hold_sec=
         fps = reader.get_meta_data().get("fps", 12)
         first = reader.get_data(0)
     h, w = first.shape[:2]
+    if is_one_row(first):
+        return {"skipped": "already one row (current evaluator format; plan.py draws the goal marker there)"}
     assert h == w and h % 2 == 0, f"2x2 배치(정사각) 영상이 아니다: {first.shape}"
     p = h // 2
     if is_labeled(first):
-        return {"skipped": "already labeled (new evaluator format; plan.py draws the goal marker there)"}
+        return {"skipped": "labeled 2x2 video, the goal marker is already there; change its layout with reformat_eval_videos.py"}
 
     # 영상 번호와 plan_targets 의 순서가 맞는지: 목표 칸(아래 오른쪽)의 점 = state_g, 첫 프레임 실제 환경 칸의 점 = state_0
     checks = {}
@@ -81,7 +83,7 @@ def overlay_video(src, dst, goal_xy, init_xy, up=2, color=(255, 0, 0), hold_sec=
             for oy, ox in [(0, 0), (p, 0)]:  # 왼쪽 위: 실제 환경, 왼쪽 아래: 월드모델 예측
                 sub = big[oy * up:(oy + p) * up, ox * up:(ox + p) * up]
                 blend_marker(sub, alpha, color)
-            big = label_video_panels(big)  # 칸마다 Real / Model / Goal
+            big = label_video_panels(to_one_row(big))  # Real | Model | Ground-truth
             writer.append_data(big)
     n_hold = int(round(hold_sec * fps))
     for _ in range(n_hold):  # 마지막 프레임(성공한 장면 또는 실패로 끝난 장면)에서 멈춘다
